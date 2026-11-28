@@ -5,19 +5,22 @@
 # (96 all-reduces a token for Flash-Next's 48 layers), which on a board without peer-to-peer go through host memory
 # (NCCL's shared memory transport). On three RTX 3090s with PCIe 4.0 links tensor split reads prompts much faster;
 # this measures it on PCIe 1.0 x1 links.
-# Engine: the hop-paths build linked with NCCL (fork branch pascal-p106-v5-hop-paths, built with NCCL_ROOT), whose
-# llama-bench runs each arm in one process. Flash-Next's fused GDN steps (LLAMA_GDN_FUSE, GGML_CUDA_GDN_FUSE) stop the
+# Engine: a build linked with NCCL (scripts/build_llamacpp_docker.sh with NCCL_ROOT); for the tensorbf arm the fork
+# branch pascal-p106-v5-tp-drmshare, whose llama-bench runs each arm in one process. Flash-Next's fused GDN steps (LLAMA_GDN_FUSE, GGML_CUDA_GDN_FUSE) stop the
 # tensor split (registry Q877), so every arm runs with both off, the layer split too, so that only the split differs.
 # No preset switches: llama-bench's defaults, the same in every arm. Arms, each one process, REPS repetitions:
 #   layer    -sm layer
 #   tensor   -sm tensor, the all-reduce through NCCL (the build's first choice)
+#   tensorbf -sm tensor through NCCL with every all-reduce in BF16 (GGML_CUDA_NCCL_BF16_MIN_NE=0, from the owner's
+#            llama.cpp-drmshare, ported in fork branch pascal-p106-v5-tp-drmshare: on links through host memory BF16 won
+#            at every size there); needs that build
 #   tensor0  -sm tensor, GGML_CUDA_ALLREDUCE=none: the Meta backend's own exchange, no NCCL (what a build without NCCL
 #            gets on Pascal)
 # Measures pp (prompt reading of PP tokens) and tg (generation of TG tokens), tokens per second, per arm.
 # Run from a machine that runs only ssh and tar. Env: RIG, BENCH_BIN (local llama-bench of that build), MODEL (first
 # shard on the rig), OUT (local folder), RDIR (rig folder, default /var/tmp/tensor-bench, removed at the end), TS
 # (default the v5 preset's 6/6/6/6/5/6/5/6/3), PP (default 512,2048), TG (default 32), REPS (default 3), ARMS (default
-# "layer tensor tensor0").
+# "layer tensor tensorbf tensor0").
 set -uo pipefail
 : "${RIG:?}" "${BENCH_BIN:?}" "${MODEL:?}" "${OUT:?}"
 RDIR=${RDIR:-/var/tmp/tensor-bench}
@@ -25,7 +28,7 @@ TS=${TS:-6/6/6/6/5/6/5/6/3}
 PP=${PP:-512,2048}
 TG=${TG:-32}
 REPS=${REPS:-3}
-ARMS=${ARMS:-layer tensor tensor0}
+ARMS=${ARMS:-layer tensor tensorbf tensor0}
 mkdir -p "$OUT"
 log() { echo "$(date +%H:%M:%S) $*" | tee -a "$OUT/console.txt"; }
 
@@ -40,6 +43,7 @@ for arm in $ARMS; do
   case $arm in
     layer) A="-sm layer"; E="" ;;
     tensor) A="-sm tensor"; E="" ;;
+    tensorbf) A="-sm tensor"; E="GGML_CUDA_NCCL_BF16_MIN_NE=0" ;;
     tensor0) A="-sm tensor"; E="GGML_CUDA_ALLREDUCE=none" ;;
     *) log "unknown arm $arm"; continue ;;
   esac
