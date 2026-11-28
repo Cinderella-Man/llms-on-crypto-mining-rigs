@@ -309,6 +309,37 @@ report's tables).
   40,815 J of card energy a task against 29,991 and 34,497: longer replies at temperature 1), which equal work holds
   fixed; the cards' joules a task at equal work were 29,437 and 29,428 against 29,814 and 29,762 (−1.2 %).
 
+### Tensor split on Qwen3.6-35B-A3B (rig 1, 20:21–20:57)
+
+**On a model that fits, tensor split is much slower than layer split on this rig: prompts 2.6 and 7.1 times slower,
+generation 35 % slower through NCCL, and worse without it.** Unsloth-style Qwen3.6-35B-A3B Q4_K_M (19.01 GiB, a copy
+of the owner's file, no download), build `41d48f303` with NCCL 2.32.6, `run/tensor_bench.sh` with
+`TS=1/1/1/1/1/1/1/1/1` and `ARMS="layer tensor tensorbf tensor0 tensorac"`; `llama-bench` defaults, the fused GDN
+steps off; each value the mean of 3 repetitions ([tensor_qwen36/](tensor_qwen36/)).
+
+| Arm | Prompt 512 tok/s | Prompt 2,048 tok/s | Generation 32 tok/s |
+|---|---:|---:|---:|
+| layer split | 280.73 | 759.01 | 28.22 |
+| tensor split, all-reduce through NCCL | 109.93 | 107.66 | 18.30 |
+| the same in BF16 (`GGML_CUDA_NCCL_BF16_MIN_NE=0`) | 110.10 | 107.58 | 19.37 |
+| without NCCL (`GGML_CUDA_ALLREDUCE=none`) | 20.55 | 20.49 | 8.89 |
+| NCCL, asynchronous all-reduce and two token chunks (`GGML_META_ASYNC_AR=1 LLAMA_TP_CHUNKS=2`) | 110.00 | 107.51 | 16.68 |
+
+- **Prompts:** tensor split reads 2,048 tokens no faster than 512 (107.66 against 109.93 tok/s): its all-reduces
+  through host memory set the pace. Layer split reads 2,048 tokens 2.7 times faster than 512 because its micro-batches
+  run on several cards at once.
+- **Generation, est.:** 54.6 ms a token in tensor split through NCCL against 35.4 in layer split. Qwen3.6's 40 layers
+  make est. 80 all-reduces a token of 4,096 B (2,048 values in BF16), at NCCL's ~295 µs about 24 ms; the other ~31 ms
+  is almost all of layer split's 35.4 ms. Splitting each layer over nine cards cut the cards' own work very little:
+  small kernels at a ninth of the rows and nine cards' launches from the two-core host (est., not measured apart). With
+  the star exchange (about 100 µs at that size, est. 8 ms a token) it would come to about 39 ms, still not faster than
+  layer split.
+- **The ported switches:** BF16 all-reduces and the asynchronous all-reduce with token chunks change nothing that the
+  repetitions separate; they help where the links are fast (the owner's three RTX 3090s), not here.
+- **What it means:** on this rig tensor split loses on prompts by design (the shared uplinks) and gains nothing on
+  generation until the per-card work scales; the next measure is Q996's S, a layer's kernels at a ninth of their rows
+  on one P106, before any engine work for tensor split (Q1949).
+
 ### Our own exchange: a star through pinned host memory (rig 2, 20:47–20:49, no model loaded)
 
 **A star all-reduce driven by the cards (each writes its part to host memory, the host sums, each reads the sum back)
@@ -420,6 +451,7 @@ Pending: tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with
 | [nccl2/table.md](nccl2/table.md), [nccl2/classes.tsv](nccl2/classes.tsv) | the NCCL lane's second run (NCCL carrying the hops) |
 | [allreduce2/allreduce.md](allreduce2/allreduce.md), [allreduce2/allreduce.csv](allreduce2/allreduce.csv) | NCCL's latency settings, each one change from the plain all-reduce |
 | [run/star.sh](run/star.sh), [star/star.csv](star/star.csv) | our own star all-reduce through pinned host memory (`bench/star_allreduce`) on the rig, every arm's rounds by size |
+| [tensor_qwen36/](tensor_qwen36/) | tensor split against layer split on Qwen3.6-35B-A3B Q4_K_M, `llama-bench` per arm |
 | [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
 | [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 
