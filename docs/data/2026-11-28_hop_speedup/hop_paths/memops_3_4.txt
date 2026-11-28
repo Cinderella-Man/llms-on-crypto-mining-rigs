@@ -1,0 +1,11 @@
+device 0 NVIDIA P106-090 bus 03: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+device 1 NVIDIA P106-090 bus 04: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+device 2 NVIDIA P106-090 bus 05: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+device 3 NVIDIA P106-090 bus 06: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+device 4 NVIDIA P106-090 bus 07: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+device 5 NVIDIA P106-090 bus 0b: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+device 6 NVIDIA P106-090 bus 0c: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+device 7 NVIDIA P106-090 bus 0d: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+device 8 NVIDIA P106-090 bus 0e: mem_ops 0, 64-bit 0, wait_nor 0, uva 1, map_host 1
+event: A=3 B=4 reps 1000 median 7.52 us p10 7.37 p90 7.78 timeouts 0
+memops: A=3 B=4 reps 1000 median 18.44 us p10 17.94 p90 18.77 timeouts 0

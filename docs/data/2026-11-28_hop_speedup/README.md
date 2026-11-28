@@ -118,7 +118,44 @@ time on the repeated request is the comparable measure.
   hop bytes, est. 1.3–1.4 ms a decode step (about 1.2 %) and est. 0.5–1.5 % of prompt time.
 - **Health:** nine loads, none stopped by the RAM watchdog.
 
-Pending: the later lanes. Each result is added here with every load's value.
+### The standalone checks (rig 1, 15:12–15:24, no model loaded)
+
+**The host writing into a card's video memory is no faster than the card reading host memory, stream memory
+operations signal slower than events, and for prompt-sized hops a kernel-driven copy is the fastest path alone but the
+slowest in the engine.** `run/hop_paths.sh`; every value a median.
+
+- **`vram_write`, MB/s at 16 MiB:** the processor writing through the card's BAR1 window (246 MiB of video memory
+  host-visible on a P106-090) 178.5 (`cpu_memcpy`) and 178.7 (`cpu_nt`) on card 0, 179.2 and 179.4 on card 4, 178.6 and
+  178.8 on card 5, against the card's own copy from pinned host memory (`dma_h2d`) at 189.0, 199.9 and 189.0, and to
+  host memory (`dma_d2h`) at 213.4 on all three. At a prompt micro-batch (2,785,280 B) the processor took 15,582.28,
+  15,527.13 and 15,583.29 µs against the card's 14,749.18, 13,948.55 and 14,747.23 (5–11 % slower); at a four-token
+  verify hop (43,520 B) 245.82, 244.22 and 245.80 against 242.50, 228.23 and 242.54; only at one token's hop (10,880 B)
+  is it ahead, 63.07, 62.05 and 62.99 against 69.31, 65.09 and 69.33 (the card's copy start-up). One 4-byte read of the
+  window takes 2.39 µs behind a switch and 1.74 µs on the chipset port. Every word read back as written. A host relay into
+  the next card's memory (registry Q1941) therefore cannot beat today's second leg, and would hold a host core for the
+  whole copy.
+- **`memops_check`:** `cuStreamWriteValue32` and `cuStreamWaitValue32` run on a P106-090 under driver 580 (1,000 rounds
+  per pair, no timeout; the three legacy attributes read 0), but the signal from one card's stream to another's took
+  16.09, 18.44, 22.67 and 13.08 µs (pairs 0→1, 3→4, 3→5, 4→5) against an event's 9.81, 7.52, 9.57 and 9.59 µs (Q752).
+- **`megakernel_p106 --hop`, median µs** ([hop_paths/](hop_paths/)), cards 0→1 (one switch); the other three pairs (3→4, 4→5, 3→5) within 8 % of it at every size:
+
+  | Path | 10,880 B | 43,520 B | 696,320 B | 2,785,280 B |
+  |---|---:|---:|---:|---:|
+  | the driver's peer copy | 142.1 | 479.4 | 6,998.4 | 19,741.9 |
+  | the staged ring in 2 chunks (the preset's `GGML_CUDA_HOP_CHUNKS`) | 126.9 | 380.6 | 5,355.4 | 21,318.1 |
+  | the staged ring in 4 chunks | 129.5 | 336.3 | 4,554.9 | 18,058.9 |
+  | the staged ring in 8 chunks | 148.2 | 340.4 | 4,175.0 | 16,455.1 |
+  | the streamed mailbox in 4 chunks | 135.9 | 342.3 | 3,942.5 | 15,262.5 |
+  | the streamed mailbox in 8 chunks (its default) | 161.6 | 362.4 | 3,943.2 | 15,263.3 |
+
+  Alone, the mailbox moves a prompt micro-batch fastest (it streams both links at once), but in the engine it made prompt
+  reading 14–16 % slower (the mailbox lane): its copies are kernels on the cards' five SMs, competing with the prompt's
+  own work, where the staged ring's copies run on the copy engines beside it. For a four-token verify hop, 4 chunks are
+  about 43 µs faster than the preset's 2 (the ring lane measures it in the engine). In the engine a hop larger than the
+  ring is cut into slot-sized chunks (256 KiB) whatever `GGML_CUDA_HOP_CHUNKS` says.
+
+Pending: the timing lane (rig 2), the ring lane (rig 1) and NCCL as a hop path. Each result is added here with every
+load's value.
 
 ## Files
 
@@ -128,6 +165,7 @@ Pending: the later lanes. Each result is added here with every load's value.
 | [run/hop_paths.sh](run/hop_paths.sh) | the standalone checks (`vram_write`, `memops_check`) and C140's hop bench (`megakernel_p106 --hop`) on an idle rig, ~15 minutes |
 | [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
 | [bytes/table.md](bytes/table.md), [bytes/classes.tsv](bytes/classes.tsv) | the bytes lane's tables, the same figures |
+| [hop_paths/](hop_paths/) | the standalone checks: `vram_<card>.csv` (`vram_write`), `memops_<A>_<B>.txt` (`memops_check`), `hop_<A>_<B>.csv` (`megakernel_p106 --hop`, CSV columns section, mix, stages = bytes, variant, grid, key, value, unit) |
 
 ## Commands
 
