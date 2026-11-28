@@ -312,7 +312,7 @@ report's tables).
 ### Tensor split on Qwen3.6-35B-A3B (rig 1, 20:21–20:57)
 
 **On a model that fits, tensor split is much slower than layer split on this rig: prompts 2.6 and 7.1 times slower,
-generation 35 % slower through NCCL, and worse without it.** Unsloth-style Qwen3.6-35B-A3B Q4_K_M (19.01 GiB, a copy
+generation 35 % slower through NCCL, and worse without it.** Qwen3.6-35B-A3B Q4_K_M (19.01 GiB, a copy
 of the owner's file, no download), build `41d48f303` with NCCL 2.32.6, `run/tensor_bench.sh` with
 `TS=1/1/1/1/1/1/1/1/1` and `ARMS="layer tensor tensorbf tensor0 tensorac"`; `llama-bench` defaults, the fused GDN
 steps off; each value the mean of 3 repetitions ([tensor_qwen36/](tensor_qwen36/)).
