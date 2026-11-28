@@ -91,7 +91,20 @@ common() {
       ARM_ENV_q8="GGML_CUDA_HOP_WC=0" ARM_ENV_wcr="GGML_CUDA_HOP_WC=1" ARM_ENV_mbd="$MB=1 ${MB}_MAX_KB=64" \
       ARM_ENV_mbdw="$MB=1 ${MB}_MAX_KB=64 GGML_CUDA_HOP_WC=2" \
       LOADS="warm:q8 q8a:q8 wcra:wcr mbda:mbd mbdwa:mbdw mbdwb:mbdw mbdb:mbd wcrb:wcr q8b:q8" ;;
-  *) echo "LANE=bytes|mailbox|ring|timing|wc"; exit 1 ;;
+  nccl)
+    # the hops through NCCL's send and receive (GGML_CUDA_HOP_NCCL, Q1947; the hop-paths build linked with NCCL, so BIN
+    # must be that build): on this board NCCL takes its shared host memory transport. Its buffers are kept small for the
+    # 4 GB host (NCCL_BUFFSIZE 1 MiB instead of 4, at most 2 channels: est. ~20 MiB of pinned memory for the 8 boundaries)
+    #            q8    the preset (control)
+    #            ncd   NCCL for hops up to 64 KiB (decode, verify); prompt micro-batches on the staged ring
+    #            nca   NCCL for every hop
+    #            mbd   the mailbox for hops up to 64 KiB (the mailbox lane's best decode arm, for comparison)
+    N="NCCL_BUFFSIZE=1048576 NCCL_MAX_NCHANNELS=2"
+    export ENV_DROP="" ARMS="q8 ncd nca mbd" \
+      ARM_ENV_q8="GGML_CUDA_HOP_NCCL=0" ARM_ENV_ncd="GGML_CUDA_HOP_NCCL=1 GGML_CUDA_HOP_NCCL_MAX_KB=64 $N" \
+      ARM_ENV_nca="GGML_CUDA_HOP_NCCL=1 $N" ARM_ENV_mbd="$MB=1 ${MB}_MAX_KB=64" \
+      LOADS="warm:q8 q8a:q8 ncda:ncd ncaa:nca mbda:mbd mbdb:mbd ncab:nca ncdb:ncd q8b:q8" ;;
+  *) echo "LANE=bytes|mailbox|ring|timing|wc|nccl"; exit 1 ;;
   esac
 }
 case ${STEP:-start} in
