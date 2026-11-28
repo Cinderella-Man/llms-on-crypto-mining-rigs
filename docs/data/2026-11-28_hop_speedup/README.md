@@ -267,6 +267,25 @@ build machine (18 buffers write-combined).
   +0.7 % and −1.1 %; generation over all depths −0.8 %, +0.2 % and +0.2 %).
 - **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth.
 
+### The coding-agent check of four chunks a hop (rig 1, 18:26–20:12)
+
+**Four chunks a hop are a gain on the agent check and went into Flash-Next's v5 preset** (its eighth change,
+[release/flash-next-v5/settings.env](../../../release/flash-next-v5/settings.env)). `bench/agent_check/preset_agent.sh`,
+arms `pre c4 pre2 c42` (`GGML_CUDA_HOP_CHUNKS=4` added to the preset in `c4` and `c42`), alternated on one rig, engine
+(`eee615cdb`) and boot; 12 tasks a
+run, 12/12 in all four ([agent-c4/](agent-c4/): `agent.tsv`, `classes.tsv` from `bench/agent_check/class_arms.py`, the
+report's tables).
+
+- **A task at equal work:** 1.42 and 1.43 minutes against the preset's 1.44 and 1.44 (−1.0 %, gain).
+- **Generation:** 29.38 and 29.29 tok/s against 28.66 and 28.81 (+2.1 %, gain).
+- **Prompt reading:** 156.6 and 156.5 tok/s against 159.8 and 157.7 (−1.4 %, loss), as the ring lane's −1.1 % at
+  depth 32,768 said.
+- **First token:** median 3.14 and 3.18 s against 2.37 and 3.27, p90 8.91 and 8.35 against 8.85 and 8.40, a task's
+  first turn 4.90 and 4.95 against 4.98 and 4.96 (all negligible).
+- **The minutes for all tasks** (22.1 and 23.8 against 17.3 and 20.0) follow what each run generated (38,000 and
+  40,815 J of card energy a task against 29,991 and 34,497: longer replies at temperature 1), which equal work holds
+  fixed; the cards' joules a task at equal work were 29,437 and 29,428 against 29,814 and 29,762 (−1.2 %).
+
 ### The standalone checks (rig 1, 15:12–15:24, no model loaded)
 
 **The host writing into a card's video memory is no faster than the card reading host memory, stream memory
@@ -310,7 +329,7 @@ slowest in the engine.** `run/hop_paths.sh`; every value a median.
 - **The stamps' own cost, decode step on the repeated request, ms:** the preset with timing on (`q8t`) 99.08 and 99.10 at depth 0 against 98.62 and 98.65 (+0.46), 109.40 and 109.26 at 8,192 against 108.70 and 108.86 (+0.55), 114.83 and 115.43 at 32,768 against 114.43 and 114.74 (+0.55). Prompt reading within the spread. The F32 arm with timing (`f32t`) repeats the bytes lane: +14.44, +14.40 and +15.72 ms.
 - **The summary came too early:** it was written when the first CUDA context was freed, and llama-server frees one while it starts, so each load's summary held only its first 8–16 hops (warm-up passes of about 6 ms each) and the first hop into the last card used that card's clock before its calibration. Fixed in `c38235f98`: a summary of everything so far at every context freed, timing going on, every card calibrated before its first timed hop. The lane runs again on that build.
 
-Pending: the NCCL lane's second run and the coding-agent checks. Each result is added here with every load's value.
+Pending: the NCCL lane's second run and tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with every load's value.
 
 ## Files
 
@@ -330,6 +349,7 @@ Pending: the NCCL lane's second run and the coding-agent checks. Each result is 
 | [run/hop_timing_table.py](run/hop_timing_table.py) | per-boundary hop medians from `GGML_CUDA_HOP_TIMING_FILE` CSVs |
 | [timing2/](timing2/) | the timing lane's second run: `table.md`, `classes.tsv`, `hops_by_boundary.md` and every timed hop (`hoptiming-<arm>-<pid>.csv.gz`: src, dst, bytes, path, host_ns, src_done_ns, dst_go_ns) |
 | [wc/table.md](wc/table.md), [wc/classes.tsv](wc/classes.tsv) | the write-combined lane's tables |
+| [agent-c4/](agent-c4/) | the coding-agent check of four chunks a hop: `agent.tsv` (one row a run), `classes.tsv` (each measure's class against the preset), `compare.md`, `gonogo.md`, `report_table.md` |
 | [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
 | [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 

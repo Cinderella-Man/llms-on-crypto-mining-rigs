@@ -33,7 +33,7 @@ do. It is the preset's `PRESET_MODEL`, not a tagged line.
 
 | Preset | `[lossy]` | `[input]` | `[order]` | `[draft]` | `[same]` | `[sampling]` / `[mode]` | Lines |
 |---|---:|---:|---:|---:|---:|---|---:|
-| [Flash-Next](../release/flash-next-v5/settings.env) | 1 | 1 | 11 | 5 | 32 | 1 sampling | 51 |
+| [Flash-Next](../release/flash-next-v5/settings.env) | 1 | 1 | 11 | 5 | 33 | 1 sampling | 52 |
 | [Ornith-1.5-122B](../release/ornith-v5/settings.env) | 2 | 1 | 2 | 0 | 9 | 1 sampling | 15 |
 | [Flint](../release/flint-v5/settings.env) | 0 | 1 | 0 | 0 | 7 | 1 sampling | 9 |
 | [Qwen3.6-35B-A3B](../release/qwen3.6-v5/settings.env) (a contributor's) | 0 | 0 | 2 | 4 | 7 | 1 mode | 14 |
