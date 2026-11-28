@@ -158,8 +158,14 @@ slowest in the engine.** `run/hop_paths.sh`; every value a median.
   about 43 µs faster than the preset's 2 (the ring lane measures it in the engine). In the engine a hop larger than the
   ring is cut into slot-sized chunks (256 KiB) whatever `GGML_CUDA_HOP_CHUNKS` says.
 
-Pending: the timing lane (rig 2), the ring lane (rig 1) and NCCL as a hop path. Each result is added here with every
-load's value.
+### The timing lane, first run (rig 2, 15:21–16:35)
+
+**Timing every hop costs about 0.5 ms of a decode step; the first build's per-hop summary covered only the server's start-up.** Build `926fea4d4`.
+
+- **The stamps' own cost, decode step on the repeated request, ms:** the preset with timing on (`q8t`) 99.08 and 99.10 at depth 0 against 98.62 and 98.65 (+0.46), 109.40 and 109.26 at 8,192 against 108.70 and 108.86 (+0.55), 114.83 and 115.43 at 32,768 against 114.43 and 114.74 (+0.55). Prompt reading within the spread. The F32 arm with timing (`f32t`) repeats the bytes lane: +14.44, +14.40 and +15.72 ms.
+- **The summary came too early:** it was written when the first CUDA context was freed, and llama-server frees one while it starts, so each load's summary held only its first 8–16 hops (warm-up passes of about 6 ms each) and the first hop into the last card used that card's clock before its calibration. Fixed in `c38235f98`: a summary of everything so far at every context freed, timing going on, every card calibrated before its first timed hop. The lane runs again on that build.
+
+Pending: the timing lane's second run, the ring lane (rig 1), the NCCL lane (rig 2) and tensor split. Each result is added here with every load's value.
 
 ## Files
 
@@ -171,6 +177,7 @@ load's value.
 | [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
 | [bytes/table.md](bytes/table.md), [bytes/classes.tsv](bytes/classes.tsv) | the bytes lane's tables, the same figures |
 | [hop_paths/](hop_paths/) | the standalone checks: `vram_<card>.csv` (`vram_write`), `memops_<A>_<B>.txt` (`memops_check`), `hop_<A>_<B>.csv` (`megakernel_p106 --hop`, CSV columns section, mix, stages = bytes, variant, grid, key, value, unit) |
+| [timing/table.md](timing/table.md), [timing/classes.tsv](timing/classes.tsv) | the timing lane's first run (the stamps' cost) |
 
 ## Commands
 
