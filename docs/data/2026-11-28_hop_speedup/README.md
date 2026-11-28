@@ -221,6 +221,33 @@ is one run, out-of-place time; the table also has the in-place time ([allreduce/
   about 2.5 times slower and at best tie on decode; a GPU-driven all-reduce that is several times faster at these sizes
   (Q996's star through pinned host memory, est. 70–130 µs) is what could change that, and Q1949 waits on it.
 
+### The timing lane, second run (rig 1, 17:00–18:25)
+
+**A hop's time can be compared between settings, boundary by boundary, but not read as an absolute: the cards' clocks,
+related to the host's by the switch's calibration, disagree by up to milliseconds, the same way in every load.** Build
+`c38235f98`; every hop of a four-token verify pass timed, 844 per boundary per load
+([timing2/hops_by_boundary.md](timing2/hops_by_boundary.md), made by [run/hop_timing_table.py](run/hop_timing_table.py)
+from the gzipped CSVs in [timing2/](timing2/)).
+
+- **The stamps' own cost, decode step on the repeated request, ms:** `q8t` 99.17 and 99.12 at depth 0 against the
+  preset's 98.73 and 98.79 (+0.38), 109.12 and 109.40 at 8,192 against 108.86 and 108.96 (+0.35), 114.89 and 115.03
+  at 32,768 against 114.59 and 114.59 (+0.37); the first run measured +0.46, +0.55 and +0.55.
+- **The clocks:** the medians of hops into and out of card 4 (the card on the chipset root port) are −1,493.1 and
+  +3,097.9 µs in one load and −1,426.5 and +3,027.9 in the other, and 1→2 is −67.5 and −87.7: a destination cannot start
+  before its source has finished, so these carry clock errors of milliseconds, although the last calibrations reported half
+  round trips of 7,975, 6,766, 6,768, 6,693, 5,620, 3,227, 6,703, 6,643 and 6,790 ns for cards 0 to 8. The errors repeat from load to load (every boundary's median within 70 µs between
+  the two loads of an arm), so they cancel in a comparison of two arms at the same boundary. The cause is not found;
+  absolute per-hop times need it fixed (Q1951).
+- **F32 against Q8_0 hops, per boundary:** a four-token F32 hop (163,840 B) takes 958, 1,055, 1,082, 924, 1,129, 1,003,
+  958 and 1,019 µs longer than the Q8_0 hop (43,520 B) at boundaries 0→1 to 7→8 (first loads of each arm),
+  8,127.5 µs a pass for 8 × 120,320 more bytes: 8.4 ns a byte, about the same at every boundary, card 4's included.
+  The bytes lane's step slope was 7.9 ns a byte.
+- **The mailbox against the staged ring, per boundary** (hops up to 64 KiB, first loads): 13.9, 24.9, 8.5, 25.1, 42.3,
+  14.1, 20.5 and 16.5 µs shorter, 165.8 µs a verify pass in all; the mailbox lane measured 0.30, 0.45 and 0.12 ms
+  less a decode step and the NCCL lane's `mbd` 0.46, 0.76 and 0.35, so most of the
+  mailbox's gain is not in the hop itself (est.: less host work per hop).
+- **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth.
+
 ### The standalone checks (rig 1, 15:12–15:24, no model loaded)
 
 **The host writing into a card's video memory is no faster than the card reading host memory, stream memory
@@ -264,7 +291,7 @@ slowest in the engine.** `run/hop_paths.sh`; every value a median.
 - **The stamps' own cost, decode step on the repeated request, ms:** the preset with timing on (`q8t`) 99.08 and 99.10 at depth 0 against 98.62 and 98.65 (+0.46), 109.40 and 109.26 at 8,192 against 108.70 and 108.86 (+0.55), 114.83 and 115.43 at 32,768 against 114.43 and 114.74 (+0.55). Prompt reading within the spread. The F32 arm with timing (`f32t`) repeats the bytes lane: +14.44, +14.40 and +15.72 ms.
 - **The summary came too early:** it was written when the first CUDA context was freed, and llama-server frees one while it starts, so each load's summary held only its first 8–16 hops (warm-up passes of about 6 ms each) and the first hop into the last card used that card's clock before its calibration. Fixed in `c38235f98`: a summary of everything so far at every context freed, timing going on, every card calibrated before its first timed hop. The lane runs again on that build.
 
-Pending: the timing lane's second run, the NCCL lane's second run and the write-combined lane. Each result is added here with every load's value.
+Pending: the NCCL lane's second run, the write-combined lane and the coding-agent checks. Each result is added here with every load's value.
 
 ## Files
 
@@ -281,6 +308,8 @@ Pending: the timing lane's second run, the NCCL lane's second run and the write-
 | [nccl/table.md](nccl/table.md), [nccl/classes.tsv](nccl/classes.tsv) | the NCCL lane's first run (NCCL closed at start-up: the ring in every arm, and the mailbox's decode arm) |
 | [run/allreduce.sh](run/allreduce.sh), [run/allreduce_table.py](run/allreduce_table.py) | NCCL's all-reduce and send/receive benches on the nine cards (nccl-tests), and the tables from their output |
 | [allreduce/allreduce.md](allreduce/allreduce.md), [allreduce/allreduce.csv](allreduce/allreduce.csv) | their times by message size, per arm |
+| [run/hop_timing_table.py](run/hop_timing_table.py) | per-boundary hop medians from `GGML_CUDA_HOP_TIMING_FILE` CSVs |
+| [timing2/](timing2/) | the timing lane's second run: `table.md`, `classes.tsv`, `hops_by_boundary.md` and every timed hop (`hoptiming-<arm>-<pid>.csv.gz`: src, dst, bytes, path, host_ns, src_done_ns, dst_go_ns) |
 | [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
 | [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 
