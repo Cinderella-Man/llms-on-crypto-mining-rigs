@@ -1,0 +1,89 @@
+arm,what,bytes,time_us_out_of_place,time_us_in_place,wrong
+ar9,"all-reduce, 9 cards, BF16",4096,293.48,296.86,0
+ar9,"all-reduce, 9 cards, BF16",8192,409.87,405.27,0
+ar9,"all-reduce, 9 cards, BF16",16384,606.11,605.33,0
+ar9,"all-reduce, 9 cards, BF16",32768,1093.91,1098.91,0
+ar9,"all-reduce, 9 cards, BF16",65536,1820.63,1814.9,0
+ar9,"all-reduce, 9 cards, BF16",131072,3421.59,3434.22,0
+ar9,"all-reduce, 9 cards, BF16",262144,6277.66,6280.74,0
+ar9,"all-reduce, 9 cards, BF16",524288,12172.6,12151.9,0
+ar9,"all-reduce, 9 cards, BF16",1048576,24775.4,24779.1,0
+ar9,"all-reduce, 9 cards, BF16",2097152,48758.5,48674.5,0
+ar9,"all-reduce, 9 cards, BF16",4194304,96899.6,97012.0,0
+ar9f32,"all-reduce, 9 cards, F32",4096,294.72,291.33,0
+ar9f32,"all-reduce, 9 cards, F32",8192,404.95,401.11,0
+ar9f32,"all-reduce, 9 cards, F32",16384,605.93,606.73,0
+ar9f32,"all-reduce, 9 cards, F32",32768,1085.04,1087.73,0
+ar9f32,"all-reduce, 9 cards, F32",65536,1745.18,1739.01,0
+ar9f32,"all-reduce, 9 cards, F32",131072,3214.28,3206.45,0
+ar9f32,"all-reduce, 9 cards, F32",262144,6026.26,6052.93,0
+ar9f32,"all-reduce, 9 cards, F32",524288,11937.6,11922.9,0
+ar9f32,"all-reduce, 9 cards, F32",1048576,23911.8,23949.6,0
+ar9f32,"all-reduce, 9 cards, F32",2097152,48535.7,48390.1,0
+ar9f32,"all-reduce, 9 cards, F32",4194304,95850.7,95488.2,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",4096,284.76,284.07,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",8192,388.73,388.81,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",16384,589.74,589.59,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",32768,1083.58,1082.88,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",65536,1805.9,1807.91,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",131072,3427.01,3421.64,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",262144,6229.81,6234.26,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",524288,12152.9,12158.6,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",1048576,24756.4,24750.5,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",2097152,48841.2,48767.6,0
+ar9graph,"all-reduce, 9 cards, BF16, CUDA graph",4194304,96880.9,96735.9,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",4096,178.61,176.44,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",8192,305.75,305.73,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",16384,506.77,506.16,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",32768,909.28,910.86,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",65536,1644.69,1648.83,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",131072,2761.66,2765.55,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",262144,5443.89,5459.56,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",524288,11052.3,11023.2,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",1048576,21456.9,21410.5,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",2097152,42801.9,42668.7,0
+ar4,"all-reduce, cards 0-3 (one switch), BF16",4194304,85051.3,84988.0,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",4096,297.41,298.09,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",8192,402.69,409.15,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",16384,603.65,601.73,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",32768,1090.25,1089.68,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",65536,1811.91,1815.4,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",131072,3435.7,3424.76,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",262144,6951.78,6959.06,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",524288,13845.5,13794.9,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",1048576,24827.1,24817.8,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",2097152,48727.1,48799.6,0
+ar9def,"all-reduce, 9 cards, BF16, NCCL's default buffers",4194304,97037.1,96984.7,0
+sr01,"send+receive, cards 0 and 1 (one switch)",4096,197.73,202.59,0
+sr01,"send+receive, cards 0 and 1 (one switch)",8192,251.7,254.63,0
+sr01,"send+receive, cards 0 and 1 (one switch)",16384,360.82,360.26,0
+sr01,"send+receive, cards 0 and 1 (one switch)",32768,617.53,615.66,0
+sr01,"send+receive, cards 0 and 1 (one switch)",65536,866.81,867.16,0
+sr01,"send+receive, cards 0 and 1 (one switch)",131072,1716.91,1715.38,0
+sr01,"send+receive, cards 0 and 1 (one switch)",262144,2958.81,2967.19,0
+sr01,"send+receive, cards 0 and 1 (one switch)",524288,5658.56,5710.34,0
+sr01,"send+receive, cards 0 and 1 (one switch)",1048576,10716.7,10551.9,0
+sr01,"send+receive, cards 0 and 1 (one switch)",2097152,20563.5,20651.7,0
+sr01,"send+receive, cards 0 and 1 (one switch)",4194304,40466.7,40755.4,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",4096,142.34,144.64,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",8192,188.62,188.69,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",16384,293.93,293.6,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",32768,517.96,516.38,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",65536,677.92,676.29,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",131072,1330.11,1330.04,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",262144,2434.95,2413.57,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",524288,4588.88,4614.06,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",1048576,8836.43,8827.27,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",2097152,17183.4,17237.0,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",4194304,34187.2,34044.5,0
+sr05,"send+receive, cards 0 and 5 (across switches)",4096,144.07,148.19,0
+sr05,"send+receive, cards 0 and 5 (across switches)",8192,190.96,191.03,0
+sr05,"send+receive, cards 0 and 5 (across switches)",16384,297.52,295.93,0
+sr05,"send+receive, cards 0 and 5 (across switches)",32768,518.48,519.03,0
+sr05,"send+receive, cards 0 and 5 (across switches)",65536,681.46,680.07,0
+sr05,"send+receive, cards 0 and 5 (across switches)",131072,1335.58,1333.17,0
+sr05,"send+receive, cards 0 and 5 (across switches)",262144,2433.29,2466.3,0
+sr05,"send+receive, cards 0 and 5 (across switches)",524288,4653.86,4642.21,0
+sr05,"send+receive, cards 0 and 5 (across switches)",1048576,8911.41,8883.64,0
+sr05,"send+receive, cards 0 and 5 (across switches)",2097152,17432.9,17443.3,0
+sr05,"send+receive, cards 0 and 5 (across switches)",4194304,34488.6,34461.2,0

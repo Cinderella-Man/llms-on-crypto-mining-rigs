@@ -193,6 +193,34 @@ stay, the count is logged at every context freed); the lane runs again on that b
   it gains on decode.
 - **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth.
 
+### NCCL's all-reduce and send/receive (rig 2, 17:49–17:56, no model loaded)
+
+**One NCCL all-reduce across the nine cards takes 293.48 µs at 4 KiB and 24.8 ms at 1 MiB: tensor split through
+NCCL would spend est. 70 ms of a decode pass and est. 3 s of each 256-token prompt micro-batch in all-reduces.**
+NVIDIA's nccl-tests (`826b3e6`, [run/allreduce.sh](run/allreduce.sh)) against NCCL 2.32.6 for compute 6.1, every
+transport "SHM/direct" (through host memory), 10 warm-up and 50 timed iterations, no wrong values in any arm. Each value
+is one run, out-of-place time; the table also has the in-place time ([allreduce/allreduce.md](allreduce/allreduce.md),
+[allreduce/allreduce.csv](allreduce/allreduce.csv)).
+
+- **All-reduce over the nine cards, BF16, µs:** 293.48 at 4,096 B, 409.87 at 8,192, 606.11 at 16,384, 1,093.91 at
+  32,768, 24,775.40 at 1,048,576, 96,899.60 at 4,194,304 (43 MB/s of payload). F32 takes the same time for the same
+  bytes (294.72 at 4,096, 23,911.80 at 1 MiB): the link, not the sum, sets it. Launched as a CUDA graph it saves 8.72 µs
+  at 4,096 B (284.76) and 21.14 at 8,192 (388.73); NCCL's default buffers instead of 1 MiB change nothing
+  below 256 KiB and are slower at 256 and 512 KiB (6,951.78 against 6,277.66).
+- **Over the four cards behind one switch:** 178.61 µs at 4,096 B, 21,456.90 at 1 MiB: fewer ring steps, the same
+  shared uplink.
+- **Send and receive between two cards** (`sendrecv_perf`, both directions at once), µs at 4,096 / 16,384 / 32,768 B:
+  cards 0 and 1 inside one switch 197.73 / 360.82 / 617.53, cards 3 and 4 (a switch to the chipset card) 142.34 /
+  293.93 / 517.96, cards 0 and 5 across the switches 144.07 / 297.52 / 518.48. Two cards behind one switch are the
+  slowest pair: both directions cross the same uplink.
+- **What it prices, est.:** a four-token verify pass makes 96 all-reduces of 20,480 B (about 728 µs each between the
+  measured 16 and 32 KiB): about 70 ms, against the 98.7 ms the whole layer-split step takes at depth 0. Tensor split
+  would have to do a ninth of each layer on every card in the remaining 29 ms to break even, before the kernels lose
+  efficiency at a ninth of the rows (Q996's S). A 256-token micro-batch makes 96 all-reduces of 1,310,720 B, about
+  30.8 ms each: about 3.0 s against layer split's 1.18 s for those tokens. Through NCCL, tensor split would read prompts
+  about 2.5 times slower and at best tie on decode; a GPU-driven all-reduce that is several times faster at these sizes
+  (Q996's star through pinned host memory, est. 70–130 µs) is what could change that, and Q1949 waits on it.
+
 ### The standalone checks (rig 1, 15:12–15:24, no model loaded)
 
 **The host writing into a card's video memory is no faster than the card reading host memory, stream memory
@@ -236,7 +264,7 @@ slowest in the engine.** `run/hop_paths.sh`; every value a median.
 - **The stamps' own cost, decode step on the repeated request, ms:** the preset with timing on (`q8t`) 99.08 and 99.10 at depth 0 against 98.62 and 98.65 (+0.46), 109.40 and 109.26 at 8,192 against 108.70 and 108.86 (+0.55), 114.83 and 115.43 at 32,768 against 114.43 and 114.74 (+0.55). Prompt reading within the spread. The F32 arm with timing (`f32t`) repeats the bytes lane: +14.44, +14.40 and +15.72 ms.
 - **The summary came too early:** it was written when the first CUDA context was freed, and llama-server frees one while it starts, so each load's summary held only its first 8–16 hops (warm-up passes of about 6 ms each) and the first hop into the last card used that card's clock before its calibration. Fixed in `c38235f98`: a summary of everything so far at every context freed, timing going on, every card calibrated before its first timed hop. The lane runs again on that build.
 
-Pending: the timing lane's second run, the NCCL lane's second run, NCCL's all-reduce bench and the write-combined lane. Each result is added here with every load's value.
+Pending: the timing lane's second run, the NCCL lane's second run and the write-combined lane. Each result is added here with every load's value.
 
 ## Files
 
@@ -251,6 +279,8 @@ Pending: the timing lane's second run, the NCCL lane's second run, NCCL's all-re
 | [ring/table.md](ring/table.md), [ring/classes.tsv](ring/classes.tsv) | the ring lane's tables (chunks and slot size), the same figures |
 | [timing/table.md](timing/table.md), [timing/classes.tsv](timing/classes.tsv) | the timing lane's first run (the stamps' cost) |
 | [nccl/table.md](nccl/table.md), [nccl/classes.tsv](nccl/classes.tsv) | the NCCL lane's first run (NCCL closed at start-up: the ring in every arm, and the mailbox's decode arm) |
+| [run/allreduce.sh](run/allreduce.sh), [run/allreduce_table.py](run/allreduce_table.py) | NCCL's all-reduce and send/receive benches on the nine cards (nccl-tests), and the tables from their output |
+| [allreduce/allreduce.md](allreduce/allreduce.md), [allreduce/allreduce.csv](allreduce/allreduce.csv) | their times by message size, per arm |
 | [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
 | [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 
@@ -266,6 +296,10 @@ python3 -I bench/deep_lane/deep_table.py <OUT> --control q8
 # tensor split against layer split, llama-bench of a build linked with NCCL (fork pascal-p106-v5-tp-drmshare)
 RIG=<rig> BENCH_BIN=<local llama-bench> MODEL=<first shard on the rig> OUT=<folder> \
   bash docs/data/2026-11-28_hop_speedup/run/tensor_bench.sh
+# NCCL's all-reduce and send/receive (nccl-tests built with MPI=0 against a static NCCL for compute 6.1), then the tables
+RIG=<rig> BIN_DIR=<folder with all_reduce_perf and sendrecv_perf> OUT=<folder> \
+  bash docs/data/2026-11-28_hop_speedup/run/allreduce.sh
+python3 -I docs/data/2026-11-28_hop_speedup/run/allreduce_table.py <folder>/out
 # the model's tensors by tensor-split placement (on any machine with the GGUF shards that hold the weights)
 python3 -I docs/data/2026-11-28_hop_speedup/run/tp_sizes.py <shard 1> <shard 2>
 ```
