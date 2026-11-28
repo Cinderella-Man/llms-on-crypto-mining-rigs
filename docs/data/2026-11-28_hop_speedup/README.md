@@ -41,6 +41,7 @@ and classes every setting against the control: gain, negligible or loss.
 | `ring` | next free | `q8` the preset (2 chunks); `c4`, `c8` 4 and 8 chunks; `s1m` 1 MiB slots | the staged ring's own settings on the release line |
 | `timing` | next free | on the hop-paths build: `q8` the preset, timing off; `q8t` the preset with `GGML_CUDA_HOP_TIMING=1`; `f32t` F32 hops with timing; `mbdt` the decode mailbox with timing | each hop's time in the engine per path and size class, and whether the host or the card waits (`q8` against `q8t` is the stamps' own cost) |
 | `wc` | next free | on the hop-paths build: `q8` the preset; `wcr` the staged ring's slots write-combined (`GGML_CUDA_HOP_WC=1`); `mbd` the decode mailbox; `mbdw` the same with its slots write-combined (`GGML_CUDA_HOP_WC=2`) | whether write-combined host buffers move a hop faster |
+| `nccl` | next free | on the hop-paths build linked with NCCL: `q8` the preset; `ncd` NCCL for hops up to 64 KiB (`GGML_CUDA_HOP_NCCL=1 GGML_CUDA_HOP_NCCL_MAX_KB=64`); `nca` NCCL for every hop; `mbd` the decode mailbox | whether NCCL's shared host memory transport moves a hop faster than the staged ring or the mailbox |
 
 The mailbox (`GGML_CUDA_HOP_MAILBOX`, Q682) puts one kernel on each card: the sender streams the bytes into a ring of
 pinned host memory mapped into both cards and sets a sequence flag after each chunk; the receiver polls the flag and
@@ -57,7 +58,7 @@ protocol, which doubles the bytes on the wire.
   run on a P106 under driver 580, and how fast does their signal cross from one card's stream to another's against an
   event?
 
-## The two new switches (fork branch `pascal-p106-v5-hop-paths`)
+## The new switches (fork branch `pascal-p106-v5-hop-paths`)
 
 - `GGML_CUDA_HOP_TIMING=1` times each hop between two cards inside the running engine: a one-thread kernel on the
   sending card stamps that card's `%globaltimer` just before the hop, another on the receiving card just after the hop is
@@ -67,6 +68,8 @@ protocol, which doubles the bytes on the wire.
   timing events, which change the token on these cards.
 - `GGML_CUDA_HOP_WC` allocates the hop buffers write-combined: bit 0 the staged ring's slots, bit 1 the mailbox's slots
   and gate buffers. The host never reads them.
+- `GGML_CUDA_HOP_NCCL` (1: pairs without peer access, 2: every pair) hands each hop to NCCL as one group, an `ncclSend` on the sending card's stream and an `ncclRecv` on the receiving card's, so NCCL picks its transport (on this board its shared host memory transport); `GGML_CUDA_HOP_NCCL_MAX_KB` leaves larger hops to the other paths. It needs a build with NCCL: `scripts/build_llamacpp_docker.sh` takes `NCCL_ROOT`, and NCCL 2.32.6 built with `make -j8 src.build NVCC_GENCODE="-gencode=arch=compute_61,code=sm_61 -gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_61,code=compute_61"` links statically, so the rig needs no NCCL install (the RTX 30 code is for checks on a build machine: with only compute 6.1 code NCCL's setup fails on an RTX 3090, `cudaArch 860 dynamic smem 82240 exceeds device/fn maxSharedMem 53088`, and the hops fall back to the other paths). On a build machine's two RTX 3090s `test-hop-mailbox` passes with every hop through NCCL (160 hops, "via SHM/direct") and with `GGML_CUDA_HOP_NCCL_MAX_KB=64` (120 hops through NCCL, the prompt-sized ones on the other paths).
+- **Tensor split with NCCL runs Flash-Next only with its fused GDN steps off.** On the build machine's three RTX 3090s `llama-bench -sm tensor` aborted with the defaults and ran with `LLAMA_GDN_FUSE=0 GGML_CUDA_GDN_FUSE=0` (registry Q877); `run/tensor_bench.sh` measures it on the rig.
 - Both are off by default. The build (`926fea4d4`, `TESTS=1`) adds no compiler warning, and on a build machine's two
   cards the fork's `test-hop-mailbox` passes every ring setting plain, with `GGML_CUDA_HOP_WC=3` and with timing on (the
   cards' clocks related to the host's to within 2.3 and 3.0 µs, 160 hops timed, none without both stamps).
@@ -163,6 +166,7 @@ load's value.
 |---|---|
 | [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`) on top of `bench/deep_lane/remote.sh` |
 | [run/hop_paths.sh](run/hop_paths.sh) | the standalone checks (`vram_write`, `memops_check`) and C140's hop bench (`megakernel_p106 --hop`) on an idle rig, ~15 minutes |
+| [run/tensor_bench.sh](run/tensor_bench.sh) | tensor split against layer split on the rig with `llama-bench`, the all-reduce through NCCL and without |
 | [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
 | [bytes/table.md](bytes/table.md), [bytes/classes.tsv](bytes/classes.tsv) | the bytes lane's tables, the same figures |
 | [hop_paths/](hop_paths/) | the standalone checks: `vram_<card>.csv` (`vram_write`), `memops_<A>_<B>.txt` (`memops_check`), `hop_<A>_<B>.csv` (`megakernel_p106 --hop`, CSV columns section, mix, stages = bytes, variant, grid, key, value, unit) |
