@@ -45,6 +45,11 @@
 #     JOBS=N: parallel compile jobs (default: all cores), e.g. on a shared build machine
 #     RPC=1: also build ggml-rpc-server with -DGGML_RPC=ON, so llama-server can use the cards of other rigs (--rpc);
 #     the fork needs its Q743 branch or later for this
+#     NCCL_ROOT=<folder>: build with NCCL (-DGGML_CUDA_NCCL=ON) from that folder (include/nccl.h and lib/libnccl.a or
+#     libnccl.so; a static libnccl.a needs nothing installed on the rig), which must exist at the same path in the
+#     container (DOCKER_ARGS="-v <disk>:<disk>"); the tarball's name gets -nccl. NCCL for compute 6.1:
+#     make -j8 src.build NVCC_GENCODE="-gencode=arch=compute_61,code=sm_61" in NCCL's sources (Miner Llama's
+#     GGML_CUDA_HOP_NCCL, docs/data/2026-11-28_hop_speedup)
 #     HF_UI_VERSION=b<N>: the upstream release whose web page the build embeds, instead of the one the script picks
 #     (see above); a -e HF_UI_VERSION=... in DOCKER_ARGS wins over this
 #     DOCKER_ARGS: extra `docker run` arguments, e.g. a label the build machine's policy asks for
@@ -160,13 +165,14 @@ BODY='
     fi
     [ -n "$SCHED_COPIES" ] && name=$name-sched$SCHED_COPIES
     [ "$RPC" = 1 ] && case "$name" in *rpc*) ;; *) name=$name-rpc ;; esac
+    [ -n "${NCCL_ROOT:-}" ] && name=$name-nccl
     for p in $PATCHES; do
         git apply -v "$WORK/$p"
         name=$name-$(basename "$p" .diff)
     done
 
     cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
-        -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=61 -DGGML_CUDA_NCCL=OFF -DCMAKE_CUDA_FLAGS=-Wno-deprecated-gpu-targets \
+        -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=61 -DGGML_CUDA_NCCL=$([ -n "${NCCL_ROOT:-}" ] && echo ON || echo OFF) -DCMAKE_CUDA_FLAGS=-Wno-deprecated-gpu-targets \
         -DGGML_NATIVE=OFF -DGGML_SSE42=ON -DGGML_AVX=OFF -DGGML_AVX2=OFF -DGGML_AVX512=OFF \
         -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_BMI2=OFF -DGGML_AVX_VNNI=OFF \
         -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=$([ "$TESTS" = 1 ] && echo ON || echo OFF) \
@@ -229,9 +235,10 @@ BODY='
 if [ "${NATIVE:-0}" = 1 ]; then
     env -i HOME="$HOME" PATH="$CUDA_HOME/bin:$PATH" CUDACXX="$CUDA_HOME/bin/nvcc" NATIVE=1 WORK="$WORK" \
         REF="$REF" PATCH="$PATCH" PATCHES="${PATCHES:-}" TESTS="${TESTS:-0}" CHECK_TOOLS="${CHECK_TOOLS:-1}" \
+        NCCL_ROOT="${NCCL_ROOT:-}" \
         EXTRA_TARGETS="${EXTRA_TARGETS:-}" SCHED_COPIES="${SCHED_COPIES:-}" RPC="${RPC:-0}" JOBS="${JOBS:-}" \
         HF_UI_VERSION="${HF_UI_VERSION:-}" bash -euo pipefail -c "$BODY"
 else
-    docker run --rm ${DOCKER_ARGS:-} ${UI_ENV[@]+"${UI_ENV[@]}"} -e REF="$REF" -e PATCH="$PATCH" -e PATCHES="${PATCHES:-}" -e TESTS="${TESTS:-0}" -e CHECK_TOOLS="${CHECK_TOOLS:-1}" -e EXTRA_TARGETS="${EXTRA_TARGETS:-}" -e SCHED_COPIES="${SCHED_COPIES:-}" -e RPC="${RPC:-0}" -e JOBS="${JOBS:-}" -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+    docker run --rm ${DOCKER_ARGS:-} ${UI_ENV[@]+"${UI_ENV[@]}"} -e REF="$REF" -e PATCH="$PATCH" -e PATCHES="${PATCHES:-}" -e TESTS="${TESTS:-0}" -e CHECK_TOOLS="${CHECK_TOOLS:-1}" -e EXTRA_TARGETS="${EXTRA_TARGETS:-}" -e SCHED_COPIES="${SCHED_COPIES:-}" -e RPC="${RPC:-0}" -e JOBS="${JOBS:-}" -e NCCL_ROOT="${NCCL_ROOT:-}" -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
         -v "$WORK:/work" "$IMAGE" bash -euo pipefail -c "$BODY"
 fi
