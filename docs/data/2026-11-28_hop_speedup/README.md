@@ -309,6 +309,29 @@ report's tables).
   40,815 J of card energy a task against 29,991 and 34,497: longer replies at temperature 1), which equal work holds
   fixed; the cards' joules a task at equal work were 29,437 and 29,428 against 29,814 and 29,762 (−1.2 %).
 
+### NCCL's latency settings (rig 2, 20:29–20:37, no model loaded)
+
+**None of NCCL's settings makes its all-reduce faster here: its own choice per size already is the fastest, about
+290 µs at 4 KiB.** The same nccl-tests build and script (`ARMS="ar9 arLL arLL128 arSimple arTree arTreeLL arMemcpy arCh1
+sr34 sr34memcpy"`), each arm one change from the plain run; no wrong values
+([allreduce2/allreduce.md](allreduce2/allreduce.md), [allreduce2/allreduce.csv](allreduce2/allreduce.csv)).
+
+- **The plain run again:** 295.49 µs at 4,096 B, 409.22 at 8,192, 611.89 at 16,384, 24,778.60 at 1 MiB (the first
+  run: 293.48, 409.87, 606.11, 24,775.40).
+- **The protocols:** the low-latency protocol alone (`NCCL_PROTO=LL`) is as fast at 4,096 B (302.44) and slower from
+  8,192 on (458.70, 758.72 at 16,384, 46,618.70 at 1 MiB); `Simple` alone is slower at 4,096 (846.33) and the same from
+  8,192 on (401.16, 608.30); `LL128` is slower at every size (1,038.41 at 4,096). So NCCL already takes `LL` for the
+  smallest messages and `Simple` above.
+- **The tree** (`NCCL_ALGO=Tree`, a chain inside one machine) is slower at every size up to 1 MiB (853.18 at 4,096,
+  2,292.93 at 16,384), with or without `LL`.
+- **Copy engines for the shared memory transport** (`NCCL_SHM_USE_CUDA_MEMCPY=1`): the same as the plain run (290.82,
+  605.19, 24,795.40), and for a pair's send and receive the same too (141.57 against 143.12 µs at 4,096). **One
+  channel** instead of two: the same (294.82, 602.02, 24,351.50).
+- **What it means:** about 290 µs for the smallest all-reduce over nine cards is NCCL's floor on this board, from its
+  ring of 16 steps through host memory. Tensor split needs an exchange several times faster than that, which only a
+  different design gives (Q996: every card writes its part to pinned host memory, the host sums, every card reads
+  the sum back, two legs instead of sixteen).
+
 ### The standalone checks (rig 1, 15:12–15:24, no model loaded)
 
 **The host writing into a card's video memory is no faster than the card reading host memory, stream memory
@@ -374,6 +397,7 @@ Pending: tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with
 | [wc/table.md](wc/table.md), [wc/classes.tsv](wc/classes.tsv) | the write-combined lane's tables |
 | [agent-c4/](agent-c4/) | the coding-agent check of four chunks a hop: `agent.tsv` (one row a run), `classes.tsv` (each measure's class against the preset), `compare.md`, `gonogo.md`, `report_table.md` |
 | [nccl2/table.md](nccl2/table.md), [nccl2/classes.tsv](nccl2/classes.tsv) | the NCCL lane's second run (NCCL carrying the hops) |
+| [allreduce2/allreduce.md](allreduce2/allreduce.md), [allreduce2/allreduce.csv](allreduce2/allreduce.csv) | NCCL's latency settings, each one change from the plain all-reduce |
 | [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
 | [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 

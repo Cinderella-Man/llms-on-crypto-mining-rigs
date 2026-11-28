@@ -1,0 +1,111 @@
+arm,what,bytes,time_us_out_of_place,time_us_in_place,wrong
+ar9,"all-reduce, 9 cards, BF16",4096,295.49,296.94,0
+ar9,"all-reduce, 9 cards, BF16",8192,409.22,419.12,0
+ar9,"all-reduce, 9 cards, BF16",16384,611.89,611.13,0
+ar9,"all-reduce, 9 cards, BF16",32768,1107.88,1098.64,0
+ar9,"all-reduce, 9 cards, BF16",65536,1825.46,1824.75,0
+ar9,"all-reduce, 9 cards, BF16",131072,3423.45,3403.51,0
+ar9,"all-reduce, 9 cards, BF16",262144,6289.56,6276.51,0
+ar9,"all-reduce, 9 cards, BF16",524288,12165.0,12208.1,0
+ar9,"all-reduce, 9 cards, BF16",1048576,24778.6,24919.1,0
+ar9,"all-reduce, 9 cards, BF16",2097152,48996.6,48930.0,0
+ar9,"all-reduce, 9 cards, BF16",4194304,96938.9,97624.2,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",4096,302.44,296.76,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",8192,458.7,457.01,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",16384,758.72,751.9,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",32768,1457.71,1451.21,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",65536,2903.7,2899.08,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",131072,5907.02,5891.61,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",262144,11717.1,11695.4,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",524288,23290.1,23343.3,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",1048576,46618.7,46534.8,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",2097152,93012.8,93059.1,0
+arLL,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL",4194304,185920.0,185928.0,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",4096,1038.41,1041.59,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",8192,1037.8,1045.68,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",16384,1030.2,1042.01,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",32768,1703.39,1698.58,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",65536,3331.65,3339.91,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",131072,6531.0,6520.87,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",262144,12804.7,12852.8,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",524288,26052.0,26091.5,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",1048576,48937.5,48942.6,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",2097152,97387.4,97405.4,0
+arLL128,"all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",4194304,195883.0,196147.0,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",4096,846.33,852.84,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",8192,401.16,398.08,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",16384,608.3,602.63,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",32768,1092.04,1091.71,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",65536,1809.07,1816.79,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",131072,3440.6,3429.48,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",262144,6291.91,6274.57,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",524288,12156.2,12169.3,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",1048576,24872.1,24811.2,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",2097152,48670.9,48932.9,0
+arSimple,"all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",4194304,97014.6,97292.9,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",4096,853.18,851.13,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",8192,1359.89,1360.03,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",16384,2292.93,2284.87,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",32768,4071.08,4070.9,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",65536,6690.5,6268.44,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",131072,11492.5,11786.8,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",262144,25847.1,24475.7,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",524288,31154.6,30836.1,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",1048576,44194.7,43331.6,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",2097152,68380.0,68563.5,0
+arTree,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",4194304,115638.0,115186.0,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",4096,1545.72,1560.81,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",8192,2770.93,2742.28,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",16384,3190.14,3205.47,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",32768,4068.55,4091.35,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",65536,5954.02,5922.72,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",131072,9344.98,9385.9,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",262144,16044.5,16074.0,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",524288,29609.3,29613.4,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",1048576,56012.6,55753.1,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",2097152,109140.0,107630.0,0
+arTreeLL,"all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",4194304,214148.0,212609.0,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",4096,290.82,291.06,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",8192,408.08,415.42,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",16384,605.19,609.06,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",32768,1096.04,1100.37,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",65536,1811.9,1818.12,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",131072,3433.38,3442.57,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",262144,6259.68,6238.19,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",524288,12158.1,12170.1,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",1048576,24795.4,24776.3,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",2097152,48837.7,48956.2,0
+arMemcpy,"all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",4194304,97168.2,96986.9,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",4096,294.82,294.44,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",8192,398.29,407.75,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",16384,602.02,597.9,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",32768,1099.6,1092.83,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",65536,1995.63,1999.08,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",131072,3390.34,3370.21,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",262144,6206.61,6183.36,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",524288,12472.5,12478.5,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",1048576,24351.5,24328.8,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",2097152,48682.6,48786.9,0
+arCh1,"all-reduce, 9 cards, BF16, one channel",4194304,96313.1,96397.0,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",4096,143.12,142.05,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",8192,188.43,191.13,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",16384,292.8,294.19,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",32768,516.66,515.67,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",65536,673.6,674.22,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",131072,1327.48,1326.94,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",262144,2406.42,2413.07,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",524288,4614.39,4635.16,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",1048576,8768.29,8762.01,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",2097152,17131.7,17132.5,0
+sr34,"send+receive, cards 3 and 4 (switch to chipset)",4194304,34098.6,34138.1,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",4096,141.57,143.6,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",8192,188.27,187.84,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",16384,294.35,294.42,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",32768,516.67,516.68,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",65536,674.15,673.62,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",131072,1326.96,1327.2,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",262144,2407.16,2391.17,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",524288,4624.11,4614.44,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",1048576,8805.43,8804.4,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",2097152,17163.8,17161.9,0
+sr34memcpy,"send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",4194304,34098.9,34111.0,0
