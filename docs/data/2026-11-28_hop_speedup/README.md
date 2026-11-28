@@ -172,6 +172,27 @@ top of its share.** Build `41d48f303` (fork branch `pascal-p106-v5-tp-drmshare`,
   rules there: tensor split gains only if 96 all-reduces plus a ninth of each layer on every card beat a whole layer on
   one card, the two numbers Q996 measures. A model that fits as it is (Qwen3.6-35B-A3B, Q1950) measures it end to end.
 
+### The NCCL lane, first run (rig 2, 16:35–17:49)
+
+**This run did not measure NCCL hops: the NCCL path closed while the server started, so every timed hop took the
+staged ring.** Build `0c61e0607` with NCCL 2.32.6. NCCL made its communicators for the nine cards at the first hop and
+moved 8 hops (0.17 MiB); the summary that came when llama-server freed its first context, during start-up, also
+destroyed the communicators, and every later hop fell back to the staged ring. Fixed in `6b71f2ebd` (the communicators
+stay, the count is logged at every context freed); the lane runs again on that build.
+
+- **Decode step on the repeated request (pass 2), ms:** with NCCL closed, `ncd` and `nca` ran the preset's ring and
+  matched it: `ncd` 99.38 and 98.72 at depth 0 against 98.68 and 98.75 (+0.33), 108.86 and 108.91 at 8,192 against
+  109.71 and 109.29 (−0.61), 114.57 and 114.56 at 32,768 against 114.41 and 114.63 (+0.05); `nca` +0.03, −0.67,
+  −0.11.
+- **The first request after a load was slower in both NCCL arms** (pass 1 at depth 0: `ncd` 157.98 and 123.05 ms a
+  step, `nca` 119.34 and 119.77, against 103.58 and 103.42), so generation over all depths reads −6.3 % and −4.0 %.
+  The cause was not measured; the second run shows whether it stays with NCCL running.
+- **The mailbox for decode hops (`mbd`) gained again:** 98.33 and 98.18 at depth 0 (−0.46), 108.94 and 108.53 at
+  8,192 (−0.76), 114.10 and 114.23 at 32,768 (−0.35), all three a gain; prompts within the spread (−2.4 %, −0.8 %,
+  −0.1 %), generation over all depths −0.2 % (negligible). With the mailbox lane that is two runs on two rigs where
+  it gains on decode.
+- **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth.
+
 ### The standalone checks (rig 1, 15:12–15:24, no model loaded)
 
 **The host writing into a card's video memory is no faster than the card reading host memory, stream memory
@@ -215,7 +236,7 @@ slowest in the engine.** `run/hop_paths.sh`; every value a median.
 - **The stamps' own cost, decode step on the repeated request, ms:** the preset with timing on (`q8t`) 99.08 and 99.10 at depth 0 against 98.62 and 98.65 (+0.46), 109.40 and 109.26 at 8,192 against 108.70 and 108.86 (+0.55), 114.83 and 115.43 at 32,768 against 114.43 and 114.74 (+0.55). Prompt reading within the spread. The F32 arm with timing (`f32t`) repeats the bytes lane: +14.44, +14.40 and +15.72 ms.
 - **The summary came too early:** it was written when the first CUDA context was freed, and llama-server frees one while it starts, so each load's summary held only its first 8–16 hops (warm-up passes of about 6 ms each) and the first hop into the last card used that card's clock before its calibration. Fixed in `c38235f98`: a summary of everything so far at every context freed, timing going on, every card calibrated before its first timed hop. The lane runs again on that build.
 
-Pending: the timing lane's second run, the NCCL lane (rig 2) and the write-combined lane. Each result is added here with every load's value.
+Pending: the timing lane's second run, the NCCL lane's second run, NCCL's all-reduce bench and the write-combined lane. Each result is added here with every load's value.
 
 ## Files
 
@@ -229,6 +250,7 @@ Pending: the timing lane's second run, the NCCL lane (rig 2) and the write-combi
 | [hop_paths/](hop_paths/) | the standalone checks: `vram_<card>.csv` (`vram_write`), `memops_<A>_<B>.txt` (`memops_check`), `hop_<A>_<B>.csv` (`megakernel_p106 --hop`, CSV columns section, mix, stages = bytes, variant, grid, key, value, unit) |
 | [ring/table.md](ring/table.md), [ring/classes.tsv](ring/classes.tsv) | the ring lane's tables (chunks and slot size), the same figures |
 | [timing/table.md](timing/table.md), [timing/classes.tsv](timing/classes.tsv) | the timing lane's first run (the stamps' cost) |
+| [nccl/table.md](nccl/table.md), [nccl/classes.tsv](nccl/classes.tsv) | the NCCL lane's first run (NCCL closed at start-up: the ring in every arm, and the mailbox's decode arm) |
 | [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
 | [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 
