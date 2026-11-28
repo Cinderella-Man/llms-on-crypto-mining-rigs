@@ -16,11 +16,16 @@
 #            at every size there); needs that build
 #   tensor0  -sm tensor, GGML_CUDA_ALLREDUCE=none: the Meta backend's own exchange, no NCCL (what a build without NCCL
 #            gets on Pascal)
+#   tensorac -sm tensor through NCCL, all-reduces issued asynchronously (GGML_META_ASYNC_AR=1) and each layer's output
+#            projection and FFN in 2 token chunks, so one chunk's all-reduce overlaps the next chunk's work
+#            (LLAMA_TP_CHUNKS=2; qwen35 models only: Qwen3.6-35B-A3B, the Qwen3.8 dense models); needs that build
+# For Qwen3.6-35B-A3B (2026-11-28, Q1950) the run used TS=1/1/1/1/1/1/1/1/1 and ARMS="layer tensor tensorbf tensor0
+# tensorac": the file fits nine 6 GB cards in either split.
 # Measures pp (prompt reading of PP tokens) and tg (generation of TG tokens), tokens per second, per arm.
 # Run from a machine that runs only ssh and tar. Env: RIG, BENCH_BIN (local llama-bench of that build), MODEL (first
 # shard on the rig), OUT (local folder), RDIR (rig folder, default /var/tmp/tensor-bench, removed at the end), TS
 # (default the v5 preset's 6/6/6/6/5/6/5/6/3), PP (default 512,2048), TG (default 32), REPS (default 3), ARMS (default
-# "layer tensor tensorbf tensor0").
+# "layer tensor tensorbf tensor0"; tensorac on request).
 set -uo pipefail
 : "${RIG:?}" "${BENCH_BIN:?}" "${MODEL:?}" "${OUT:?}"
 RDIR=${RDIR:-/var/tmp/tensor-bench}
@@ -45,6 +50,7 @@ for arm in $ARMS; do
     tensor) A="-sm tensor"; E="" ;;
     tensorbf) A="-sm tensor"; E="GGML_CUDA_NCCL_BF16_MIN_NE=0" ;;
     tensor0) A="-sm tensor"; E="GGML_CUDA_ALLREDUCE=none" ;;
+    tensorac) A="-sm tensor"; E="GGML_META_ASYNC_AR=1 LLAMA_TP_CHUNKS=2" ;;
     *) log "unknown arm $arm"; continue ;;
   esac
   log "arm $arm: $A ${E:-(no extra variable)}"
