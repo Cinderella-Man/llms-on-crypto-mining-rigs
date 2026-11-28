@@ -62,10 +62,12 @@ Sizes from the Hugging Face API. The KL divergence column is Unsloth's own measu
   files were made with upstream b12600 in upstream's layout.
 - **The expert down-projections are 1,152 wide,** which the 256-wide K and IQ types cannot hold, so every file stores
   them in a 32-wide type (Q5_0, Q8_0 or IQ4_NL) whatever its name says (bartowski's card: 31.3 % of the weights).
-- **Every GGUF above is a re-quantization of a BF16 copy of the maker's 4-bit weights.** Upstream llama.cpp can now
-  keep the maker's NVFP4 experts as they are (`convert_hf_to_gguf.py`'s pass-through, upstream
-  [#33062](https://github.com/ggml-org/llama.cpp/pull/33062), b12826); nobody has published such a file yet. It
-  would hold exactly the maker's expert weights at est. 20 GB (Q1956).
+- **Every GGUF above is a re-quantization of a BF16 copy of the maker's 4-bit weights.** A 4-bit GGUF rounds those
+  weights a second time; Q8_0 keeps them almost exactly, which is why the first rig file is a Q8_0 made from the
+  maker's own checkpoint (Q1960). Upstream llama.cpp can now also keep the maker's NVFP4 experts as they are
+  (`convert_hf_to_gguf.py`'s pass-through, upstream [#33062](https://github.com/ggml-org/llama.cpp/pull/33062),
+  b12826); nobody has published such a file yet. It would hold exactly the maker's expert weights at est. 20 GB
+  (Q1956).
 - **Draft files:** Unsloth's `Mainline_Support/dspark-Inkling-2-Mini-Q8_0.gguf_file` (0.504 GB) is the drafter in
   upstream's format.
 
@@ -202,8 +204,9 @@ only the coding-agent check on the rig can show (Q1955).
 2. **The looped layers' cache on their own cards** (Q1953): a small change to the layer placement, checked by counting
    the graph's cross-card copies on a build machine with a random `inkling2_loop` model, so no download is needed. It
    would also help upstream's users with more than one GPU.
-3. **One file downloaded, on the owner's OK** (Q1954): Unsloth's `Mainline_Support/Inkling-2-Mini-UD-Q4_K_XL.gguf_file`
-   (17.63 GB), the quality bar this project uses for its own files. First load on a rig: 131,072 tokens, then 262,144,
+3. **Our own files from the maker's checkpoint** (Q1960): the maker's 19.53 GB download, a BF16 GGUF as the quality
+   reference and a Q8_0 GGUF (est. 27.8 GB) for the rig. Q8_0 costs est. 3.4 tok/s against UD-Q4_K_XL (16.0 against
+   19.4) and still fits 524,288 tokens with an F16 cache. First load on a rig (Q1954): 131,072 tokens, then 262,144,
    524,288 and 1,048,576; greedy replies against a build machine's.
 4. **The coding-agent check against Flash-Next's v5 preset** (Q1955).
 5. **Later:** our own NVFP4 pass-through file, the maker's exact expert weights (Q1956; the maker's 19.53 GB download);

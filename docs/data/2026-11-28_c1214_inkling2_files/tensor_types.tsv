@@ -1,0 +1,4 @@
+source_type	output_type	tensors	MiB_before	MiB_after
+bf16	q8_0	226	49655.14	26379.18
+f32	f32	478	140.58	140.58
+all	all	704	49795.72	26519.76
