@@ -145,6 +145,33 @@ clocks.
   bench predicted, and they cost 1.1 % of prompt speed at depth 32,768. The agent check decides it (Q1943).
 - **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth.
 
+### Tensor split (rig 1, 16:50–16:57)
+
+**Flash-Next does not fit nine 6 GB cards in tensor split: every card needs its own copy of 1,883 MiB of weights on
+top of its share.** Build `41d48f303` (fork branch `pascal-p106-v5-tp-drmshare`, linked with NCCL 2.32.6),
+`llama-bench` with `-ngl 99 -fa 1 -lm dio -ts 6/6/6/6/5/6/5/6/3`, the fused GDN steps off, no preset switches.
+
+- **Layer split** (`-sm layer`, the control): prompts of 512 tokens at 75.90 tok/s and of 2,048 tokens at 151.98,
+  generation of 32 tokens at 14.70 (each the mean of 3 repetitions; standard deviation 1.16, 1.69 and 0.03; table in
+  [tensor/layer.md](tensor/layer.md)). These are `llama-bench` diagnostics without the preset, not the rig's speed.
+- **Tensor split, every arm** (all-reduce through NCCL, in BF16, and the Meta backend's own exchange): stopped while
+  loading, `cudaMalloc` of 6,144.35 MiB on card 1 out of memory (the card has 6,068 MiB).
+- **Why:** llama.cpp's tensor split cuts the weights it has a rule for across the cards and copies every other weight
+  whole onto each card ([run/tp_sizes.py](run/tp_sizes.py) sums the file's tensors by that rule;
+  [tensor/tp_sizes.txt](tensor/tp_sizes.txt)). For this file 34,107.2 MiB are cut (the experts 32,400.0 MiB) and
+  1,883.3 MiB are copied: the hyper-connection matrices (`hc_attn_up`, `hc_attn_down`, `hc_ffn_up`, `hc_ffn_down`,
+  300.0 MiB each over 48 layers), the token embedding 260.5 MiB, the expert routers 240.0, the shared experts 101.4,
+  the sparse-attention indexer's projections 37.5 and smaller tensors. With an even ninth of the cut weights a card
+  holds 3,789.7 + 1,883.3 = 5,673.0 MiB of weights before any KV cache or compute buffer, with the preset's split card 1
+  holds about 6,060. Fitting Flash-Next needs rules that cut the hyper-connection matrices, the shared experts and the
+  routers too (Q1949).
+- **What it could give once it fits, est.:** a 256-token prompt micro-batch makes 96 all-reduces of 256 × 2,560 values
+  (1,310,720 B each in BF16); a ring all-reduce moves about 1.8 times that through each card's link in each direction,
+  and the four cards behind each switch share one PCIe 1.0 x1 uplink, so est. ≥ 3.6 s of transfer for 256 tokens
+  against the 1.18 s layer split takes for them at depth 8,192: prompts est. lose. Decode passes are small, so latency
+  rules there: tensor split gains only if 96 all-reduces plus a ninth of each layer on every card beat a whole layer on
+  one card, the two numbers Q996 measures. A model that fits as it is (Qwen3.6-35B-A3B, Q1950) measures it end to end.
+
 ### The standalone checks (rig 1, 15:12–15:24, no model loaded)
 
 **The host writing into a card's video memory is no faster than the card reading host memory, stream memory
@@ -188,13 +215,13 @@ slowest in the engine.** `run/hop_paths.sh`; every value a median.
 - **The stamps' own cost, decode step on the repeated request, ms:** the preset with timing on (`q8t`) 99.08 and 99.10 at depth 0 against 98.62 and 98.65 (+0.46), 109.40 and 109.26 at 8,192 against 108.70 and 108.86 (+0.55), 114.83 and 115.43 at 32,768 against 114.43 and 114.74 (+0.55). Prompt reading within the spread. The F32 arm with timing (`f32t`) repeats the bytes lane: +14.44, +14.40 and +15.72 ms.
 - **The summary came too early:** it was written when the first CUDA context was freed, and llama-server frees one while it starts, so each load's summary held only its first 8–16 hops (warm-up passes of about 6 ms each) and the first hop into the last card used that card's clock before its calibration. Fixed in `c38235f98`: a summary of everything so far at every context freed, timing going on, every card calibrated before its first timed hop. The lane runs again on that build.
 
-Pending: the timing lane's second run, the NCCL lane (rig 2), the write-combined lane and tensor split. Each result is added here with every load's value.
+Pending: the timing lane's second run, the NCCL lane (rig 2) and the write-combined lane. Each result is added here with every load's value.
 
 ## Files
 
 | File | What |
 |---|---|
-| [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`) on top of `bench/deep_lane/remote.sh` |
+| [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`, `nccl`) on top of `bench/deep_lane/remote.sh` |
 | [run/hop_paths.sh](run/hop_paths.sh) | the standalone checks (`vram_write`, `memops_check`) and C140's hop bench (`megakernel_p106 --hop`) on an idle rig, ~15 minutes |
 | [run/tensor_bench.sh](run/tensor_bench.sh) | tensor split against layer split on the rig with `llama-bench`, the all-reduce through NCCL and without |
 | [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
@@ -202,6 +229,8 @@ Pending: the timing lane's second run, the NCCL lane (rig 2), the write-combined
 | [hop_paths/](hop_paths/) | the standalone checks: `vram_<card>.csv` (`vram_write`), `memops_<A>_<B>.txt` (`memops_check`), `hop_<A>_<B>.csv` (`megakernel_p106 --hop`, CSV columns section, mix, stages = bytes, variant, grid, key, value, unit) |
 | [ring/table.md](ring/table.md), [ring/classes.tsv](ring/classes.tsv) | the ring lane's tables (chunks and slot size), the same figures |
 | [timing/table.md](timing/table.md), [timing/classes.tsv](timing/classes.tsv) | the timing lane's first run (the stamps' cost) |
+| [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
+| [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 
 ## Commands
 
@@ -212,6 +241,11 @@ RIG=<rig> LANE=bytes BIN=<llama-server on the rig> MODEL=<first shard on the rig
   TEXT_LOCAL=<recorded agent text, proxy.jsonl.bodies.gz> STEP=dry bash docs/data/2026-11-28_hop_speedup/run/hops.sh
 # then STEP=start, STEP=wait, and STEP=collect OUT=<folder>; the same with LANE=mailbox or LANE=ring
 python3 -I bench/deep_lane/deep_table.py <OUT> --control q8
+# tensor split against layer split, llama-bench of a build linked with NCCL (fork pascal-p106-v5-tp-drmshare)
+RIG=<rig> BENCH_BIN=<local llama-bench> MODEL=<first shard on the rig> OUT=<folder> \
+  bash docs/data/2026-11-28_hop_speedup/run/tensor_bench.sh
+# the model's tensors by tensor-split placement (on any machine with the GGUF shards that hold the weights)
+python3 -I docs/data/2026-11-28_hop_speedup/run/tp_sizes.py <shard 1> <shard 2>
 ```
 
 The build was `pascal-p106-v5-cand-b12674` at `eee615cdb` (the fork [miner-llama](https://github.com/Cinderella-Man/miner-llama)),

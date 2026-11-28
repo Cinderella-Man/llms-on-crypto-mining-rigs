@@ -1,0 +1,35 @@
+split: 34107.2 MiB
+  blk.N.ffn_down_exps.weight: 48 tensors, 10800.0 MiB
+  blk.N.ffn_gate_exps.weight: 48 tensors, 10800.0 MiB
+  blk.N.ffn_up_exps.weight: 48 tensors, 10800.0 MiB
+  blk.N.attn_qkv.weight: 36 tensors, 429.3 MiB
+  output.weight: 1 tensors, 416.8 MiB
+  blk.N.ssm_out.weight: 36 tensors, 303.2 MiB
+  blk.N.attn_gate.weight: 36 tensors, 235.2 MiB
+  blk.N.attn_q.weight: 12 tensors, 158.0 MiB
+  blk.N.attn_output.weight: 12 tensors, 124.2 MiB
+  blk.N.attn_v.weight: 12 tensors, 9.6 MiB
+  blk.N.ssm_alpha.weight: 36 tensors, 8.4 MiB
+  blk.N.ssm_beta.weight: 36 tensors, 8.4 MiB
+  blk.N.attn_k.weight: 12 tensors, 8.4 MiB
+  blk.N.ssm_conv1d.weight: 36 tensors, 5.6 MiB
+mirrored: 1883.3 MiB
+  blk.N.hc_attn_down.weight: 48 tensors, 300.0 MiB
+  blk.N.hc_attn_up.weight: 48 tensors, 300.0 MiB
+  blk.N.hc_ffn_down.weight: 48 tensors, 300.0 MiB
+  blk.N.hc_ffn_up.weight: 48 tensors, 300.0 MiB
+  token_embd.weight: 1 tensors, 260.5 MiB
+  blk.N.ffn_gate_inp.weight: 48 tensors, 240.0 MiB
+  blk.N.ffn_down_shexp.weight: 48 tensors, 38.1 MiB
+  blk.N.ffn_up_shexp.weight: 48 tensors, 32.7 MiB
+  blk.N.ffn_gate_shexp.weight: 48 tensors, 30.6 MiB
+  blk.N.indexer.q_proj.weight: 12 tensors, 30.0 MiB
+  blk.N.ple_value.weight: 1 tensors, 12.5 MiB
+  blk.N.indexer.k_proj.weight: 12 tensors, 7.5 MiB
+  blk.N.ple_key.weight: 1 tensors, 7.0 MiB
+  output_hc_down.weight: 1 tensors, 6.2 MiB
+  output_hc_up.weight: 1 tensors, 6.2 MiB
+  blk.N.hc_attn_inject.weight: 48 tensors, 3.8 MiB
+  blk.N.hc_ffn_inject.weight: 48 tensors, 3.8 MiB
+  blk.N.hc_attn_norm.weight: 48 tensors, 1.9 MiB
+  blk.N.hc_ffn_norm.weight: 48 tensors, 1.9 MiB
