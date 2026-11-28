@@ -1,0 +1,1276 @@
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            clip|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|            clip|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|            clip|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch clip rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           llama|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.24e-08)|       OK|  OK (4.21e-08)|
+|           llama|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.52e-15)|
+|           llama|                                     Meta| Dense|  OK (8.24e-08)|     SKIP|  OK (4.21e-08)|
+|           llama|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.49e-08)|       OK|  OK (4.17e-08)|
+|           llama|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (8.17e-15)|
+|           llama|                                     Meta|   MoE|  OK (8.49e-08)|     SKIP|  OK (4.17e-08)|
+Summary: all 6 test(s) passed
+arch llama rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          llama4|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.42e-08)|       OK|  OK (4.35e-08)|
+|          llama4|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.55e-14)|
+|          llama4|                                     Meta|   MoE|  OK (9.42e-08)|     SKIP|  OK (4.35e-08)|
+Summary: all 3 test(s) passed
+arch llama4 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            deci|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.24e-08)|       OK|  OK (4.21e-08)|
+|            deci|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.52e-15)|
+|            deci|                                     Meta| Dense|  OK (8.24e-08)|     SKIP|  OK (4.21e-08)|
+Summary: all 3 test(s) passed
+arch deci rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          falcon|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.25e-08)|       OK|  OK (4.13e-08)|
+|          falcon|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (2.76e-15)|
+|          falcon|                                     Meta| Dense|  OK (8.25e-08)|     SKIP|  OK (4.13e-08)|
+Summary: all 3 test(s) passed
+arch falcon rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            grok|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.94e-08)|       OK|  OK (4.38e-08)|
+|            grok|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (0.00e+00)|
+|            grok|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch grok rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            gpt2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (6.81e-08)|       OK|  OK (3.35e-08)|
+|            gpt2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.22e-15)|
+|            gpt2|                                     Meta| Dense|  OK (6.81e-08)|     SKIP|  OK (3.35e-08)|
+Summary: all 3 test(s) passed
+arch gpt2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            gptj|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|            gptj|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|            gptj|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch gptj rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         gptneox|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.88e-08)|       OK|  OK (4.00e-08)|
+|         gptneox|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.23e-15)|
+|         gptneox|                                     Meta| Dense|  OK (7.88e-08)|     SKIP|  OK (4.00e-08)|
+Summary: all 3 test(s) passed
+arch gptneox rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|             mpt|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.71e-08)|       OK|  OK (3.85e-08)|
+|             mpt|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.06e-15)|
+|             mpt|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch mpt rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        baichuan|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.93e-08)|       OK|  OK (4.35e-08)|
+|        baichuan|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.99e-15)|
+|        baichuan|                                     Meta| Dense|  OK (8.93e-08)|     SKIP|  OK (4.35e-08)|
+Summary: all 3 test(s) passed
+arch baichuan rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       starcoder|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.59e-08)|       OK|  OK (3.74e-08)|
+|       starcoder|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.40e-15)|
+|       starcoder|                                     Meta| Dense|  OK (7.59e-08)|     SKIP|  OK (3.74e-08)|
+Summary: all 3 test(s) passed
+arch starcoder rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          refact|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.20e-08)|       OK|  OK (4.46e-08)|
+|          refact|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.17e-15)|
+|          refact|                                     Meta| Dense|  OK (9.20e-08)|     SKIP|  OK (4.46e-08)|
+|          refact|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.04e-08)|       OK|  OK (4.28e-08)|
+|          refact|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (8.59e-15)|
+|          refact|                                     Meta|   MoE|  OK (9.04e-08)|     SKIP|  OK (4.28e-08)|
+Summary: all 6 test(s) passed
+arch refact rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            bert|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|            bert|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|            bert|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch bert rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|     modern-bert|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|     modern-bert|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|     modern-bert|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch modern-bert rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      nomic-bert|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|      nomic-bert|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|      nomic-bert|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch nomic-bert rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|  nomic-bert-moe|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|  nomic-bert-moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|  nomic-bert-moe|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch nomic-bert-moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        neo-bert|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|        neo-bert|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|        neo-bert|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch neo-bert rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|    jina-bert-v2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|    jina-bert-v2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|    jina-bert-v2|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch jina-bert-v2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|    jina-bert-v3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|    jina-bert-v3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|    jina-bert-v3|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch jina-bert-v3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        eurobert|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|        eurobert|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|        eurobert|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch eurobert rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           bloom|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.10e-08)|       OK|  OK (4.10e-08)|
+|           bloom|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.50e-14)|
+|           bloom|                                     Meta| Dense|  OK (8.10e-08)|     SKIP|  OK (4.10e-08)|
+Summary: all 3 test(s) passed
+arch bloom rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        stablelm|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.37e-08)|       OK|  OK (4.15e-08)|
+|        stablelm|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.54e-15)|
+|        stablelm|                                     Meta| Dense|  OK (8.37e-08)|     SKIP|  OK (4.15e-08)|
+Summary: all 3 test(s) passed
+arch stablelm rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            qwen|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.57e-08)|       OK|  OK (4.57e-08)|
+|            qwen|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (6.48e-15)|
+|            qwen|                                     Meta| Dense|  OK (9.57e-08)|     SKIP|  OK (4.57e-08)|
+Summary: all 3 test(s) passed
+arch qwen rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           qwen2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (6.57e-08)|       OK|  OK (3.19e-08)|
+|           qwen2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.97e-15)|
+|           qwen2|                                     Meta| Dense|  OK (6.57e-08)|     SKIP|  OK (3.19e-08)|
+Summary: all 3 test(s) passed
+arch qwen2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        qwen2moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.97e-08)|       OK|  OK (4.36e-08)|
+|        qwen2moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (7.50e-15)|
+|        qwen2moe|                                     Meta|   MoE|  OK (8.97e-08)|     SKIP|  OK (4.36e-08)|
+Summary: all 3 test(s) passed
+arch qwen2moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         qwen2vl|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.86e-08)|       OK|  OK (4.41e-08)|
+|         qwen2vl|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.74e-15)|
+|         qwen2vl|                                     Meta| Dense|  OK (8.86e-08)|     SKIP|  OK (4.41e-08)|
+Summary: all 3 test(s) passed
+arch qwen2vl rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|    sensenova_u1|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.05e-08)|     SKIP|  OK (4.85e-08)|
+|    sensenova_u1|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|     SKIP|  OK (3.11e-11)|
+|    sensenova_u1|                                     Meta| Dense|  OK (9.05e-08)|     SKIP|  OK (4.85e-08)|
+Summary: all 3 test(s) passed
+arch sensenova_u1 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           qwen3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.35e-08)|       OK|  OK (4.27e-08)|
+|           qwen3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (6.04e-15)|
+|           qwen3|                                     Meta| Dense|  OK (9.35e-08)|     SKIP|  OK (4.27e-08)|
+Summary: all 3 test(s) passed
+arch qwen3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           flint|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.78e-08)|       OK|  OK (4.42e-08)|
+|           flint|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.55e-15)|
+|           flint|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch flint rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        qwen3moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.00e-08)|       OK|  OK (4.34e-08)|
+|        qwen3moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.13e-15)|
+|        qwen3moe|                                     Meta|   MoE|  OK (9.00e-08)|     SKIP|  OK (4.34e-08)|
+Summary: all 3 test(s) passed
+arch qwen3moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      clover_moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.69e-08)|       OK|  OK (4.44e-08)|
+|      clover_moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.47e-15)|
+|      clover_moe|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch clover_moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       qwen3next|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.67e-08)|       OK|  OK (4.46e-08)|
+|       qwen3next|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.40e-15)|
+|       qwen3next|                                     Meta|   MoE|  OK (8.67e-08)|     SKIP|  OK (4.46e-08)|
+Summary: all 3 test(s) passed
+arch qwen3next rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         qwen3vl|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.08e-08)|       OK|  OK (4.33e-08)|
+|         qwen3vl|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.41e-14)|
+|         qwen3vl|                                     Meta| Dense|  OK (9.08e-08)|     SKIP|  OK (4.33e-08)|
+Summary: all 3 test(s) passed
+arch qwen3vl rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      qwen3vlmoe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.99e-08)|       OK|  OK (4.34e-08)|
+|      qwen3vlmoe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.13e-15)|
+|      qwen3vlmoe|                                     Meta|   MoE|  OK (8.99e-08)|     SKIP|  OK (4.34e-08)|
+Summary: all 3 test(s) passed
+arch qwen3vlmoe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          qwen35|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.73e-08)|       OK|  OK (4.39e-08)|
+|          qwen35|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.43e-15)|
+|          qwen35|                                     Meta| Dense|  OK (8.73e-08)|     SKIP|  OK (4.39e-08)|
+Summary: all 3 test(s) passed
+arch qwen35 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       qwen35moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.66e-08)|       OK|  OK (4.45e-08)|
+|       qwen35moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.84e-15)|
+|       qwen35moe|                                     Meta|   MoE|  OK (8.66e-08)|     SKIP|  OK (4.45e-08)|
+Summary: all 3 test(s) passed
+arch qwen35moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            clef|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|            clef|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|            clef|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch clef rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|  vllm-decision2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|  vllm-decision2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|  vllm-decision2|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch vllm-decision2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        qwen4exp|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.85e-08)|       OK|  OK (4.18e-08)|
+|        qwen4exp|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.84e-17)|
+|        qwen4exp|                                     Meta|   MoE|/work/src/ggml/src/ggml-backend-meta.cpp:571: GGML_ASSERT(ret.axis != GGML_BACKEND_SPLIT_AXIS_UNKNOWN) failed
+arch qwen4exp rc=134
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            phi2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (6.96e-08)|       OK|  OK (3.37e-08)|
+|            phi2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (2.64e-15)|
+|            phi2|                                     Meta| Dense|  OK (6.96e-08)|     SKIP|  OK (3.37e-08)|
+Summary: all 3 test(s) passed
+arch phi2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            phi3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.01e-08)|       OK|  OK (4.47e-08)|
+|            phi3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.89e-15)|
+|            phi3|                                     Meta| Dense|  OK (9.01e-08)|     SKIP|  OK (4.47e-08)|
+Summary: all 3 test(s) passed
+arch phi3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          phimoe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (7.23e-08)|       OK|  OK (3.68e-08)|
+|          phimoe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (4.55e-15)|
+|          phimoe|                                     Meta|   MoE|  OK (7.23e-08)|     SKIP|  OK (3.68e-08)|
+Summary: all 3 test(s) passed
+arch phimoe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           plamo|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.98e-08)|       OK|  OK (4.36e-08)|
+|           plamo|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.55e-15)|
+|           plamo|                                     Meta| Dense|  OK (8.98e-08)|     SKIP|  OK (4.36e-08)|
+Summary: all 3 test(s) passed
+arch plamo rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          plamo2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (1.10e-07)|       OK|  OK (4.45e-08)|
+|          plamo2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.46e-15)|
+|          plamo2|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch plamo2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          plamo3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (1.18e-07)|       OK|  OK (4.57e-08)|
+|          plamo3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (4.00e-14)|
+|          plamo3|                                     Meta| Dense|  OK (1.18e-07)|     SKIP|  OK (4.57e-08)|
+Summary: all 3 test(s) passed
+arch plamo3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       codeshell|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.86e-08)|       OK|  OK (3.85e-08)|
+|       codeshell|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.40e-15)|
+|       codeshell|                                     Meta| Dense|  OK (7.86e-08)|     SKIP|  OK (3.85e-08)|
+Summary: all 3 test(s) passed
+arch codeshell rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           orion|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.32e-08)|       OK|  OK (4.13e-08)|
+|           orion|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (4.87e-15)|
+|           orion|                                     Meta| Dense|  OK (8.32e-08)|     SKIP|  OK (4.13e-08)|
+Summary: all 3 test(s) passed
+arch orion rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       internlm2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.07e-08)|       OK|  OK (4.35e-08)|
+|       internlm2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.93e-15)|
+|       internlm2|                                     Meta| Dense|  OK (9.07e-08)|     SKIP|  OK (4.35e-08)|
+Summary: all 3 test(s) passed
+arch internlm2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         minicpm|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.24e-08)|       OK|  OK (4.15e-08)|
+|         minicpm|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.06e-15)|
+|         minicpm|                                     Meta| Dense|  OK (8.24e-08)|     SKIP|  OK (4.15e-08)|
+|         minicpm|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.58e-08)|       OK|  OK (4.20e-08)|
+|         minicpm|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (2.54e-15)|
+|         minicpm|                                     Meta|   MoE|  OK (8.58e-08)|     SKIP|  OK (4.20e-08)|
+Summary: all 6 test(s) passed
+arch minicpm rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        minicpm3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.80e-08)|       OK|  OK (4.46e-08)|
+|        minicpm3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.89e-15)|
+|        minicpm3|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch minicpm3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           gemma|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.72e-08)|       OK|  OK (4.18e-08)|
+|           gemma|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (9.37e-16)|
+|           gemma|                                     Meta| Dense|  OK (8.72e-08)|     SKIP|  OK (4.18e-08)|
+Summary: all 3 test(s) passed
+arch gemma rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          gemma2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.61e-08)|       OK|  OK (4.13e-08)|
+|          gemma2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.46e-15)|
+|          gemma2|                                     Meta| Dense|  OK (8.61e-08)|     SKIP|  OK (4.13e-08)|
+Summary: all 3 test(s) passed
+arch gemma2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          gemma3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.80e-08)|       OK|  OK (4.48e-08)|
+|          gemma3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.39e-14)|
+|          gemma3|                                     Meta| Dense|  OK (8.80e-08)|     SKIP|  OK (4.48e-08)|
+Summary: all 3 test(s) passed
+arch gemma3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         gemma3n|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (1.14e-07)|     SKIP|  OK (8.26e-11)|
+|         gemma3n|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|     SKIP|  OK (5.68e-11)|
+|         gemma3n|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch gemma3n rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          gemma4|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (6.17e-07)|       OK|  OK (5.37e-07)|
+|          gemma4|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.33e-08)|
+|          gemma4|                                     Meta| Dense|  OK (6.17e-07)|     SKIP|  OK (5.37e-07)|
+Summary: all 3 test(s) passed
+arch gemma4 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+Summary: no tests executed
+arch gemma4-assistant rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+| gemma-embedding|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+| gemma-embedding|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+| gemma-embedding|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch gemma-embedding rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|gemma-embedding2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|gemma-embedding2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|gemma-embedding2|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch gemma-embedding2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      starcoder2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.86e-08)|       OK|  OK (3.85e-08)|
+|      starcoder2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.40e-15)|
+|      starcoder2|                                     Meta| Dense|  OK (7.86e-08)|     SKIP|  OK (3.85e-08)|
+Summary: all 3 test(s) passed
+arch starcoder2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           mamba|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.88e-08)|       OK|  OK (4.36e-08)|
+|           mamba|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (0.00e+00)|
+|           mamba|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch mamba rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          mamba2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.85e-08)|       OK|  OK (4.54e-08)|
+|          mamba2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (0.00e+00)|
+|          mamba2|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch mamba2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           maple|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.09e-08)|       OK|  OK (4.40e-08)|
+|           maple|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.78e-15)|
+|           maple|                                     Meta|   MoE|  OK (9.09e-08)|     SKIP|  OK (4.40e-08)|
+Summary: all 3 test(s) passed
+arch maple rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           jamba|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.04e-08)|       OK|  OK (4.44e-08)|
+|           jamba|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.23e-15)|
+|           jamba|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch jamba rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       falcon-h1|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.37e-08)|       OK|  OK (3.61e-08)|
+|       falcon-h1|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (4.50e-15)|
+|       falcon-h1|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch falcon-h1 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          xverse|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.07e-08)|       OK|  OK (4.35e-08)|
+|          xverse|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.93e-15)|
+|          xverse|                                     Meta| Dense|  OK (9.07e-08)|     SKIP|  OK (4.35e-08)|
+Summary: all 3 test(s) passed
+arch xverse rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       command-r|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.92e-08)|       OK|  OK (4.09e-08)|
+|       command-r|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.89e-15)|
+|       command-r|                                     Meta| Dense|  OK (8.92e-08)|     SKIP|  OK (4.09e-08)|
+Summary: all 3 test(s) passed
+arch command-r rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         cohere2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.65e-08)|       OK|  OK (4.09e-08)|
+|         cohere2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (6.17e-15)|
+|         cohere2|                                     Meta| Dense|  OK (8.65e-08)|     SKIP|  OK (4.09e-08)|
+Summary: all 3 test(s) passed
+arch cohere2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      cohere2moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.05e-08)|       OK|  OK (4.33e-08)|
+|      cohere2moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.08e-15)|
+|      cohere2moe|                                     Meta|   MoE|  OK (9.05e-08)|     SKIP|  OK (4.33e-08)|
+Summary: all 3 test(s) passed
+arch cohere2moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            dbrx|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.74e-08)|       OK|  OK (4.31e-08)|
+|            dbrx|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.12e-15)|
+|            dbrx|                                     Meta|   MoE|  OK (8.74e-08)|     SKIP|  OK (4.31e-08)|
+Summary: all 3 test(s) passed
+arch dbrx rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            olmo|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.08e-08)|       OK|  OK (4.15e-08)|
+|            olmo|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.46e-14)|
+|            olmo|                                     Meta| Dense|  OK (9.08e-08)|     SKIP|  OK (4.15e-08)|
+Summary: all 3 test(s) passed
+arch olmo rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           olmo2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (1.72e-07)|       OK|  OK (4.57e-08)|
+|           olmo2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (6.89e-14)|
+|           olmo2|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch olmo2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           olmoe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.95e-08)|       OK|  OK (4.31e-08)|
+|           olmoe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.88e-15)|
+|           olmoe|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch olmoe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|    muse-glimmer|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.18e-08)|       OK|  OK (4.73e-08)|
+|    muse-glimmer|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.14e-15)|
+|    muse-glimmer|                                     Meta| Dense|  OK (9.18e-08)|     SKIP|  OK (4.73e-08)|
+Summary: all 3 test(s) passed
+arch muse-glimmer rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      muse-spark|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (1.33e-07)|       OK|  OK (4.12e-08)|
+|      muse-spark|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.40e-14)|
+|      muse-spark|                                     Meta|   MoE|  OK (1.33e-07)|     SKIP|  OK (4.12e-08)|
+Summary: all 3 test(s) passed
+arch muse-spark rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         openelm|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.50e-08)|       OK|  OK (4.17e-08)|
+|         openelm|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.18e-15)|
+|         openelm|                                     Meta| Dense|  OK (8.50e-08)|     SKIP|  OK (4.17e-08)|
+Summary: all 3 test(s) passed
+arch openelm rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          arctic|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.02e-08)|       OK|  OK (4.40e-08)|
+|          arctic|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.78e-15)|
+|          arctic|                                     Meta|   MoE|  OK (9.02e-08)|     SKIP|  OK (4.40e-08)|
+Summary: all 3 test(s) passed
+arch arctic rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        deepseek|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.15e-08)|       OK|  OK (4.34e-08)|
+|        deepseek|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.10e-15)|
+|        deepseek|                                     Meta|   MoE|  OK (9.15e-08)|     SKIP|  OK (4.34e-08)|
+Summary: all 3 test(s) passed
+arch deepseek rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       deepseek2|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.98e-09)|       OK|  OK (1.81e-15)|
+|       deepseek2|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.15e-14)|
+|       deepseek2|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+|       deepseek2|                             Host experts|   MoE|  OK (2.98e-09)|       OK|  OK (1.81e-15)|
+|       deepseek2|                                MoE cache|   MoE|  OK (3.62e-13)|       OK|  OK (0.00e+00)|
+Summary: all 4 test(s) passed
+arch deepseek2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|   deepseek2-ocr|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|   deepseek2-ocr|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|   deepseek2-ocr|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch deepseek2-ocr rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      deepseek32|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.98e-09)|       OK|  OK (0.00e+00)|
+|      deepseek32|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.20e-14)|
+|      deepseek32|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch deepseek32 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       deepseek4|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.23e-07)|       OK|SKIP           |
+|       deepseek4|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|SKIP           |
+|       deepseek4|                                     Meta|   MoE|  OK (2.23e-07)|     SKIP|SKIP           |
+Summary: all 3 test(s) passed
+arch deepseek4 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      deepseek41|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.08e-07)|       OK|SKIP           |
+|      deepseek41|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|SKIP           |
+|      deepseek41|                                     Meta|   MoE|  OK (2.08e-07)|     SKIP|SKIP           |
+Summary: all 3 test(s) passed
+arch deepseek41 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         xing4_0|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (3.88e-09)|       OK|  OK (2.48e-16)|
+|         xing4_0|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (2.02e-14)|
+|         xing4_0|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch xing4_0 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         chatglm|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.91e-08)|       OK|  OK (4.41e-08)|
+|         chatglm|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.73e-15)|
+|         chatglm|                                     Meta| Dense|  OK (8.91e-08)|     SKIP|  OK (4.41e-08)|
+Summary: all 3 test(s) passed
+arch chatglm rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            glm4|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (1.68e-07)|       OK|  OK (4.64e-08)|
+|            glm4|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.88e-14)|
+|            glm4|                                     Meta| Dense|  OK (1.68e-07)|     SKIP|  OK (4.64e-08)|
+Summary: all 3 test(s) passed
+arch glm4 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         glm4moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.99e-08)|       OK|  OK (4.37e-08)|
+|         glm4moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (7.23e-15)|
+|         glm4moe|                                     Meta|   MoE|  OK (8.99e-08)|     SKIP|  OK (4.37e-08)|
+Summary: all 3 test(s) passed
+arch glm4moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         glm-dsa|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.98e-09)|       OK|  OK (0.00e+00)|
+|         glm-dsa|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.20e-14)|
+|         glm-dsa|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch glm-dsa rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          bitnet|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.88e-08)|     SKIP|  OK (4.20e-08)|
+|          bitnet|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|     SKIP|  OK (3.11e-14)|
+|          bitnet|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch bitnet rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|              t5|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (5.20e-07)|     SKIP|SKIP           |
+|              t5|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|     SKIP|SKIP           |
+|              t5|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch t5 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       t5encoder|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|       t5encoder|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|       t5encoder|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch t5encoder rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            jais|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.49e-08)|       OK|  OK (3.72e-08)|
+|            jais|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (4.46e-15)|
+|            jais|                                     Meta| Dense|  OK (7.49e-08)|     SKIP|  OK (3.72e-08)|
+Summary: all 3 test(s) passed
+arch jais rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           jais2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.67e-08)|       OK|  OK (3.79e-08)|
+|           jais2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.25e-15)|
+|           jais2|                                     Meta| Dense|  OK (7.67e-08)|     SKIP|  OK (3.79e-08)|
+Summary: all 3 test(s) passed
+arch jais2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        nemotron|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.67e-08)|       OK|  OK (3.79e-08)|
+|        nemotron|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.25e-15)|
+|        nemotron|                                     Meta| Dense|  OK (7.67e-08)|     SKIP|  OK (3.79e-08)|
+Summary: all 3 test(s) passed
+arch nemotron rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      nemotron_h|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.16e-08)|       OK|  OK (4.42e-08)|
+|      nemotron_h|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (4.15e-15)|
+|      nemotron_h|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch nemotron_h rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|  nemotron_h_moe|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.16e-08)|       OK|  OK (4.42e-08)|
+|  nemotron_h_moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (4.15e-15)|
+|  nemotron_h_moe|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch nemotron_h_moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         metis16|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (1.15e-07)|       OK|  OK (5.58e-08)|
+|         metis16|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (7.27e-15)|
+|         metis16|                                     Meta|   MoE|  OK (1.15e-07)|     SKIP|  OK (5.58e-08)|
+Summary: all 3 test(s) passed
+arch metis16 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          exaone|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.07e-08)|       OK|  OK (4.42e-08)|
+|          exaone|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.25e-14)|
+|          exaone|                                     Meta| Dense|  OK (9.07e-08)|     SKIP|  OK (4.42e-08)|
+Summary: all 3 test(s) passed
+arch exaone rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         exaone4|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (1.64e-07)|       OK|  OK (4.74e-08)|
+|         exaone4|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.78e-14)|
+|         exaone4|                                     Meta| Dense|  OK (1.64e-07)|     SKIP|  OK (4.74e-08)|
+Summary: all 3 test(s) passed
+arch exaone4 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      exaone-moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.10e-08)|       OK|  OK (4.42e-08)|
+|      exaone-moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.93e-15)|
+|      exaone-moe|                                     Meta|   MoE|  OK (9.10e-08)|     SKIP|  OK (4.42e-08)|
+Summary: all 3 test(s) passed
+arch exaone-moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           rwkv6|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|           rwkv6|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|           rwkv6|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch rwkv6 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      rwkv6qwen2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|      rwkv6qwen2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|      rwkv6qwen2|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch rwkv6qwen2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           rwkv7|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|           rwkv7|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|           rwkv7|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch rwkv7 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          arwkv7|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|          arwkv7|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|          arwkv7|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch arwkv7 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         granite|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.05e-08)|       OK|  OK (3.98e-08)|
+|         granite|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.88e-15)|
+|         granite|                                     Meta| Dense|  OK (8.05e-08)|     SKIP|  OK (3.98e-08)|
+|         granite|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.22e-08)|       OK|  OK (4.06e-08)|
+|         granite|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (4.43e-15)|
+|         granite|                                     Meta|   MoE|  OK (8.22e-08)|     SKIP|  OK (4.06e-08)|
+Summary: all 6 test(s) passed
+arch granite rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      granitemoe|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.05e-08)|       OK|  OK (3.98e-08)|
+|      granitemoe|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.88e-15)|
+|      granitemoe|                                     Meta| Dense|  OK (8.05e-08)|     SKIP|  OK (3.98e-08)|
+|      granitemoe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.22e-08)|       OK|  OK (4.06e-08)|
+|      granitemoe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (4.43e-15)|
+|      granitemoe|                                     Meta|   MoE|  OK (8.22e-08)|     SKIP|  OK (4.06e-08)|
+Summary: all 6 test(s) passed
+arch granitemoe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|   granitehybrid|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (7.93e-08)|       OK|  OK (3.93e-08)|
+|   granitehybrid|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.68e-15)|
+|   granitehybrid|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch granitehybrid rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|   graniteswitch|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|   graniteswitch|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|   graniteswitch|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch graniteswitch rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|     granite_swa|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.04e-08)|       OK|  OK (4.05e-08)|
+|     granite_swa|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.79e-15)|
+|     granite_swa|                                     Meta| Dense|  OK (8.04e-08)|     SKIP|  OK (4.05e-08)|
+Summary: all 3 test(s) passed
+arch granite_swa rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       chameleon|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|       chameleon|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|       chameleon|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch chameleon rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|wavtokenizer-dec|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|wavtokenizer-dec|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|wavtokenizer-dec|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch wavtokenizer-dec rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|             plm|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|             plm|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|             plm|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch plm rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      bailingmoe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.87e-08)|       OK|  OK (4.30e-08)|
+|      bailingmoe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.42e-15)|
+|      bailingmoe|                                     Meta|   MoE|  OK (8.87e-08)|     SKIP|  OK (4.30e-08)|
+Summary: all 3 test(s) passed
+arch bailingmoe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|     bailingmoe2|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.66e-08)|       OK|  OK (4.28e-08)|
+|     bailingmoe2|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (8.56e-16)|
+|     bailingmoe2|                                     Meta|   MoE|  OK (8.66e-08)|     SKIP|  OK (4.28e-08)|
+Summary: all 3 test(s) passed
+arch bailingmoe2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|     bailingmoe3|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.60e-08)|       OK|  OK (0.00e+00)|
+|     bailingmoe3|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (8.87e-15)|
+|     bailingmoe3|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch bailingmoe3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           dots1|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.06e-08)|       OK|  OK (4.36e-08)|
+|           dots1|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.33e-14)|
+|           dots1|                                     Meta|   MoE|  OK (9.06e-08)|     SKIP|  OK (4.36e-08)|
+Summary: all 3 test(s) passed
+arch dots1 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       dots3note|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (7.49e-10)|       OK|  OK (0.00e+00)|
+|       dots3note|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (3.07e-15)|
+|       dots3note|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch dots3note rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           arcee|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.12e-08)|       OK|  OK (4.39e-08)|
+|           arcee|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (9.20e-15)|
+|           arcee|                                     Meta| Dense|  OK (9.12e-08)|     SKIP|  OK (4.39e-08)|
+Summary: all 3 test(s) passed
+arch arcee rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           afmoe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.81e-08)|       OK|  OK (4.56e-08)|
+|           afmoe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (2.96e-15)|
+|           afmoe|                                     Meta|   MoE|  OK (8.81e-08)|     SKIP|  OK (4.56e-08)|
+Summary: all 3 test(s) passed
+arch afmoe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          laguna|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (1.87e-13)|       OK|  OK (3.50e-14)|
+|          laguna|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (3.77e-15)|
+|          laguna|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch laguna rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        ernie4_5|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.07e-08)|       OK|  OK (4.35e-08)|
+|        ernie4_5|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.93e-15)|
+|        ernie4_5|                                     Meta|   MoE|  OK (9.07e-08)|     SKIP|  OK (4.35e-08)|
+Summary: all 3 test(s) passed
+arch ernie4_5 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|    ernie4_5-moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.02e-08)|       OK|  OK (4.36e-08)|
+|    ernie4_5-moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.34e-15)|
+|    ernie4_5-moe|                                     Meta|   MoE|  OK (9.02e-08)|     SKIP|  OK (4.36e-08)|
+Summary: all 3 test(s) passed
+arch ernie4_5-moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|     hunyuan-moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.91e-08)|       OK|  OK (4.34e-08)|
+|     hunyuan-moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.73e-15)|
+|     hunyuan-moe|                                     Meta|   MoE|  OK (8.91e-08)|     SKIP|  OK (4.34e-08)|
+Summary: all 3 test(s) passed
+arch hunyuan-moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|   hunyuan-dense|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.12e-08)|       OK|  OK (4.41e-08)|
+|   hunyuan-dense|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.97e-15)|
+|   hunyuan-dense|                                     Meta| Dense|  OK (9.12e-08)|     SKIP|  OK (4.41e-08)|
+Summary: all 3 test(s) passed
+arch hunyuan-dense rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      hunyuan_vl|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.12e-08)|       OK|  OK (4.41e-08)|
+|      hunyuan_vl|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.97e-15)|
+|      hunyuan_vl|                                     Meta| Dense|  OK (9.12e-08)|     SKIP|  OK (4.41e-08)|
+Summary: all 3 test(s) passed
+arch hunyuan_vl rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           hy_v3|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.14e-08)|       OK|  OK (4.33e-08)|
+|           hy_v3|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.38e-15)|
+|           hy_v3|                                     Meta|   MoE|  OK (9.14e-08)|     SKIP|  OK (4.33e-08)|
+Summary: all 3 test(s) passed
+arch hy_v3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           hy_v4|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (7.89e-10)|       OK|  OK (0.00e+00)|
+|           hy_v4|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.24e-15)|
+|           hy_v4|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch hy_v4 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         smollm3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.07e-08)|       OK|  OK (4.35e-08)|
+|         smollm3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.93e-15)|
+|         smollm3|                                     Meta| Dense|  OK (9.07e-08)|     SKIP|  OK (4.35e-08)|
+Summary: all 3 test(s) passed
+arch smollm3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         gpt-oss|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.83e-08)|       OK|  OK (4.41e-08)|
+|         gpt-oss|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (4.50e-15)|
+|         gpt-oss|                                     Meta|   MoE|  OK (8.83e-08)|     SKIP|  OK (4.41e-08)|
+Summary: all 3 test(s) passed
+arch gpt-oss rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            lfm2|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.02e-08)|       OK|  OK (4.24e-08)|
+|            lfm2|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.25e-15)|
+|            lfm2|                                     Meta| Dense|  OK (9.02e-08)|     SKIP|  OK (4.24e-08)|
+Summary: all 3 test(s) passed
+arch lfm2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         lfm2moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.80e-08)|       OK|  OK (4.17e-08)|
+|         lfm2moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.65e-15)|
+|         lfm2moe|                                     Meta|   MoE|  OK (8.80e-08)|     SKIP|  OK (4.17e-08)|
+Summary: all 3 test(s) passed
+arch lfm2moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            lfm3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (1.70e-07)|       OK|  OK (4.40e-08)|
+|            lfm3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (2.19e-14)|
+|            lfm3|                                     Meta| Dense|  OK (1.70e-07)|     SKIP|  OK (4.40e-08)|
+Summary: all 3 test(s) passed
+arch lfm3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           zaya1|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (7.79e-08)|       OK|  OK (3.81e-08)|
+|           zaya1|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (4.98e-17)|
+|           zaya1|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch zaya1 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           dream|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.01e-08)|       OK|SKIP           |
+|           dream|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|SKIP           |
+|           dream|                                     Meta| Dense|  OK (9.01e-08)|     SKIP|SKIP           |
+Summary: all 3 test(s) passed
+arch dream rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|    smallthinker|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.99e-08)|       OK|  OK (4.38e-08)|
+|    smallthinker|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.87e-15)|
+|    smallthinker|                                     Meta|   MoE|  OK (8.99e-08)|     SKIP|  OK (4.38e-08)|
+Summary: all 3 test(s) passed
+arch smallthinker rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           llada|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.11e-08)|       OK|SKIP           |
+|           llada|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|SKIP           |
+|           llada|                                     Meta| Dense|  OK (9.11e-08)|     SKIP|SKIP           |
+Summary: all 3 test(s) passed
+arch llada rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       llada-moe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.95e-08)|       OK|SKIP           |
+|       llada-moe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|SKIP           |
+|       llada-moe|                                     Meta|   MoE|  OK (8.95e-08)|     SKIP|SKIP           |
+Summary: all 3 test(s) passed
+arch llada-moe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        seed_oss|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.98e-08)|       OK|  OK (4.33e-08)|
+|        seed_oss|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.76e-15)|
+|        seed_oss|                                     Meta| Dense|  OK (8.98e-08)|     SKIP|  OK (4.33e-08)|
+Summary: all 3 test(s) passed
+arch seed_oss rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        grovemoe|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.00e-08)|       OK|  OK (4.34e-08)|
+|        grovemoe|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.17e-15)|
+|        grovemoe|                                     Meta|   MoE|  OK (9.00e-08)|     SKIP|  OK (4.34e-08)|
+Summary: all 3 test(s) passed
+arch grovemoe rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         apertus|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.45e-08)|     SKIP|  OK (4.28e-08)|
+|         apertus|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|     SKIP|  OK (4.98e-15)|
+|         apertus|                                     Meta| Dense|  OK (8.45e-08)|     SKIP|  OK (4.28e-08)|
+Summary: all 3 test(s) passed
+arch apertus rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      minimax-01|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.37e-08)|       OK|  OK (4.47e-08)|
+|      minimax-01|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.04e-15)|
+|      minimax-01|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch minimax-01 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        hrm_text|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.60e-08)|       OK|  OK (4.25e-08)|
+|        hrm_text|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.30e-15)|
+|        hrm_text|                                     Meta| Dense|  OK (8.60e-08)|     SKIP|  OK (4.25e-08)|
+Summary: all 3 test(s) passed
+arch hrm_text rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          limite|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (4.75e-10)|       OK|SKIP           |
+|          limite|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|SKIP           |
+|          limite|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch limite rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      minimax-m2|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.94e-08)|       OK|  OK (4.33e-08)|
+|      minimax-m2|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.73e-15)|
+|      minimax-m2|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch minimax-m2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      minimax-m3|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.25e-08)|       OK|  OK (4.25e-08)|
+|      minimax-m3|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.80e-15)|
+|      minimax-m3|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch minimax-m3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          cogvlm|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.85e-08)|       OK|SKIP           |
+|          cogvlm|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|SKIP           |
+|          cogvlm|                                     Meta| Dense|  OK (8.85e-08)|     SKIP|SKIP           |
+Summary: all 3 test(s) passed
+arch cogvlm rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            rnd1|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.95e-08)|       OK|SKIP           |
+|            rnd1|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|SKIP           |
+|            rnd1|                                     Meta|   MoE|  OK (8.95e-08)|     SKIP|SKIP           |
+Summary: all 3 test(s) passed
+arch rnd1 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|  pangu-embedded|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.43e-08)|       OK|  OK (4.25e-08)|
+|  pangu-embedded|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (6.13e-15)|
+|  pangu-embedded|                                     Meta| Dense|  OK (8.43e-08)|     SKIP|  OK (4.25e-08)|
+Summary: all 3 test(s) passed
+arch pangu-embedded rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        mistral3|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.24e-08)|       OK|  OK (4.21e-08)|
+|        mistral3|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.52e-15)|
+|        mistral3|                                     Meta| Dense|  OK (8.24e-08)|     SKIP|  OK (4.21e-08)|
+|        mistral3|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.49e-08)|       OK|  OK (4.17e-08)|
+|        mistral3|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (8.17e-15)|
+|        mistral3|                                     Meta|   MoE|  OK (8.49e-08)|     SKIP|  OK (4.17e-08)|
+Summary: all 6 test(s) passed
+arch mistral3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+Summary: no tests executed
+arch eagle3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+Summary: no tests executed
+arch dflash rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        mistral4|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.98e-09)|       OK|  OK (2.96e-16)|
+|        mistral4|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.15e-14)|
+|        mistral4|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch mistral4 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|  mistral-large4|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (4.26e-09)|       OK|  OK (0.00e+00)|
+|  mistral-large4|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (7.22e-14)|
+|  mistral-large4|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch mistral-large4 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       paddleocr|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.43e-08)|       OK|  OK (4.25e-08)|
+|       paddleocr|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.13e-15)|
+|       paddleocr|                                     Meta|   MoE|  OK (8.43e-08)|     SKIP|  OK (4.25e-08)|
+Summary: all 3 test(s) passed
+arch paddleocr rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           mimo2|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.84e-08)|       OK|  OK (4.31e-08)|
+|           mimo2|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.44e-15)|
+|           mimo2|                                     Meta|   MoE|  OK (8.84e-08)|     SKIP|  OK (4.31e-08)|
+Summary: all 3 test(s) passed
+arch mimo2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          step35|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.64e-14)|     SKIP|  OK (8.08e-15)|
+|          step35|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|     SKIP|  OK (2.84e-15)|
+|          step35|                                     Meta|   MoE|  OK (9.64e-14)|     SKIP|  OK (8.07e-15)|
+Summary: all 3 test(s) passed
+arch step35 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        spark2_5|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.00e-08)|       OK|  OK (4.41e-08)|
+|        spark2_5|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.55e-15)|
+|        spark2_5|                                     Meta| Dense|  OK (9.00e-08)|     SKIP|  OK (4.41e-08)|
+Summary: all 3 test(s) passed
+arch spark2_5 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|     llama-embed|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|     llama-embed|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|     llama-embed|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+|     llama-embed|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|SKIP           |     SKIP|SKIP           |
+|     llama-embed|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|SKIP           |     SKIP|SKIP           |
+|     llama-embed|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch llama-embed rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       maincoder|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.03e-08)|       OK|  OK (4.37e-08)|
+|       maincoder|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.86e-15)|
+|       maincoder|                                     Meta| Dense|  OK (9.03e-08)|     SKIP|  OK (4.37e-08)|
+Summary: all 3 test(s) passed
+arch maincoder rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|     maion-coder|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (1.73e-07)|       OK|  OK (6.93e-08)|
+|     maion-coder|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (2.07e-14)|
+|     maion-coder|                                     Meta|   MoE|  OK (1.73e-07)|     SKIP|  OK (6.93e-08)|
+Summary: all 3 test(s) passed
+arch maion-coder rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|     kimi-linear|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.87e-09)|       OK|  OK (0.00e+00)|
+|     kimi-linear|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.89e-15)|
+|     kimi-linear|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch kimi-linear rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|         kimi-k3|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (4.48e-08)|       OK|  OK (9.20e-12)|
+|         kimi-k3|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.69e-14)|
+|         kimi-k3|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch kimi-k3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        kimi-k31|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (4.48e-08)|       OK|  OK (9.20e-12)|
+|        kimi-k31|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.69e-14)|
+|        kimi-k31|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch kimi-k31 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       glm5-next|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (2.60e-07)|       OK|  OK (0.00e+00)|
+|       glm5-next|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (4.14e-14)|
+|       glm5-next|                                     Meta|   MoE|  OK (2.60e-07)|     SKIP|  OK (0.00e+00)|
+Summary: all 3 test(s) passed
+arch glm5-next rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          talkie|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.46e-08)|       OK|  OK (4.33e-08)|
+|          talkie|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.62e-15)|
+|          talkie|                                     Meta| Dense|  OK (8.46e-08)|     SKIP|  OK (4.33e-08)|
+Summary: all 3 test(s) passed
+arch talkie rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          mellum|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (9.03e-08)|       OK|  OK (4.42e-08)|
+|          mellum|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (5.93e-15)|
+|          mellum|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch mellum rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        nanbeige|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.06e-08)|       OK|  OK (4.39e-08)|
+|        nanbeige|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.55e-14)|
+|        nanbeige|                                     Meta| Dense|  OK (9.06e-08)|     SKIP|  OK (4.39e-08)|
+Summary: all 3 test(s) passed
+arch nanbeige rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        qwen3tts|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.98e-08)|       OK|  OK (0.00e+00)|
+|        qwen3tts|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.38e-14)|
+|        qwen3tts|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch qwen3tts rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       pockettts|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.30e-08)|       OK|  OK (4.01e-08)|
+|       pockettts|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (6.59e-15)|
+|       pockettts|                                     Meta| Dense|  OK (8.30e-08)|     SKIP|  OK (4.01e-08)|
+Summary: all 3 test(s) passed
+arch pockettts rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|           moshi|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (9.20e-08)|       OK|  OK (4.41e-08)|
+|           moshi|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (5.99e-15)|
+|           moshi|                                     Meta| Dense|  OK (9.20e-08)|     SKIP|  OK (4.41e-08)|
+Summary: all 3 test(s) passed
+arch moshi rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          zonos3|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.61e-08)|       OK|  OK (4.18e-08)|
+|          zonos3|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (2.14e-15)|
+|          zonos3|                                     Meta|   MoE|  OK (8.61e-08)|     SKIP|  OK (4.18e-08)|
+Summary: all 3 test(s) passed
+arch zonos3 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|          kokoro|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|          kokoro|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|          kokoro|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch kokoro rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       tiny-voca|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|SKIP           |     SKIP|SKIP           |
+|       tiny-voca|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|SKIP           |     SKIP|SKIP           |
+|       tiny-voca|                                     Meta| Dense|SKIP           |     SKIP|SKIP           |
+Summary: no tests executed
+arch tiny-voca rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|      k2-horizon|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.84e-08)|       OK|  OK (4.42e-08)|
+|      k2-horizon|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (7.17e-16)|
+|      k2-horizon|                                     Meta| Dense|  OK (8.84e-08)|     SKIP|  OK (4.42e-08)|
+|      k2-horizon|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (8.74e-08)|       OK|  OK (4.37e-08)|
+|      k2-horizon|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (1.02e-14)|
+|      k2-horizon|                                     Meta|   MoE|  OK (8.74e-08)|     SKIP|  OK (4.37e-08)|
+Summary: all 6 test(s) passed
+arch k2-horizon rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|            beam|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (1.65e-07)|       OK|  OK (6.92e-08)|
+|            beam|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (6.09e-14)|
+|            beam|                                     Meta|   MoE|  OK (1.65e-07)|     SKIP|  OK (6.92e-08)|
+Summary: all 3 test(s) passed
+arch beam rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        kolibri1|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (1.63e-07)|       OK|  OK (4.57e-08)|
+|        kolibri1|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|  OK (2.00e-14)|
+|        kolibri1|                                     Meta|   MoE|  OK (1.63e-07)|     SKIP|  OK (4.57e-08)|
+Summary: all 3 test(s) passed
+arch kolibri1 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       ricursive|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (8.63e-08)|       OK|  OK (4.43e-08)|
+|       ricursive|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (2.08e-15)|
+|       ricursive|                                     Meta| Dense|  OK (8.63e-08)|     SKIP|  OK (4.43e-08)|
+Summary: all 3 test(s) passed
+arch ricursive rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|        inkling2|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (7.45e-08)|       OK|SKIP           |
+|        inkling2|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|       OK|SKIP           |
+|        inkling2|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch inkling2 rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|   inkling2_loop|          NVIDIA GeForce RTX 3090 (CUDA0)|   MoE|  OK (1.32e-07)|     SKIP|SKIP           |
+|   inkling2_loop|AMD Ryzen 9 5900X 12-Core Processor (CPU)|   MoE|  OK (0.00e+00)|     SKIP|SKIP           |
+|   inkling2_loop|                                     Meta|   MoE|SKIP           |     SKIP|SKIP           |
+Summary: all 2 test(s) passed
+arch inkling2_loop rc=0
+|     Model arch.|                                   Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|-----------------------------------------|------|---------------|---------|---------------|
+|       domynedge|          NVIDIA GeForce RTX 3090 (CUDA0)| Dense|  OK (1.44e-07)|       OK|  OK (5.32e-08)|
+|       domynedge|AMD Ryzen 9 5900X 12-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (3.30e-14)|
+|       domynedge|                                     Meta| Dense|  OK (1.44e-07)|     SKIP|  OK (5.32e-08)|
+Summary: all 3 test(s) passed
+arch domynedge rc=0

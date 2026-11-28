@@ -1,0 +1,2120 @@
+== branch, fixture fixture ==
+inkling2_loop | NVIDIA GeForce RTX 3090 (CUDA0) alone | LLAMA_LOOP_SLOTS=unset
+  placement: load_tensors: 4 cache slots on the devices of the 3 layers they run (LLAMA_LOOP_SLOTS=1): CUDA0: layers 0-2 (4 slots)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 12 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=0
+  placement: load_tensors: the cache slots of the repeated layers are placed by index (LLAMA_LOOP_SLOTS=0)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 3 copies: rs_s_copy, node_12 (reshaped), l_out-0 (reshaped)
+  split 3: CUDA0, 2 copies: node_458,  (transposed) (cont)
+  split 4: CUDA1, 1 copies: node_493
+  split 5: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 6: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 7: CUDA0, 3 copies: node_511,  (view) (cont),  (view) (cont)
+  split 8: CUDA1, 1 copies: node_520
+  split 9: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 10: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 11: CUDA0, 3 copies: node_537,  (view) (cont),  (view) (cont)
+  split 12: CUDA1, 1 copies: node_546
+  split 13: CUDA0, 1 copies: norm-3
+  split 14: CUDA1, 5 copies: Kcur-3 (view), attn_inp_k_idxs, Vcur-3 (view), attn_inp_v_idxs, Qcur-3 (view) (permuted)
+  split 15: CUDA0, 3 copies: kq-3, v_cont-3,  (view) (reshaped) (view)
+  split 16: CUDA1, 1 copies:  (view)
+  split 17: CUDA0, 0 copies
+  split 18: CUDA1, 1 copies: node_718
+  split 19: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 20: CUDA1, 1 copies:  (view)
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 12 copies: node_787,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped), node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped)
+  split 23: CUDA2, 3 copies: node_979,  (transposed) (cont), out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=1
+  placement: load_tensors: 4 cache slots on the devices of the 3 layers they run (LLAMA_LOOP_SLOTS=1): CUDA0: layers 0-1 (3 slots), CUDA1: layers 2-2 (1 slots)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 12 copies: node_787,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped), node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped)
+  split 5: CUDA2, 3 copies: node_979,  (transposed) (cont), out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=2
+  placement: load_tensors: 4 cache slots on the devices of the 3 layers they run (LLAMA_LOOP_SLOTS=2): CUDA0: layers 0-1 (3 slots), CUDA1: layers 2-2 (1 slots)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 12 copies: node_787,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped), node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped)
+  split 5: CUDA2, 3 copies: node_979,  (transposed) (cont), out_ids
+inkling2 | NVIDIA GeForce RTX 3090 (CUDA0) alone | LLAMA_LOOP_SLOTS=unset
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 12 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=0
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 9 copies: node_462,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-1, node_12 (reshaped), node_12 (reshaped)
+  split 5: CUDA2, 3 copies: node_647,  (transposed) (cont), out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=1
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 9 copies: node_462,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-1, node_12 (reshaped), node_12 (reshaped)
+  split 5: CUDA2, 3 copies: node_647,  (transposed) (cont), out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=2
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 9 copies: node_462,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-1, node_12 (reshaped), node_12 (reshaped)
+  split 5: CUDA2, 3 copies: node_647,  (transposed) (cont), out_ids
+Summary: all 6 test(s) passed
+
+== branch, fixture inkling ==
+inkling2_loop | NVIDIA GeForce RTX 3090 (CUDA0) alone | LLAMA_LOOP_SLOTS=unset
+  placement: load_tensors: 48 cache slots on the devices of the 24 layers they run (LLAMA_LOOP_SLOTS=1): CUDA0: layers 0-23 (48 slots)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 12 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=0
+  placement: load_tensors: the cache slots of the repeated layers are placed by index (LLAMA_LOOP_SLOTS=0)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 13 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA0, 2 copies: node_3767,  (transposed) (cont)
+  split 6: CUDA1, 1 copies: l_out-11 (reshaped)
+  split 7: CUDA0, 2 copies: node_3785,  (transposed) (cont)
+  split 8: CUDA1, 1 copies: node_3804
+  split 9: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 10: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 11: CUDA0, 3 copies: node_3822,  (view) (cont),  (view) (cont)
+  split 12: CUDA1, 1 copies: node_3831
+  split 13: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 14: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 15: CUDA0, 3 copies: node_3848,  (view) (cont),  (view) (cont)
+  split 16: CUDA1, 1 copies: node_3857
+  split 17: CUDA0, 1 copies: norm-24
+  split 18: CUDA1, 5 copies: Kcur-24 (view), attn_inp_k_idxs, Vcur-24 (view), attn_inp_v_idxs, Qcur-24 (view) (permuted)
+  split 19: CUDA0, 3 copies: kq-24, v_cont-24,  (view) (reshaped) (view)
+  split 20: CUDA1, 1 copies:  (view)
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 1 copies: node_3975
+  split 23: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 24: CUDA1, 1 copies:  (view)
+  split 25: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 26: CUDA1, 1 copies: node_4076
+  split 27: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 28: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 29: CUDA0, 3 copies: node_4094,  (view) (cont),  (view) (cont)
+  split 30: CUDA1, 1 copies: node_4103
+  split 31: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 32: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 33: CUDA0, 3 copies: node_4120,  (view) (cont),  (view) (cont)
+  split 34: CUDA1, 1 copies: node_4129
+  split 35: CUDA0, 1 copies: norm-25
+  split 36: CUDA1, 3 copies: Kcur-25 (view), Vcur-25 (view), Qcur-25 (view) (permuted)
+  split 37: CUDA0, 3 copies: kq-25, v_cont-25,  (view) (reshaped) (view)
+  split 38: CUDA1, 1 copies:  (view)
+  split 39: CUDA0, 0 copies
+  split 40: CUDA1, 1 copies: node_4248
+  split 41: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 42: CUDA1, 1 copies:  (view)
+  split 43: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 44: CUDA1, 1 copies: node_4349
+  split 45: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 46: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 47: CUDA0, 3 copies: node_4367,  (view) (cont),  (view) (cont)
+  split 48: CUDA1, 1 copies: node_4376
+  split 49: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 50: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 51: CUDA0, 3 copies: node_4393,  (view) (cont),  (view) (cont)
+  split 52: CUDA1, 1 copies: node_4402
+  split 53: CUDA0, 1 copies: norm-26
+  split 54: CUDA1, 3 copies: Kcur-26 (view), Vcur-26 (view), Qcur-26 (view) (permuted)
+  split 55: CUDA0, 3 copies: kq-26, v_cont-26,  (view) (reshaped) (view)
+  split 56: CUDA1, 1 copies:  (view)
+  split 57: CUDA0, 0 copies
+  split 58: CUDA1, 1 copies: node_4521
+  split 59: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 60: CUDA1, 1 copies:  (view)
+  split 61: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 62: CUDA1, 1 copies: node_4622
+  split 63: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 64: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 65: CUDA0, 3 copies: node_4640,  (view) (cont),  (view) (cont)
+  split 66: CUDA1, 1 copies: node_4649
+  split 67: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 68: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 69: CUDA0, 3 copies: node_4666,  (view) (cont),  (view) (cont)
+  split 70: CUDA1, 1 copies: node_4675
+  split 71: CUDA0, 1 copies: norm-27
+  split 72: CUDA1, 3 copies: Kcur-27 (view), Vcur-27 (view), Qcur-27 (view) (permuted)
+  split 73: CUDA0, 3 copies: kq-27, v_cont-27,  (view) (reshaped) (view)
+  split 74: CUDA1, 1 copies:  (view)
+  split 75: CUDA0, 0 copies
+  split 76: CUDA1, 1 copies: node_4794
+  split 77: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 78: CUDA1, 1 copies:  (view)
+  split 79: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 80: CUDA1, 1 copies: node_4895
+  split 81: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 82: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 83: CUDA0, 3 copies: node_4913,  (view) (cont),  (view) (cont)
+  split 84: CUDA1, 1 copies: node_4922
+  split 85: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 86: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 87: CUDA0, 3 copies: node_4939,  (view) (cont),  (view) (cont)
+  split 88: CUDA1, 1 copies: node_4948
+  split 89: CUDA0, 1 copies: norm-28
+  split 90: CUDA1, 3 copies: Kcur-28 (view), Vcur-28 (view), Qcur-28 (view) (permuted)
+  split 91: CUDA0, 3 copies: kq-28, v_cont-28,  (view) (reshaped) (view)
+  split 92: CUDA1, 1 copies:  (view)
+  split 93: CUDA0, 0 copies
+  split 94: CUDA1, 1 copies: node_5067
+  split 95: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 96: CUDA1, 1 copies:  (view)
+  split 97: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 98: CUDA1, 1 copies: node_5168
+  split 99: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 100: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 101: CUDA0, 3 copies: node_5186,  (view) (cont),  (view) (cont)
+  split 102: CUDA1, 1 copies: node_5195
+  split 103: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 104: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 105: CUDA0, 3 copies: node_5212,  (view) (cont),  (view) (cont)
+  split 106: CUDA1, 1 copies: node_5221
+  split 107: CUDA0, 1 copies: norm-29
+  split 108: CUDA1, 3 copies: Kcur-29 (view), Vcur-29 (view), Qcur-29 (view) (permuted)
+  split 109: CUDA0, 3 copies: kq-29, v_cont-29,  (view) (reshaped) (view)
+  split 110: CUDA1, 1 copies:  (view)
+  split 111: CUDA0, 0 copies
+  split 112: CUDA1, 1 copies: node_5394
+  split 113: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 114: CUDA1, 1 copies:  (view)
+  split 115: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 116: CUDA1, 1 copies: node_5495
+  split 117: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 118: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 119: CUDA0, 3 copies: node_5513,  (view) (cont),  (view) (cont)
+  split 120: CUDA1, 1 copies: node_5522
+  split 121: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 122: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 123: CUDA0, 3 copies: node_5539,  (view) (cont),  (view) (cont)
+  split 124: CUDA1, 1 copies: node_5548
+  split 125: CUDA0, 1 copies: norm-30
+  split 126: CUDA1, 3 copies: Kcur-30 (view), Vcur-30 (view), Qcur-30 (view) (permuted)
+  split 127: CUDA0, 3 copies: kq-30, v_cont-30,  (view) (reshaped) (view)
+  split 128: CUDA1, 1 copies:  (view)
+  split 129: CUDA0, 0 copies
+  split 130: CUDA1, 1 copies: node_5668
+  split 131: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 132: CUDA1, 1 copies:  (view)
+  split 133: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 134: CUDA1, 1 copies: node_5771
+  split 135: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 136: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 137: CUDA0, 3 copies: node_5789,  (view) (cont),  (view) (cont)
+  split 138: CUDA1, 1 copies: node_5798
+  split 139: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 140: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 141: CUDA0, 3 copies: node_5815,  (view) (cont),  (view) (cont)
+  split 142: CUDA1, 1 copies: node_5824
+  split 143: CUDA0, 1 copies: norm-31
+  split 144: CUDA1, 3 copies: Kcur-31 (view), Vcur-31 (view), Qcur-31 (view) (permuted)
+  split 145: CUDA0, 3 copies: kq-31, v_cont-31,  (view) (reshaped) (view)
+  split 146: CUDA1, 1 copies:  (view)
+  split 147: CUDA0, 0 copies
+  split 148: CUDA1, 1 copies: node_5945
+  split 149: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 150: CUDA1, 1 copies:  (view)
+  split 151: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 152: CUDA1, 1 copies: node_6048
+  split 153: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 154: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 155: CUDA0, 3 copies: node_6066,  (view) (cont),  (view) (cont)
+  split 156: CUDA1, 1 copies: node_6075
+  split 157: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 158: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 159: CUDA0, 3 copies: node_6092,  (view) (cont),  (view) (cont)
+  split 160: CUDA1, 1 copies: node_6101
+  split 161: CUDA0, 1 copies: norm-32
+  split 162: CUDA1, 3 copies: Kcur-32 (view), Vcur-32 (view), Qcur-32 (view) (permuted)
+  split 163: CUDA0, 3 copies: kq-32, v_cont-32,  (view) (reshaped) (view)
+  split 164: CUDA1, 1 copies:  (view)
+  split 165: CUDA0, 0 copies
+  split 166: CUDA1, 1 copies: node_6222
+  split 167: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 168: CUDA1, 1 copies:  (view)
+  split 169: CUDA2, 1 copies: rs_s_copy
+  split 170: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 171: CUDA2, 1 copies: node_6325
+  split 172: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 173: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 174: CUDA0, 3 copies: node_6343,  (view) (cont),  (view) (cont)
+  split 175: CUDA2, 1 copies: node_6352
+  split 176: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 177: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 178: CUDA0, 3 copies: node_6369,  (view) (cont),  (view) (cont)
+  split 179: CUDA2, 1 copies: node_6378
+  split 180: CUDA0, 1 copies: norm-33
+  split 181: CUDA2, 5 copies: Kcur-33 (view), attn_inp_k_idxs, Vcur-33 (view), attn_inp_v_idxs, Qcur-33 (view) (permuted)
+  split 182: CUDA0, 3 copies: kq-33, v_cont-33,  (view) (reshaped) (view)
+  split 183: CUDA2, 1 copies:  (view)
+  split 184: CUDA0, 0 copies
+  split 185: CUDA2, 1 copies: node_6499
+  split 186: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 187: CUDA2, 1 copies:  (view)
+  split 188: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 189: CUDA2, 1 copies: node_6602
+  split 190: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 191: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 192: CUDA0, 3 copies: node_6620,  (view) (cont),  (view) (cont)
+  split 193: CUDA2, 1 copies: node_6629
+  split 194: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 195: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 196: CUDA0, 3 copies: node_6646,  (view) (cont),  (view) (cont)
+  split 197: CUDA2, 1 copies: node_6655
+  split 198: CUDA0, 1 copies: norm-34
+  split 199: CUDA2, 3 copies: Kcur-34 (view), Vcur-34 (view), Qcur-34 (view) (permuted)
+  split 200: CUDA0, 3 copies: kq-34, v_cont-34,  (view) (reshaped) (view)
+  split 201: CUDA2, 1 copies:  (view)
+  split 202: CUDA0, 0 copies
+  split 203: CUDA2, 1 copies: node_6776
+  split 204: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 205: CUDA2, 1 copies:  (view)
+  split 206: CUDA0, 0 copies
+  split 207: CUDA1, 3 copies: node_6847,  (transposed) (cont), l_out-11 (reshaped)
+  split 208: CUDA2, 1 copies: node_6879
+  split 209: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 210: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 211: CUDA1, 3 copies: node_6897,  (view) (cont),  (view) (cont)
+  split 212: CUDA2, 1 copies: node_6906
+  split 213: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 214: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 215: CUDA1, 3 copies: node_6923,  (view) (cont),  (view) (cont)
+  split 216: CUDA2, 1 copies: node_6932
+  split 217: CUDA1, 1 copies: norm-35
+  split 218: CUDA2, 5 copies: Kcur-35 (view), attn_inp_k_idxs, Vcur-35 (view), attn_inp_v_idxs, Qcur-35 (view) (permuted)
+  split 219: CUDA1, 3 copies: kq-35, v_cont-35,  (view) (reshaped) (view)
+  split 220: CUDA2, 1 copies:  (view)
+  split 221: CUDA1, 4 copies: l_out-34, node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped)
+  split 222: CUDA2, 1 copies: node_7107
+  split 223: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 224: CUDA2, 3 copies:  (view), node_12 (reshaped), l_out-5 (reshaped)
+  split 225: CUDA0, 2 copies: node_7169,  (transposed) (cont)
+  split 226: CUDA1, 1 copies: l_out-29 (reshaped)
+  split 227: CUDA0, 2 copies: node_7187,  (transposed) (cont)
+  split 228: CUDA2, 1 copies: node_7206
+  split 229: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 230: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 231: CUDA0, 3 copies: node_7224,  (view) (cont),  (view) (cont)
+  split 232: CUDA2, 1 copies: node_7233
+  split 233: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 234: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 235: CUDA0, 3 copies: node_7250,  (view) (cont),  (view) (cont)
+  split 236: CUDA2, 1 copies: node_7259
+  split 237: CUDA0, 1 copies: norm-36
+  split 238: CUDA2, 3 copies: Kcur-36 (view), Vcur-36 (view), Qcur-36 (view) (permuted)
+  split 239: CUDA0, 3 copies: kq-36, v_cont-36,  (view) (reshaped) (view)
+  split 240: CUDA2, 1 copies:  (view)
+  split 241: CUDA0, 0 copies
+  split 242: CUDA2, 1 copies: node_7377
+  split 243: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 244: CUDA2, 1 copies:  (view)
+  split 245: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 246: CUDA2, 1 copies: node_7478
+  split 247: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 248: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 249: CUDA0, 3 copies: node_7496,  (view) (cont),  (view) (cont)
+  split 250: CUDA2, 1 copies: node_7505
+  split 251: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 252: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 253: CUDA0, 3 copies: node_7522,  (view) (cont),  (view) (cont)
+  split 254: CUDA2, 1 copies: node_7531
+  split 255: CUDA0, 1 copies: norm-37
+  split 256: CUDA2, 3 copies: Kcur-37 (view), Vcur-37 (view), Qcur-37 (view) (permuted)
+  split 257: CUDA0, 3 copies: kq-37, v_cont-37,  (view) (reshaped) (view)
+  split 258: CUDA2, 1 copies:  (view)
+  split 259: CUDA0, 0 copies
+  split 260: CUDA2, 1 copies: node_7650
+  split 261: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 262: CUDA2, 1 copies:  (view)
+  split 263: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 264: CUDA2, 1 copies: node_7751
+  split 265: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 266: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 267: CUDA0, 3 copies: node_7769,  (view) (cont),  (view) (cont)
+  split 268: CUDA2, 1 copies: node_7778
+  split 269: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 270: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 271: CUDA0, 3 copies: node_7795,  (view) (cont),  (view) (cont)
+  split 272: CUDA2, 1 copies: node_7804
+  split 273: CUDA0, 1 copies: norm-38
+  split 274: CUDA2, 3 copies: Kcur-38 (view), Vcur-38 (view), Qcur-38 (view) (permuted)
+  split 275: CUDA0, 3 copies: kq-38, v_cont-38,  (view) (reshaped) (view)
+  split 276: CUDA2, 1 copies:  (view)
+  split 277: CUDA0, 0 copies
+  split 278: CUDA2, 1 copies: node_7923
+  split 279: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 280: CUDA2, 1 copies:  (view)
+  split 281: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 282: CUDA2, 1 copies: node_8024
+  split 283: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 284: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 285: CUDA0, 3 copies: node_8042,  (view) (cont),  (view) (cont)
+  split 286: CUDA2, 1 copies: node_8051
+  split 287: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 288: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 289: CUDA0, 3 copies: node_8068,  (view) (cont),  (view) (cont)
+  split 290: CUDA2, 1 copies: node_8077
+  split 291: CUDA0, 1 copies: norm-39
+  split 292: CUDA2, 3 copies: Kcur-39 (view), Vcur-39 (view), Qcur-39 (view) (permuted)
+  split 293: CUDA0, 3 copies: kq-39, v_cont-39,  (view) (reshaped) (view)
+  split 294: CUDA2, 1 copies:  (view)
+  split 295: CUDA0, 0 copies
+  split 296: CUDA2, 1 copies: node_8196
+  split 297: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 298: CUDA2, 1 copies:  (view)
+  split 299: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 300: CUDA2, 1 copies: node_8297
+  split 301: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 302: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 303: CUDA0, 3 copies: node_8315,  (view) (cont),  (view) (cont)
+  split 304: CUDA2, 1 copies: node_8324
+  split 305: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 306: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 307: CUDA0, 3 copies: node_8341,  (view) (cont),  (view) (cont)
+  split 308: CUDA2, 1 copies: node_8350
+  split 309: CUDA0, 1 copies: norm-40
+  split 310: CUDA2, 3 copies: Kcur-40 (view), Vcur-40 (view), Qcur-40 (view) (permuted)
+  split 311: CUDA0, 3 copies: kq-40, v_cont-40,  (view) (reshaped) (view)
+  split 312: CUDA2, 1 copies:  (view)
+  split 313: CUDA0, 0 copies
+  split 314: CUDA2, 1 copies: node_8469
+  split 315: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 316: CUDA2, 1 copies:  (view)
+  split 317: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 318: CUDA2, 1 copies: node_8570
+  split 319: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 320: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 321: CUDA0, 3 copies: node_8588,  (view) (cont),  (view) (cont)
+  split 322: CUDA2, 1 copies: node_8597
+  split 323: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 324: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 325: CUDA0, 3 copies: node_8614,  (view) (cont),  (view) (cont)
+  split 326: CUDA2, 1 copies: node_8623
+  split 327: CUDA0, 1 copies: norm-41
+  split 328: CUDA2, 3 copies: Kcur-41 (view), Vcur-41 (view), Qcur-41 (view) (permuted)
+  split 329: CUDA0, 3 copies: kq-41, v_cont-41,  (view) (reshaped) (view)
+  split 330: CUDA2, 1 copies:  (view)
+  split 331: CUDA0, 0 copies
+  split 332: CUDA2, 1 copies: node_8796
+  split 333: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 334: CUDA2, 1 copies:  (view)
+  split 335: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 336: CUDA2, 1 copies: node_8897
+  split 337: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 338: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 339: CUDA0, 3 copies: node_8915,  (view) (cont),  (view) (cont)
+  split 340: CUDA2, 1 copies: node_8924
+  split 341: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 342: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 343: CUDA0, 3 copies: node_8941,  (view) (cont),  (view) (cont)
+  split 344: CUDA2, 1 copies: node_8950
+  split 345: CUDA0, 1 copies: norm-42
+  split 346: CUDA2, 3 copies: Kcur-42 (view), Vcur-42 (view), Qcur-42 (view) (permuted)
+  split 347: CUDA0, 3 copies: kq-42, v_cont-42,  (view) (reshaped) (view)
+  split 348: CUDA2, 1 copies:  (view)
+  split 349: CUDA0, 0 copies
+  split 350: CUDA2, 1 copies: node_9070
+  split 351: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 352: CUDA2, 1 copies:  (view)
+  split 353: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 354: CUDA2, 1 copies: node_9173
+  split 355: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 356: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 357: CUDA0, 3 copies: node_9191,  (view) (cont),  (view) (cont)
+  split 358: CUDA2, 1 copies: node_9200
+  split 359: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 360: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 361: CUDA0, 3 copies: node_9217,  (view) (cont),  (view) (cont)
+  split 362: CUDA2, 1 copies: node_9226
+  split 363: CUDA0, 1 copies: norm-43
+  split 364: CUDA2, 3 copies: Kcur-43 (view), Vcur-43 (view), Qcur-43 (view) (permuted)
+  split 365: CUDA0, 3 copies: kq-43, v_cont-43,  (view) (reshaped) (view)
+  split 366: CUDA2, 1 copies:  (view)
+  split 367: CUDA0, 0 copies
+  split 368: CUDA2, 1 copies: node_9347
+  split 369: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 370: CUDA2, 1 copies:  (view)
+  split 371: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 372: CUDA2, 1 copies: node_9450
+  split 373: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 374: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 375: CUDA0, 3 copies: node_9468,  (view) (cont),  (view) (cont)
+  split 376: CUDA2, 1 copies: node_9477
+  split 377: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 378: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 379: CUDA0, 3 copies: node_9494,  (view) (cont),  (view) (cont)
+  split 380: CUDA2, 1 copies: node_9503
+  split 381: CUDA0, 1 copies: norm-44
+  split 382: CUDA2, 3 copies: Kcur-44 (view), Vcur-44 (view), Qcur-44 (view) (permuted)
+  split 383: CUDA0, 3 copies: kq-44, v_cont-44,  (view) (reshaped) (view)
+  split 384: CUDA2, 1 copies:  (view)
+  split 385: CUDA0, 0 copies
+  split 386: CUDA2, 1 copies: node_9624
+  split 387: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 388: CUDA2, 1 copies:  (view)
+  split 389: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 390: CUDA2, 1 copies: node_9727
+  split 391: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 392: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 393: CUDA0, 3 copies: node_9745,  (view) (cont),  (view) (cont)
+  split 394: CUDA2, 1 copies: node_9754
+  split 395: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 396: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 397: CUDA0, 3 copies: node_9771,  (view) (cont),  (view) (cont)
+  split 398: CUDA2, 1 copies: node_9780
+  split 399: CUDA0, 1 copies: norm-45
+  split 400: CUDA2, 3 copies: Kcur-45 (view), Vcur-45 (view), Qcur-45 (view) (permuted)
+  split 401: CUDA0, 3 copies: kq-45, v_cont-45,  (view) (reshaped) (view)
+  split 402: CUDA2, 1 copies:  (view)
+  split 403: CUDA0, 0 copies
+  split 404: CUDA2, 1 copies: node_9901
+  split 405: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 406: CUDA2, 1 copies:  (view)
+  split 407: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 408: CUDA2, 1 copies: node_10004
+  split 409: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 410: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 411: CUDA0, 3 copies: node_10022,  (view) (cont),  (view) (cont)
+  split 412: CUDA2, 1 copies: node_10031
+  split 413: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 414: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 415: CUDA0, 3 copies: node_10048,  (view) (cont),  (view) (cont)
+  split 416: CUDA2, 1 copies: node_10057
+  split 417: CUDA0, 1 copies: norm-46
+  split 418: CUDA2, 3 copies: Kcur-46 (view), Vcur-46 (view), Qcur-46 (view) (permuted)
+  split 419: CUDA0, 3 copies: kq-46, v_cont-46,  (view) (reshaped) (view)
+  split 420: CUDA2, 1 copies:  (view)
+  split 421: CUDA0, 0 copies
+  split 422: CUDA2, 1 copies: node_10178
+  split 423: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 424: CUDA2, 1 copies:  (view)
+  split 425: CUDA0, 0 copies
+  split 426: CUDA1, 3 copies: node_10249,  (transposed) (cont), l_out-29 (reshaped)
+  split 427: CUDA2, 1 copies: node_10281
+  split 428: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 429: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 430: CUDA1, 3 copies: node_10299,  (view) (cont),  (view) (cont)
+  split 431: CUDA2, 1 copies: node_10308
+  split 432: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 433: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 434: CUDA1, 3 copies: node_10325,  (view) (cont),  (view) (cont)
+  split 435: CUDA2, 1 copies: node_10334
+  split 436: CUDA1, 1 copies: norm-47
+  split 437: CUDA2, 3 copies: Kcur-47 (view), Vcur-47 (view), Qcur-47 (view) (permuted)
+  split 438: CUDA1, 3 copies: kq-47, v_cont-47,  (view) (reshaped) (view)
+  split 439: CUDA2, 1 copies:  (view)
+  split 440: CUDA1, 4 copies: l_out-46, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped)
+  split 441: CUDA2, 1 copies: node_10509
+  split 442: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 443: CUDA2, 1 copies:  (view)
+  split 444: CUDA1, 41 copies: node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped)
+  split 445: CUDA2, 3 copies: node_11873,  (transposed) (cont), out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=1
+  placement: load_tensors: 48 cache slots on the devices of the 24 layers they run (LLAMA_LOOP_SLOTS=1): CUDA0: layers 0-9 (18 slots), CUDA1: layers 10-14 (15 slots), CUDA2: layers 15-23 (15 slots)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 30 copies: node_2037,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-9, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA2, 1 copies: rs_s_copy
+  split 6: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 7: CUDA2, 27 copies: node_3105,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-14, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped)
+  split 8: CUDA0, 0 copies
+  split 9: CUDA2, 1 copies: l_out-11 (reshaped)
+  split 10: CUDA0, 8 copies: node_3785,  (transposed) (cont), l_out-11 (reshaped), l_out-17 (reshaped), l_out-11 (reshaped), l_out-17 (reshaped), l_out-11 (reshaped), l_out-17 (reshaped)
+  split 11: CUDA1, 0 copies
+  split 12: CUDA0, 0 copies
+  split 13: CUDA1, 26 copies: node_4863,  (transposed) (cont), l_out-17 (reshaped), l_out-27, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 14: CUDA2, 0 copies
+  split 15: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 16: CUDA2, 21 copies: node_6293,  (transposed) (cont), l_out-11 (reshaped), l_out-32, node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped)
+  split 17: CUDA0, 0 copies
+  split 18: CUDA2, 1 copies: l_out-29 (reshaped)
+  split 19: CUDA0, 8 copies: node_7187,  (transposed) (cont), l_out-29 (reshaped), l_out-35 (reshaped), l_out-29 (reshaped), l_out-35 (reshaped), l_out-29 (reshaped), l_out-35 (reshaped)
+  split 20: CUDA1, 0 copies
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 26 copies: node_8265,  (transposed) (cont), l_out-35 (reshaped), l_out-39, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 23: CUDA2, 0 copies
+  split 24: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 25: CUDA2, 61 copies: node_9695,  (transposed) (cont), l_out-29 (reshaped), l_out-44, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), l_out-29 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), l_out-29 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=2
+  placement: load_tensors: 48 cache slots on the devices of the 24 layers they run (LLAMA_LOOP_SLOTS=2): CUDA0: layers 0-7 (12 slots), CUDA1: layers 8-16 (27 slots), CUDA2: layers 17-23 (9 slots)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 46 copies: node_1639,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-7, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA2, 1 copies: rs_s_copy
+  split 6: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 7: CUDA2, 11 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped)
+  split 8: CUDA0, 0 copies
+  split 9: CUDA2, 1 copies: l_out-11 (reshaped)
+  split 10: CUDA0, 4 copies: node_3785,  (transposed) (cont), l_out-11 (reshaped), l_out-17 (reshaped)
+  split 11: CUDA1, 0 copies
+  split 12: CUDA0, 0 copies
+  split 13: CUDA1, 46 copies: node_4317,  (transposed) (cont), l_out-17 (reshaped), l_out-25, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-17 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 14: CUDA2, 0 copies
+  split 15: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 16: CUDA2, 7 copies: node_6847,  (transposed) (cont), l_out-11 (reshaped), l_out-34, node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped)
+  split 17: CUDA0, 0 copies
+  split 18: CUDA2, 1 copies: l_out-29 (reshaped)
+  split 19: CUDA0, 4 copies: node_7187,  (transposed) (cont), l_out-29 (reshaped), l_out-35 (reshaped)
+  split 20: CUDA1, 0 copies
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 46 copies: node_7719,  (transposed) (cont), l_out-35 (reshaped), l_out-37, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-35 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 23: CUDA2, 0 copies
+  split 24: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 25: CUDA2, 51 copies: node_10249,  (transposed) (cont), l_out-29 (reshaped), l_out-46, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), out_ids
+inkling2 | NVIDIA GeForce RTX 3090 (CUDA0) alone | LLAMA_LOOP_SLOTS=unset
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 12 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=0
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 42 copies: node_1838,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-8, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA2, 1 copies: rs_s_copy
+  split 6: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 7: CUDA2, 55 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=1
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 42 copies: node_1838,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-8, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA2, 1 copies: rs_s_copy
+  split 6: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 7: CUDA2, 55 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=2
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 42 copies: node_1838,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-8, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA2, 1 copies: rs_s_copy
+  split 6: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 7: CUDA2, 55 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), out_ids
+Summary: all 6 test(s) passed
+
+== testonly, fixture fixture ==
+inkling2_loop | NVIDIA GeForce RTX 3090 (CUDA0) alone | LLAMA_LOOP_SLOTS=unset
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 12 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=0
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 3 copies: rs_s_copy, node_12 (reshaped), l_out-0 (reshaped)
+  split 3: CUDA0, 2 copies: node_458,  (transposed) (cont)
+  split 4: CUDA1, 1 copies: node_493
+  split 5: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 6: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 7: CUDA0, 3 copies: node_511,  (view) (cont),  (view) (cont)
+  split 8: CUDA1, 1 copies: node_520
+  split 9: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 10: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 11: CUDA0, 3 copies: node_537,  (view) (cont),  (view) (cont)
+  split 12: CUDA1, 1 copies: node_546
+  split 13: CUDA0, 1 copies: norm-3
+  split 14: CUDA1, 5 copies: Kcur-3 (view), attn_inp_k_idxs, Vcur-3 (view), attn_inp_v_idxs, Qcur-3 (view) (permuted)
+  split 15: CUDA0, 3 copies: kq-3, v_cont-3,  (view) (reshaped) (view)
+  split 16: CUDA1, 1 copies:  (view)
+  split 17: CUDA0, 0 copies
+  split 18: CUDA1, 1 copies: node_718
+  split 19: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 20: CUDA1, 1 copies:  (view)
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 12 copies: node_787,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped), node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped)
+  split 23: CUDA2, 3 copies: node_979,  (transposed) (cont), out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=1
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 3 copies: rs_s_copy, node_12 (reshaped), l_out-0 (reshaped)
+  split 3: CUDA0, 2 copies: node_458,  (transposed) (cont)
+  split 4: CUDA1, 1 copies: node_493
+  split 5: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 6: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 7: CUDA0, 3 copies: node_511,  (view) (cont),  (view) (cont)
+  split 8: CUDA1, 1 copies: node_520
+  split 9: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 10: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 11: CUDA0, 3 copies: node_537,  (view) (cont),  (view) (cont)
+  split 12: CUDA1, 1 copies: node_546
+  split 13: CUDA0, 1 copies: norm-3
+  split 14: CUDA1, 5 copies: Kcur-3 (view), attn_inp_k_idxs, Vcur-3 (view), attn_inp_v_idxs, Qcur-3 (view) (permuted)
+  split 15: CUDA0, 3 copies: kq-3, v_cont-3,  (view) (reshaped) (view)
+  split 16: CUDA1, 1 copies:  (view)
+  split 17: CUDA0, 0 copies
+  split 18: CUDA1, 1 copies: node_718
+  split 19: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 20: CUDA1, 1 copies:  (view)
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 12 copies: node_787,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped), node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped)
+  split 23: CUDA2, 3 copies: node_979,  (transposed) (cont), out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=2
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 3 copies: rs_s_copy, node_12 (reshaped), l_out-0 (reshaped)
+  split 3: CUDA0, 2 copies: node_458,  (transposed) (cont)
+  split 4: CUDA1, 1 copies: node_493
+  split 5: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 6: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 7: CUDA0, 3 copies: node_511,  (view) (cont),  (view) (cont)
+  split 8: CUDA1, 1 copies: node_520
+  split 9: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 10: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 11: CUDA0, 3 copies: node_537,  (view) (cont),  (view) (cont)
+  split 12: CUDA1, 1 copies: node_546
+  split 13: CUDA0, 1 copies: norm-3
+  split 14: CUDA1, 5 copies: Kcur-3 (view), attn_inp_k_idxs, Vcur-3 (view), attn_inp_v_idxs, Qcur-3 (view) (permuted)
+  split 15: CUDA0, 3 copies: kq-3, v_cont-3,  (view) (reshaped) (view)
+  split 16: CUDA1, 1 copies:  (view)
+  split 17: CUDA0, 0 copies
+  split 18: CUDA1, 1 copies: node_718
+  split 19: CUDA0, 2 copies: norm-3,  (view) (reshaped) (view)
+  split 20: CUDA1, 1 copies:  (view)
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 12 copies: node_787,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped), node_12 (reshaped), l_out-0 (reshaped), l_out-3 (reshaped)
+  split 23: CUDA2, 3 copies: node_979,  (transposed) (cont), out_ids
+inkling2 | NVIDIA GeForce RTX 3090 (CUDA0) alone | LLAMA_LOOP_SLOTS=unset
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 12 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=0
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 9 copies: node_462,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-1, node_12 (reshaped), node_12 (reshaped)
+  split 5: CUDA2, 3 copies: node_647,  (transposed) (cont), out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=1
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 9 copies: node_462,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-1, node_12 (reshaped), node_12 (reshaped)
+  split 5: CUDA2, 3 copies: node_647,  (transposed) (cont), out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=2
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 9 copies: node_462,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-1, node_12 (reshaped), node_12 (reshaped)
+  split 5: CUDA2, 3 copies: node_647,  (transposed) (cont), out_ids
+Summary: all 6 test(s) passed
+
+== testonly, fixture inkling ==
+inkling2_loop | NVIDIA GeForce RTX 3090 (CUDA0) alone | LLAMA_LOOP_SLOTS=unset
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 12 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=0
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 13 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA0, 2 copies: node_3767,  (transposed) (cont)
+  split 6: CUDA1, 1 copies: l_out-11 (reshaped)
+  split 7: CUDA0, 2 copies: node_3785,  (transposed) (cont)
+  split 8: CUDA1, 1 copies: node_3804
+  split 9: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 10: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 11: CUDA0, 3 copies: node_3822,  (view) (cont),  (view) (cont)
+  split 12: CUDA1, 1 copies: node_3831
+  split 13: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 14: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 15: CUDA0, 3 copies: node_3848,  (view) (cont),  (view) (cont)
+  split 16: CUDA1, 1 copies: node_3857
+  split 17: CUDA0, 1 copies: norm-24
+  split 18: CUDA1, 5 copies: Kcur-24 (view), attn_inp_k_idxs, Vcur-24 (view), attn_inp_v_idxs, Qcur-24 (view) (permuted)
+  split 19: CUDA0, 3 copies: kq-24, v_cont-24,  (view) (reshaped) (view)
+  split 20: CUDA1, 1 copies:  (view)
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 1 copies: node_3975
+  split 23: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 24: CUDA1, 1 copies:  (view)
+  split 25: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 26: CUDA1, 1 copies: node_4076
+  split 27: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 28: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 29: CUDA0, 3 copies: node_4094,  (view) (cont),  (view) (cont)
+  split 30: CUDA1, 1 copies: node_4103
+  split 31: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 32: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 33: CUDA0, 3 copies: node_4120,  (view) (cont),  (view) (cont)
+  split 34: CUDA1, 1 copies: node_4129
+  split 35: CUDA0, 1 copies: norm-25
+  split 36: CUDA1, 3 copies: Kcur-25 (view), Vcur-25 (view), Qcur-25 (view) (permuted)
+  split 37: CUDA0, 3 copies: kq-25, v_cont-25,  (view) (reshaped) (view)
+  split 38: CUDA1, 1 copies:  (view)
+  split 39: CUDA0, 0 copies
+  split 40: CUDA1, 1 copies: node_4248
+  split 41: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 42: CUDA1, 1 copies:  (view)
+  split 43: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 44: CUDA1, 1 copies: node_4349
+  split 45: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 46: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 47: CUDA0, 3 copies: node_4367,  (view) (cont),  (view) (cont)
+  split 48: CUDA1, 1 copies: node_4376
+  split 49: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 50: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 51: CUDA0, 3 copies: node_4393,  (view) (cont),  (view) (cont)
+  split 52: CUDA1, 1 copies: node_4402
+  split 53: CUDA0, 1 copies: norm-26
+  split 54: CUDA1, 3 copies: Kcur-26 (view), Vcur-26 (view), Qcur-26 (view) (permuted)
+  split 55: CUDA0, 3 copies: kq-26, v_cont-26,  (view) (reshaped) (view)
+  split 56: CUDA1, 1 copies:  (view)
+  split 57: CUDA0, 0 copies
+  split 58: CUDA1, 1 copies: node_4521
+  split 59: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 60: CUDA1, 1 copies:  (view)
+  split 61: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 62: CUDA1, 1 copies: node_4622
+  split 63: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 64: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 65: CUDA0, 3 copies: node_4640,  (view) (cont),  (view) (cont)
+  split 66: CUDA1, 1 copies: node_4649
+  split 67: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 68: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 69: CUDA0, 3 copies: node_4666,  (view) (cont),  (view) (cont)
+  split 70: CUDA1, 1 copies: node_4675
+  split 71: CUDA0, 1 copies: norm-27
+  split 72: CUDA1, 3 copies: Kcur-27 (view), Vcur-27 (view), Qcur-27 (view) (permuted)
+  split 73: CUDA0, 3 copies: kq-27, v_cont-27,  (view) (reshaped) (view)
+  split 74: CUDA1, 1 copies:  (view)
+  split 75: CUDA0, 0 copies
+  split 76: CUDA1, 1 copies: node_4794
+  split 77: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 78: CUDA1, 1 copies:  (view)
+  split 79: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 80: CUDA1, 1 copies: node_4895
+  split 81: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 82: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 83: CUDA0, 3 copies: node_4913,  (view) (cont),  (view) (cont)
+  split 84: CUDA1, 1 copies: node_4922
+  split 85: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 86: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 87: CUDA0, 3 copies: node_4939,  (view) (cont),  (view) (cont)
+  split 88: CUDA1, 1 copies: node_4948
+  split 89: CUDA0, 1 copies: norm-28
+  split 90: CUDA1, 3 copies: Kcur-28 (view), Vcur-28 (view), Qcur-28 (view) (permuted)
+  split 91: CUDA0, 3 copies: kq-28, v_cont-28,  (view) (reshaped) (view)
+  split 92: CUDA1, 1 copies:  (view)
+  split 93: CUDA0, 0 copies
+  split 94: CUDA1, 1 copies: node_5067
+  split 95: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 96: CUDA1, 1 copies:  (view)
+  split 97: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 98: CUDA1, 1 copies: node_5168
+  split 99: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 100: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 101: CUDA0, 3 copies: node_5186,  (view) (cont),  (view) (cont)
+  split 102: CUDA1, 1 copies: node_5195
+  split 103: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 104: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 105: CUDA0, 3 copies: node_5212,  (view) (cont),  (view) (cont)
+  split 106: CUDA1, 1 copies: node_5221
+  split 107: CUDA0, 1 copies: norm-29
+  split 108: CUDA1, 3 copies: Kcur-29 (view), Vcur-29 (view), Qcur-29 (view) (permuted)
+  split 109: CUDA0, 3 copies: kq-29, v_cont-29,  (view) (reshaped) (view)
+  split 110: CUDA1, 1 copies:  (view)
+  split 111: CUDA0, 0 copies
+  split 112: CUDA1, 1 copies: node_5394
+  split 113: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 114: CUDA1, 1 copies:  (view)
+  split 115: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 116: CUDA1, 1 copies: node_5495
+  split 117: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 118: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 119: CUDA0, 3 copies: node_5513,  (view) (cont),  (view) (cont)
+  split 120: CUDA1, 1 copies: node_5522
+  split 121: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 122: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 123: CUDA0, 3 copies: node_5539,  (view) (cont),  (view) (cont)
+  split 124: CUDA1, 1 copies: node_5548
+  split 125: CUDA0, 1 copies: norm-30
+  split 126: CUDA1, 3 copies: Kcur-30 (view), Vcur-30 (view), Qcur-30 (view) (permuted)
+  split 127: CUDA0, 3 copies: kq-30, v_cont-30,  (view) (reshaped) (view)
+  split 128: CUDA1, 1 copies:  (view)
+  split 129: CUDA0, 0 copies
+  split 130: CUDA1, 1 copies: node_5668
+  split 131: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 132: CUDA1, 1 copies:  (view)
+  split 133: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 134: CUDA1, 1 copies: node_5771
+  split 135: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 136: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 137: CUDA0, 3 copies: node_5789,  (view) (cont),  (view) (cont)
+  split 138: CUDA1, 1 copies: node_5798
+  split 139: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 140: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 141: CUDA0, 3 copies: node_5815,  (view) (cont),  (view) (cont)
+  split 142: CUDA1, 1 copies: node_5824
+  split 143: CUDA0, 1 copies: norm-31
+  split 144: CUDA1, 3 copies: Kcur-31 (view), Vcur-31 (view), Qcur-31 (view) (permuted)
+  split 145: CUDA0, 3 copies: kq-31, v_cont-31,  (view) (reshaped) (view)
+  split 146: CUDA1, 1 copies:  (view)
+  split 147: CUDA0, 0 copies
+  split 148: CUDA1, 1 copies: node_5945
+  split 149: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 150: CUDA1, 1 copies:  (view)
+  split 151: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 152: CUDA1, 1 copies: node_6048
+  split 153: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 154: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 155: CUDA0, 3 copies: node_6066,  (view) (cont),  (view) (cont)
+  split 156: CUDA1, 1 copies: node_6075
+  split 157: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 158: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 159: CUDA0, 3 copies: node_6092,  (view) (cont),  (view) (cont)
+  split 160: CUDA1, 1 copies: node_6101
+  split 161: CUDA0, 1 copies: norm-32
+  split 162: CUDA1, 3 copies: Kcur-32 (view), Vcur-32 (view), Qcur-32 (view) (permuted)
+  split 163: CUDA0, 3 copies: kq-32, v_cont-32,  (view) (reshaped) (view)
+  split 164: CUDA1, 1 copies:  (view)
+  split 165: CUDA0, 0 copies
+  split 166: CUDA1, 1 copies: node_6222
+  split 167: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 168: CUDA1, 1 copies:  (view)
+  split 169: CUDA2, 1 copies: rs_s_copy
+  split 170: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 171: CUDA2, 1 copies: node_6325
+  split 172: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 173: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 174: CUDA0, 3 copies: node_6343,  (view) (cont),  (view) (cont)
+  split 175: CUDA2, 1 copies: node_6352
+  split 176: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 177: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 178: CUDA0, 3 copies: node_6369,  (view) (cont),  (view) (cont)
+  split 179: CUDA2, 1 copies: node_6378
+  split 180: CUDA0, 1 copies: norm-33
+  split 181: CUDA2, 5 copies: Kcur-33 (view), attn_inp_k_idxs, Vcur-33 (view), attn_inp_v_idxs, Qcur-33 (view) (permuted)
+  split 182: CUDA0, 3 copies: kq-33, v_cont-33,  (view) (reshaped) (view)
+  split 183: CUDA2, 1 copies:  (view)
+  split 184: CUDA0, 0 copies
+  split 185: CUDA2, 1 copies: node_6499
+  split 186: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 187: CUDA2, 1 copies:  (view)
+  split 188: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 189: CUDA2, 1 copies: node_6602
+  split 190: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 191: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 192: CUDA0, 3 copies: node_6620,  (view) (cont),  (view) (cont)
+  split 193: CUDA2, 1 copies: node_6629
+  split 194: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 195: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 196: CUDA0, 3 copies: node_6646,  (view) (cont),  (view) (cont)
+  split 197: CUDA2, 1 copies: node_6655
+  split 198: CUDA0, 1 copies: norm-34
+  split 199: CUDA2, 3 copies: Kcur-34 (view), Vcur-34 (view), Qcur-34 (view) (permuted)
+  split 200: CUDA0, 3 copies: kq-34, v_cont-34,  (view) (reshaped) (view)
+  split 201: CUDA2, 1 copies:  (view)
+  split 202: CUDA0, 0 copies
+  split 203: CUDA2, 1 copies: node_6776
+  split 204: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 205: CUDA2, 1 copies:  (view)
+  split 206: CUDA0, 0 copies
+  split 207: CUDA1, 3 copies: node_6847,  (transposed) (cont), l_out-11 (reshaped)
+  split 208: CUDA2, 1 copies: node_6879
+  split 209: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 210: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 211: CUDA1, 3 copies: node_6897,  (view) (cont),  (view) (cont)
+  split 212: CUDA2, 1 copies: node_6906
+  split 213: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 214: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 215: CUDA1, 3 copies: node_6923,  (view) (cont),  (view) (cont)
+  split 216: CUDA2, 1 copies: node_6932
+  split 217: CUDA1, 1 copies: norm-35
+  split 218: CUDA2, 5 copies: Kcur-35 (view), attn_inp_k_idxs, Vcur-35 (view), attn_inp_v_idxs, Qcur-35 (view) (permuted)
+  split 219: CUDA1, 3 copies: kq-35, v_cont-35,  (view) (reshaped) (view)
+  split 220: CUDA2, 1 copies:  (view)
+  split 221: CUDA1, 4 copies: l_out-34, node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped)
+  split 222: CUDA2, 1 copies: node_7107
+  split 223: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 224: CUDA2, 3 copies:  (view), node_12 (reshaped), l_out-5 (reshaped)
+  split 225: CUDA0, 2 copies: node_7169,  (transposed) (cont)
+  split 226: CUDA1, 1 copies: l_out-29 (reshaped)
+  split 227: CUDA0, 2 copies: node_7187,  (transposed) (cont)
+  split 228: CUDA2, 1 copies: node_7206
+  split 229: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 230: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 231: CUDA0, 3 copies: node_7224,  (view) (cont),  (view) (cont)
+  split 232: CUDA2, 1 copies: node_7233
+  split 233: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 234: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 235: CUDA0, 3 copies: node_7250,  (view) (cont),  (view) (cont)
+  split 236: CUDA2, 1 copies: node_7259
+  split 237: CUDA0, 1 copies: norm-36
+  split 238: CUDA2, 3 copies: Kcur-36 (view), Vcur-36 (view), Qcur-36 (view) (permuted)
+  split 239: CUDA0, 3 copies: kq-36, v_cont-36,  (view) (reshaped) (view)
+  split 240: CUDA2, 1 copies:  (view)
+  split 241: CUDA0, 0 copies
+  split 242: CUDA2, 1 copies: node_7377
+  split 243: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 244: CUDA2, 1 copies:  (view)
+  split 245: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 246: CUDA2, 1 copies: node_7478
+  split 247: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 248: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 249: CUDA0, 3 copies: node_7496,  (view) (cont),  (view) (cont)
+  split 250: CUDA2, 1 copies: node_7505
+  split 251: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 252: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 253: CUDA0, 3 copies: node_7522,  (view) (cont),  (view) (cont)
+  split 254: CUDA2, 1 copies: node_7531
+  split 255: CUDA0, 1 copies: norm-37
+  split 256: CUDA2, 3 copies: Kcur-37 (view), Vcur-37 (view), Qcur-37 (view) (permuted)
+  split 257: CUDA0, 3 copies: kq-37, v_cont-37,  (view) (reshaped) (view)
+  split 258: CUDA2, 1 copies:  (view)
+  split 259: CUDA0, 0 copies
+  split 260: CUDA2, 1 copies: node_7650
+  split 261: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 262: CUDA2, 1 copies:  (view)
+  split 263: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 264: CUDA2, 1 copies: node_7751
+  split 265: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 266: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 267: CUDA0, 3 copies: node_7769,  (view) (cont),  (view) (cont)
+  split 268: CUDA2, 1 copies: node_7778
+  split 269: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 270: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 271: CUDA0, 3 copies: node_7795,  (view) (cont),  (view) (cont)
+  split 272: CUDA2, 1 copies: node_7804
+  split 273: CUDA0, 1 copies: norm-38
+  split 274: CUDA2, 3 copies: Kcur-38 (view), Vcur-38 (view), Qcur-38 (view) (permuted)
+  split 275: CUDA0, 3 copies: kq-38, v_cont-38,  (view) (reshaped) (view)
+  split 276: CUDA2, 1 copies:  (view)
+  split 277: CUDA0, 0 copies
+  split 278: CUDA2, 1 copies: node_7923
+  split 279: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 280: CUDA2, 1 copies:  (view)
+  split 281: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 282: CUDA2, 1 copies: node_8024
+  split 283: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 284: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 285: CUDA0, 3 copies: node_8042,  (view) (cont),  (view) (cont)
+  split 286: CUDA2, 1 copies: node_8051
+  split 287: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 288: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 289: CUDA0, 3 copies: node_8068,  (view) (cont),  (view) (cont)
+  split 290: CUDA2, 1 copies: node_8077
+  split 291: CUDA0, 1 copies: norm-39
+  split 292: CUDA2, 3 copies: Kcur-39 (view), Vcur-39 (view), Qcur-39 (view) (permuted)
+  split 293: CUDA0, 3 copies: kq-39, v_cont-39,  (view) (reshaped) (view)
+  split 294: CUDA2, 1 copies:  (view)
+  split 295: CUDA0, 0 copies
+  split 296: CUDA2, 1 copies: node_8196
+  split 297: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 298: CUDA2, 1 copies:  (view)
+  split 299: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 300: CUDA2, 1 copies: node_8297
+  split 301: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 302: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 303: CUDA0, 3 copies: node_8315,  (view) (cont),  (view) (cont)
+  split 304: CUDA2, 1 copies: node_8324
+  split 305: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 306: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 307: CUDA0, 3 copies: node_8341,  (view) (cont),  (view) (cont)
+  split 308: CUDA2, 1 copies: node_8350
+  split 309: CUDA0, 1 copies: norm-40
+  split 310: CUDA2, 3 copies: Kcur-40 (view), Vcur-40 (view), Qcur-40 (view) (permuted)
+  split 311: CUDA0, 3 copies: kq-40, v_cont-40,  (view) (reshaped) (view)
+  split 312: CUDA2, 1 copies:  (view)
+  split 313: CUDA0, 0 copies
+  split 314: CUDA2, 1 copies: node_8469
+  split 315: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 316: CUDA2, 1 copies:  (view)
+  split 317: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 318: CUDA2, 1 copies: node_8570
+  split 319: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 320: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 321: CUDA0, 3 copies: node_8588,  (view) (cont),  (view) (cont)
+  split 322: CUDA2, 1 copies: node_8597
+  split 323: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 324: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 325: CUDA0, 3 copies: node_8614,  (view) (cont),  (view) (cont)
+  split 326: CUDA2, 1 copies: node_8623
+  split 327: CUDA0, 1 copies: norm-41
+  split 328: CUDA2, 3 copies: Kcur-41 (view), Vcur-41 (view), Qcur-41 (view) (permuted)
+  split 329: CUDA0, 3 copies: kq-41, v_cont-41,  (view) (reshaped) (view)
+  split 330: CUDA2, 1 copies:  (view)
+  split 331: CUDA0, 0 copies
+  split 332: CUDA2, 1 copies: node_8796
+  split 333: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 334: CUDA2, 1 copies:  (view)
+  split 335: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 336: CUDA2, 1 copies: node_8897
+  split 337: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 338: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 339: CUDA0, 3 copies: node_8915,  (view) (cont),  (view) (cont)
+  split 340: CUDA2, 1 copies: node_8924
+  split 341: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 342: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 343: CUDA0, 3 copies: node_8941,  (view) (cont),  (view) (cont)
+  split 344: CUDA2, 1 copies: node_8950
+  split 345: CUDA0, 1 copies: norm-42
+  split 346: CUDA2, 3 copies: Kcur-42 (view), Vcur-42 (view), Qcur-42 (view) (permuted)
+  split 347: CUDA0, 3 copies: kq-42, v_cont-42,  (view) (reshaped) (view)
+  split 348: CUDA2, 1 copies:  (view)
+  split 349: CUDA0, 0 copies
+  split 350: CUDA2, 1 copies: node_9070
+  split 351: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 352: CUDA2, 1 copies:  (view)
+  split 353: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 354: CUDA2, 1 copies: node_9173
+  split 355: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 356: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 357: CUDA0, 3 copies: node_9191,  (view) (cont),  (view) (cont)
+  split 358: CUDA2, 1 copies: node_9200
+  split 359: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 360: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 361: CUDA0, 3 copies: node_9217,  (view) (cont),  (view) (cont)
+  split 362: CUDA2, 1 copies: node_9226
+  split 363: CUDA0, 1 copies: norm-43
+  split 364: CUDA2, 3 copies: Kcur-43 (view), Vcur-43 (view), Qcur-43 (view) (permuted)
+  split 365: CUDA0, 3 copies: kq-43, v_cont-43,  (view) (reshaped) (view)
+  split 366: CUDA2, 1 copies:  (view)
+  split 367: CUDA0, 0 copies
+  split 368: CUDA2, 1 copies: node_9347
+  split 369: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 370: CUDA2, 1 copies:  (view)
+  split 371: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 372: CUDA2, 1 copies: node_9450
+  split 373: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 374: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 375: CUDA0, 3 copies: node_9468,  (view) (cont),  (view) (cont)
+  split 376: CUDA2, 1 copies: node_9477
+  split 377: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 378: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 379: CUDA0, 3 copies: node_9494,  (view) (cont),  (view) (cont)
+  split 380: CUDA2, 1 copies: node_9503
+  split 381: CUDA0, 1 copies: norm-44
+  split 382: CUDA2, 3 copies: Kcur-44 (view), Vcur-44 (view), Qcur-44 (view) (permuted)
+  split 383: CUDA0, 3 copies: kq-44, v_cont-44,  (view) (reshaped) (view)
+  split 384: CUDA2, 1 copies:  (view)
+  split 385: CUDA0, 0 copies
+  split 386: CUDA2, 1 copies: node_9624
+  split 387: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 388: CUDA2, 1 copies:  (view)
+  split 389: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 390: CUDA2, 1 copies: node_9727
+  split 391: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 392: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 393: CUDA0, 3 copies: node_9745,  (view) (cont),  (view) (cont)
+  split 394: CUDA2, 1 copies: node_9754
+  split 395: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 396: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 397: CUDA0, 3 copies: node_9771,  (view) (cont),  (view) (cont)
+  split 398: CUDA2, 1 copies: node_9780
+  split 399: CUDA0, 1 copies: norm-45
+  split 400: CUDA2, 3 copies: Kcur-45 (view), Vcur-45 (view), Qcur-45 (view) (permuted)
+  split 401: CUDA0, 3 copies: kq-45, v_cont-45,  (view) (reshaped) (view)
+  split 402: CUDA2, 1 copies:  (view)
+  split 403: CUDA0, 0 copies
+  split 404: CUDA2, 1 copies: node_9901
+  split 405: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 406: CUDA2, 1 copies:  (view)
+  split 407: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 408: CUDA2, 1 copies: node_10004
+  split 409: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 410: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 411: CUDA0, 3 copies: node_10022,  (view) (cont),  (view) (cont)
+  split 412: CUDA2, 1 copies: node_10031
+  split 413: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 414: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 415: CUDA0, 3 copies: node_10048,  (view) (cont),  (view) (cont)
+  split 416: CUDA2, 1 copies: node_10057
+  split 417: CUDA0, 1 copies: norm-46
+  split 418: CUDA2, 3 copies: Kcur-46 (view), Vcur-46 (view), Qcur-46 (view) (permuted)
+  split 419: CUDA0, 3 copies: kq-46, v_cont-46,  (view) (reshaped) (view)
+  split 420: CUDA2, 1 copies:  (view)
+  split 421: CUDA0, 0 copies
+  split 422: CUDA2, 1 copies: node_10178
+  split 423: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 424: CUDA2, 1 copies:  (view)
+  split 425: CUDA0, 0 copies
+  split 426: CUDA1, 3 copies: node_10249,  (transposed) (cont), l_out-29 (reshaped)
+  split 427: CUDA2, 1 copies: node_10281
+  split 428: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 429: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 430: CUDA1, 3 copies: node_10299,  (view) (cont),  (view) (cont)
+  split 431: CUDA2, 1 copies: node_10308
+  split 432: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 433: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 434: CUDA1, 3 copies: node_10325,  (view) (cont),  (view) (cont)
+  split 435: CUDA2, 1 copies: node_10334
+  split 436: CUDA1, 1 copies: norm-47
+  split 437: CUDA2, 3 copies: Kcur-47 (view), Vcur-47 (view), Qcur-47 (view) (permuted)
+  split 438: CUDA1, 3 copies: kq-47, v_cont-47,  (view) (reshaped) (view)
+  split 439: CUDA2, 1 copies:  (view)
+  split 440: CUDA1, 4 copies: l_out-46, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped)
+  split 441: CUDA2, 1 copies: node_10509
+  split 442: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 443: CUDA2, 1 copies:  (view)
+  split 444: CUDA1, 41 copies: node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped)
+  split 445: CUDA2, 3 copies: node_11873,  (transposed) (cont), out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=1
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 13 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA0, 2 copies: node_3767,  (transposed) (cont)
+  split 6: CUDA1, 1 copies: l_out-11 (reshaped)
+  split 7: CUDA0, 2 copies: node_3785,  (transposed) (cont)
+  split 8: CUDA1, 1 copies: node_3804
+  split 9: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 10: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 11: CUDA0, 3 copies: node_3822,  (view) (cont),  (view) (cont)
+  split 12: CUDA1, 1 copies: node_3831
+  split 13: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 14: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 15: CUDA0, 3 copies: node_3848,  (view) (cont),  (view) (cont)
+  split 16: CUDA1, 1 copies: node_3857
+  split 17: CUDA0, 1 copies: norm-24
+  split 18: CUDA1, 5 copies: Kcur-24 (view), attn_inp_k_idxs, Vcur-24 (view), attn_inp_v_idxs, Qcur-24 (view) (permuted)
+  split 19: CUDA0, 3 copies: kq-24, v_cont-24,  (view) (reshaped) (view)
+  split 20: CUDA1, 1 copies:  (view)
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 1 copies: node_3975
+  split 23: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 24: CUDA1, 1 copies:  (view)
+  split 25: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 26: CUDA1, 1 copies: node_4076
+  split 27: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 28: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 29: CUDA0, 3 copies: node_4094,  (view) (cont),  (view) (cont)
+  split 30: CUDA1, 1 copies: node_4103
+  split 31: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 32: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 33: CUDA0, 3 copies: node_4120,  (view) (cont),  (view) (cont)
+  split 34: CUDA1, 1 copies: node_4129
+  split 35: CUDA0, 1 copies: norm-25
+  split 36: CUDA1, 3 copies: Kcur-25 (view), Vcur-25 (view), Qcur-25 (view) (permuted)
+  split 37: CUDA0, 3 copies: kq-25, v_cont-25,  (view) (reshaped) (view)
+  split 38: CUDA1, 1 copies:  (view)
+  split 39: CUDA0, 0 copies
+  split 40: CUDA1, 1 copies: node_4248
+  split 41: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 42: CUDA1, 1 copies:  (view)
+  split 43: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 44: CUDA1, 1 copies: node_4349
+  split 45: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 46: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 47: CUDA0, 3 copies: node_4367,  (view) (cont),  (view) (cont)
+  split 48: CUDA1, 1 copies: node_4376
+  split 49: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 50: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 51: CUDA0, 3 copies: node_4393,  (view) (cont),  (view) (cont)
+  split 52: CUDA1, 1 copies: node_4402
+  split 53: CUDA0, 1 copies: norm-26
+  split 54: CUDA1, 3 copies: Kcur-26 (view), Vcur-26 (view), Qcur-26 (view) (permuted)
+  split 55: CUDA0, 3 copies: kq-26, v_cont-26,  (view) (reshaped) (view)
+  split 56: CUDA1, 1 copies:  (view)
+  split 57: CUDA0, 0 copies
+  split 58: CUDA1, 1 copies: node_4521
+  split 59: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 60: CUDA1, 1 copies:  (view)
+  split 61: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 62: CUDA1, 1 copies: node_4622
+  split 63: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 64: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 65: CUDA0, 3 copies: node_4640,  (view) (cont),  (view) (cont)
+  split 66: CUDA1, 1 copies: node_4649
+  split 67: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 68: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 69: CUDA0, 3 copies: node_4666,  (view) (cont),  (view) (cont)
+  split 70: CUDA1, 1 copies: node_4675
+  split 71: CUDA0, 1 copies: norm-27
+  split 72: CUDA1, 3 copies: Kcur-27 (view), Vcur-27 (view), Qcur-27 (view) (permuted)
+  split 73: CUDA0, 3 copies: kq-27, v_cont-27,  (view) (reshaped) (view)
+  split 74: CUDA1, 1 copies:  (view)
+  split 75: CUDA0, 0 copies
+  split 76: CUDA1, 1 copies: node_4794
+  split 77: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 78: CUDA1, 1 copies:  (view)
+  split 79: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 80: CUDA1, 1 copies: node_4895
+  split 81: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 82: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 83: CUDA0, 3 copies: node_4913,  (view) (cont),  (view) (cont)
+  split 84: CUDA1, 1 copies: node_4922
+  split 85: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 86: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 87: CUDA0, 3 copies: node_4939,  (view) (cont),  (view) (cont)
+  split 88: CUDA1, 1 copies: node_4948
+  split 89: CUDA0, 1 copies: norm-28
+  split 90: CUDA1, 3 copies: Kcur-28 (view), Vcur-28 (view), Qcur-28 (view) (permuted)
+  split 91: CUDA0, 3 copies: kq-28, v_cont-28,  (view) (reshaped) (view)
+  split 92: CUDA1, 1 copies:  (view)
+  split 93: CUDA0, 0 copies
+  split 94: CUDA1, 1 copies: node_5067
+  split 95: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 96: CUDA1, 1 copies:  (view)
+  split 97: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 98: CUDA1, 1 copies: node_5168
+  split 99: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 100: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 101: CUDA0, 3 copies: node_5186,  (view) (cont),  (view) (cont)
+  split 102: CUDA1, 1 copies: node_5195
+  split 103: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 104: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 105: CUDA0, 3 copies: node_5212,  (view) (cont),  (view) (cont)
+  split 106: CUDA1, 1 copies: node_5221
+  split 107: CUDA0, 1 copies: norm-29
+  split 108: CUDA1, 3 copies: Kcur-29 (view), Vcur-29 (view), Qcur-29 (view) (permuted)
+  split 109: CUDA0, 3 copies: kq-29, v_cont-29,  (view) (reshaped) (view)
+  split 110: CUDA1, 1 copies:  (view)
+  split 111: CUDA0, 0 copies
+  split 112: CUDA1, 1 copies: node_5394
+  split 113: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 114: CUDA1, 1 copies:  (view)
+  split 115: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 116: CUDA1, 1 copies: node_5495
+  split 117: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 118: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 119: CUDA0, 3 copies: node_5513,  (view) (cont),  (view) (cont)
+  split 120: CUDA1, 1 copies: node_5522
+  split 121: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 122: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 123: CUDA0, 3 copies: node_5539,  (view) (cont),  (view) (cont)
+  split 124: CUDA1, 1 copies: node_5548
+  split 125: CUDA0, 1 copies: norm-30
+  split 126: CUDA1, 3 copies: Kcur-30 (view), Vcur-30 (view), Qcur-30 (view) (permuted)
+  split 127: CUDA0, 3 copies: kq-30, v_cont-30,  (view) (reshaped) (view)
+  split 128: CUDA1, 1 copies:  (view)
+  split 129: CUDA0, 0 copies
+  split 130: CUDA1, 1 copies: node_5668
+  split 131: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 132: CUDA1, 1 copies:  (view)
+  split 133: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 134: CUDA1, 1 copies: node_5771
+  split 135: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 136: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 137: CUDA0, 3 copies: node_5789,  (view) (cont),  (view) (cont)
+  split 138: CUDA1, 1 copies: node_5798
+  split 139: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 140: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 141: CUDA0, 3 copies: node_5815,  (view) (cont),  (view) (cont)
+  split 142: CUDA1, 1 copies: node_5824
+  split 143: CUDA0, 1 copies: norm-31
+  split 144: CUDA1, 3 copies: Kcur-31 (view), Vcur-31 (view), Qcur-31 (view) (permuted)
+  split 145: CUDA0, 3 copies: kq-31, v_cont-31,  (view) (reshaped) (view)
+  split 146: CUDA1, 1 copies:  (view)
+  split 147: CUDA0, 0 copies
+  split 148: CUDA1, 1 copies: node_5945
+  split 149: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 150: CUDA1, 1 copies:  (view)
+  split 151: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 152: CUDA1, 1 copies: node_6048
+  split 153: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 154: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 155: CUDA0, 3 copies: node_6066,  (view) (cont),  (view) (cont)
+  split 156: CUDA1, 1 copies: node_6075
+  split 157: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 158: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 159: CUDA0, 3 copies: node_6092,  (view) (cont),  (view) (cont)
+  split 160: CUDA1, 1 copies: node_6101
+  split 161: CUDA0, 1 copies: norm-32
+  split 162: CUDA1, 3 copies: Kcur-32 (view), Vcur-32 (view), Qcur-32 (view) (permuted)
+  split 163: CUDA0, 3 copies: kq-32, v_cont-32,  (view) (reshaped) (view)
+  split 164: CUDA1, 1 copies:  (view)
+  split 165: CUDA0, 0 copies
+  split 166: CUDA1, 1 copies: node_6222
+  split 167: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 168: CUDA1, 1 copies:  (view)
+  split 169: CUDA2, 1 copies: rs_s_copy
+  split 170: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 171: CUDA2, 1 copies: node_6325
+  split 172: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 173: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 174: CUDA0, 3 copies: node_6343,  (view) (cont),  (view) (cont)
+  split 175: CUDA2, 1 copies: node_6352
+  split 176: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 177: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 178: CUDA0, 3 copies: node_6369,  (view) (cont),  (view) (cont)
+  split 179: CUDA2, 1 copies: node_6378
+  split 180: CUDA0, 1 copies: norm-33
+  split 181: CUDA2, 5 copies: Kcur-33 (view), attn_inp_k_idxs, Vcur-33 (view), attn_inp_v_idxs, Qcur-33 (view) (permuted)
+  split 182: CUDA0, 3 copies: kq-33, v_cont-33,  (view) (reshaped) (view)
+  split 183: CUDA2, 1 copies:  (view)
+  split 184: CUDA0, 0 copies
+  split 185: CUDA2, 1 copies: node_6499
+  split 186: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 187: CUDA2, 1 copies:  (view)
+  split 188: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 189: CUDA2, 1 copies: node_6602
+  split 190: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 191: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 192: CUDA0, 3 copies: node_6620,  (view) (cont),  (view) (cont)
+  split 193: CUDA2, 1 copies: node_6629
+  split 194: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 195: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 196: CUDA0, 3 copies: node_6646,  (view) (cont),  (view) (cont)
+  split 197: CUDA2, 1 copies: node_6655
+  split 198: CUDA0, 1 copies: norm-34
+  split 199: CUDA2, 3 copies: Kcur-34 (view), Vcur-34 (view), Qcur-34 (view) (permuted)
+  split 200: CUDA0, 3 copies: kq-34, v_cont-34,  (view) (reshaped) (view)
+  split 201: CUDA2, 1 copies:  (view)
+  split 202: CUDA0, 0 copies
+  split 203: CUDA2, 1 copies: node_6776
+  split 204: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 205: CUDA2, 1 copies:  (view)
+  split 206: CUDA0, 0 copies
+  split 207: CUDA1, 3 copies: node_6847,  (transposed) (cont), l_out-11 (reshaped)
+  split 208: CUDA2, 1 copies: node_6879
+  split 209: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 210: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 211: CUDA1, 3 copies: node_6897,  (view) (cont),  (view) (cont)
+  split 212: CUDA2, 1 copies: node_6906
+  split 213: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 214: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 215: CUDA1, 3 copies: node_6923,  (view) (cont),  (view) (cont)
+  split 216: CUDA2, 1 copies: node_6932
+  split 217: CUDA1, 1 copies: norm-35
+  split 218: CUDA2, 5 copies: Kcur-35 (view), attn_inp_k_idxs, Vcur-35 (view), attn_inp_v_idxs, Qcur-35 (view) (permuted)
+  split 219: CUDA1, 3 copies: kq-35, v_cont-35,  (view) (reshaped) (view)
+  split 220: CUDA2, 1 copies:  (view)
+  split 221: CUDA1, 4 copies: l_out-34, node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped)
+  split 222: CUDA2, 1 copies: node_7107
+  split 223: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 224: CUDA2, 3 copies:  (view), node_12 (reshaped), l_out-5 (reshaped)
+  split 225: CUDA0, 2 copies: node_7169,  (transposed) (cont)
+  split 226: CUDA1, 1 copies: l_out-29 (reshaped)
+  split 227: CUDA0, 2 copies: node_7187,  (transposed) (cont)
+  split 228: CUDA2, 1 copies: node_7206
+  split 229: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 230: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 231: CUDA0, 3 copies: node_7224,  (view) (cont),  (view) (cont)
+  split 232: CUDA2, 1 copies: node_7233
+  split 233: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 234: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 235: CUDA0, 3 copies: node_7250,  (view) (cont),  (view) (cont)
+  split 236: CUDA2, 1 copies: node_7259
+  split 237: CUDA0, 1 copies: norm-36
+  split 238: CUDA2, 3 copies: Kcur-36 (view), Vcur-36 (view), Qcur-36 (view) (permuted)
+  split 239: CUDA0, 3 copies: kq-36, v_cont-36,  (view) (reshaped) (view)
+  split 240: CUDA2, 1 copies:  (view)
+  split 241: CUDA0, 0 copies
+  split 242: CUDA2, 1 copies: node_7377
+  split 243: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 244: CUDA2, 1 copies:  (view)
+  split 245: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 246: CUDA2, 1 copies: node_7478
+  split 247: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 248: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 249: CUDA0, 3 copies: node_7496,  (view) (cont),  (view) (cont)
+  split 250: CUDA2, 1 copies: node_7505
+  split 251: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 252: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 253: CUDA0, 3 copies: node_7522,  (view) (cont),  (view) (cont)
+  split 254: CUDA2, 1 copies: node_7531
+  split 255: CUDA0, 1 copies: norm-37
+  split 256: CUDA2, 3 copies: Kcur-37 (view), Vcur-37 (view), Qcur-37 (view) (permuted)
+  split 257: CUDA0, 3 copies: kq-37, v_cont-37,  (view) (reshaped) (view)
+  split 258: CUDA2, 1 copies:  (view)
+  split 259: CUDA0, 0 copies
+  split 260: CUDA2, 1 copies: node_7650
+  split 261: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 262: CUDA2, 1 copies:  (view)
+  split 263: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 264: CUDA2, 1 copies: node_7751
+  split 265: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 266: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 267: CUDA0, 3 copies: node_7769,  (view) (cont),  (view) (cont)
+  split 268: CUDA2, 1 copies: node_7778
+  split 269: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 270: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 271: CUDA0, 3 copies: node_7795,  (view) (cont),  (view) (cont)
+  split 272: CUDA2, 1 copies: node_7804
+  split 273: CUDA0, 1 copies: norm-38
+  split 274: CUDA2, 3 copies: Kcur-38 (view), Vcur-38 (view), Qcur-38 (view) (permuted)
+  split 275: CUDA0, 3 copies: kq-38, v_cont-38,  (view) (reshaped) (view)
+  split 276: CUDA2, 1 copies:  (view)
+  split 277: CUDA0, 0 copies
+  split 278: CUDA2, 1 copies: node_7923
+  split 279: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 280: CUDA2, 1 copies:  (view)
+  split 281: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 282: CUDA2, 1 copies: node_8024
+  split 283: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 284: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 285: CUDA0, 3 copies: node_8042,  (view) (cont),  (view) (cont)
+  split 286: CUDA2, 1 copies: node_8051
+  split 287: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 288: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 289: CUDA0, 3 copies: node_8068,  (view) (cont),  (view) (cont)
+  split 290: CUDA2, 1 copies: node_8077
+  split 291: CUDA0, 1 copies: norm-39
+  split 292: CUDA2, 3 copies: Kcur-39 (view), Vcur-39 (view), Qcur-39 (view) (permuted)
+  split 293: CUDA0, 3 copies: kq-39, v_cont-39,  (view) (reshaped) (view)
+  split 294: CUDA2, 1 copies:  (view)
+  split 295: CUDA0, 0 copies
+  split 296: CUDA2, 1 copies: node_8196
+  split 297: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 298: CUDA2, 1 copies:  (view)
+  split 299: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 300: CUDA2, 1 copies: node_8297
+  split 301: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 302: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 303: CUDA0, 3 copies: node_8315,  (view) (cont),  (view) (cont)
+  split 304: CUDA2, 1 copies: node_8324
+  split 305: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 306: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 307: CUDA0, 3 copies: node_8341,  (view) (cont),  (view) (cont)
+  split 308: CUDA2, 1 copies: node_8350
+  split 309: CUDA0, 1 copies: norm-40
+  split 310: CUDA2, 3 copies: Kcur-40 (view), Vcur-40 (view), Qcur-40 (view) (permuted)
+  split 311: CUDA0, 3 copies: kq-40, v_cont-40,  (view) (reshaped) (view)
+  split 312: CUDA2, 1 copies:  (view)
+  split 313: CUDA0, 0 copies
+  split 314: CUDA2, 1 copies: node_8469
+  split 315: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 316: CUDA2, 1 copies:  (view)
+  split 317: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 318: CUDA2, 1 copies: node_8570
+  split 319: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 320: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 321: CUDA0, 3 copies: node_8588,  (view) (cont),  (view) (cont)
+  split 322: CUDA2, 1 copies: node_8597
+  split 323: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 324: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 325: CUDA0, 3 copies: node_8614,  (view) (cont),  (view) (cont)
+  split 326: CUDA2, 1 copies: node_8623
+  split 327: CUDA0, 1 copies: norm-41
+  split 328: CUDA2, 3 copies: Kcur-41 (view), Vcur-41 (view), Qcur-41 (view) (permuted)
+  split 329: CUDA0, 3 copies: kq-41, v_cont-41,  (view) (reshaped) (view)
+  split 330: CUDA2, 1 copies:  (view)
+  split 331: CUDA0, 0 copies
+  split 332: CUDA2, 1 copies: node_8796
+  split 333: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 334: CUDA2, 1 copies:  (view)
+  split 335: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 336: CUDA2, 1 copies: node_8897
+  split 337: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 338: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 339: CUDA0, 3 copies: node_8915,  (view) (cont),  (view) (cont)
+  split 340: CUDA2, 1 copies: node_8924
+  split 341: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 342: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 343: CUDA0, 3 copies: node_8941,  (view) (cont),  (view) (cont)
+  split 344: CUDA2, 1 copies: node_8950
+  split 345: CUDA0, 1 copies: norm-42
+  split 346: CUDA2, 3 copies: Kcur-42 (view), Vcur-42 (view), Qcur-42 (view) (permuted)
+  split 347: CUDA0, 3 copies: kq-42, v_cont-42,  (view) (reshaped) (view)
+  split 348: CUDA2, 1 copies:  (view)
+  split 349: CUDA0, 0 copies
+  split 350: CUDA2, 1 copies: node_9070
+  split 351: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 352: CUDA2, 1 copies:  (view)
+  split 353: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 354: CUDA2, 1 copies: node_9173
+  split 355: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 356: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 357: CUDA0, 3 copies: node_9191,  (view) (cont),  (view) (cont)
+  split 358: CUDA2, 1 copies: node_9200
+  split 359: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 360: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 361: CUDA0, 3 copies: node_9217,  (view) (cont),  (view) (cont)
+  split 362: CUDA2, 1 copies: node_9226
+  split 363: CUDA0, 1 copies: norm-43
+  split 364: CUDA2, 3 copies: Kcur-43 (view), Vcur-43 (view), Qcur-43 (view) (permuted)
+  split 365: CUDA0, 3 copies: kq-43, v_cont-43,  (view) (reshaped) (view)
+  split 366: CUDA2, 1 copies:  (view)
+  split 367: CUDA0, 0 copies
+  split 368: CUDA2, 1 copies: node_9347
+  split 369: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 370: CUDA2, 1 copies:  (view)
+  split 371: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 372: CUDA2, 1 copies: node_9450
+  split 373: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 374: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 375: CUDA0, 3 copies: node_9468,  (view) (cont),  (view) (cont)
+  split 376: CUDA2, 1 copies: node_9477
+  split 377: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 378: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 379: CUDA0, 3 copies: node_9494,  (view) (cont),  (view) (cont)
+  split 380: CUDA2, 1 copies: node_9503
+  split 381: CUDA0, 1 copies: norm-44
+  split 382: CUDA2, 3 copies: Kcur-44 (view), Vcur-44 (view), Qcur-44 (view) (permuted)
+  split 383: CUDA0, 3 copies: kq-44, v_cont-44,  (view) (reshaped) (view)
+  split 384: CUDA2, 1 copies:  (view)
+  split 385: CUDA0, 0 copies
+  split 386: CUDA2, 1 copies: node_9624
+  split 387: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 388: CUDA2, 1 copies:  (view)
+  split 389: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 390: CUDA2, 1 copies: node_9727
+  split 391: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 392: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 393: CUDA0, 3 copies: node_9745,  (view) (cont),  (view) (cont)
+  split 394: CUDA2, 1 copies: node_9754
+  split 395: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 396: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 397: CUDA0, 3 copies: node_9771,  (view) (cont),  (view) (cont)
+  split 398: CUDA2, 1 copies: node_9780
+  split 399: CUDA0, 1 copies: norm-45
+  split 400: CUDA2, 3 copies: Kcur-45 (view), Vcur-45 (view), Qcur-45 (view) (permuted)
+  split 401: CUDA0, 3 copies: kq-45, v_cont-45,  (view) (reshaped) (view)
+  split 402: CUDA2, 1 copies:  (view)
+  split 403: CUDA0, 0 copies
+  split 404: CUDA2, 1 copies: node_9901
+  split 405: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 406: CUDA2, 1 copies:  (view)
+  split 407: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 408: CUDA2, 1 copies: node_10004
+  split 409: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 410: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 411: CUDA0, 3 copies: node_10022,  (view) (cont),  (view) (cont)
+  split 412: CUDA2, 1 copies: node_10031
+  split 413: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 414: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 415: CUDA0, 3 copies: node_10048,  (view) (cont),  (view) (cont)
+  split 416: CUDA2, 1 copies: node_10057
+  split 417: CUDA0, 1 copies: norm-46
+  split 418: CUDA2, 3 copies: Kcur-46 (view), Vcur-46 (view), Qcur-46 (view) (permuted)
+  split 419: CUDA0, 3 copies: kq-46, v_cont-46,  (view) (reshaped) (view)
+  split 420: CUDA2, 1 copies:  (view)
+  split 421: CUDA0, 0 copies
+  split 422: CUDA2, 1 copies: node_10178
+  split 423: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 424: CUDA2, 1 copies:  (view)
+  split 425: CUDA0, 0 copies
+  split 426: CUDA1, 3 copies: node_10249,  (transposed) (cont), l_out-29 (reshaped)
+  split 427: CUDA2, 1 copies: node_10281
+  split 428: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 429: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 430: CUDA1, 3 copies: node_10299,  (view) (cont),  (view) (cont)
+  split 431: CUDA2, 1 copies: node_10308
+  split 432: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 433: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 434: CUDA1, 3 copies: node_10325,  (view) (cont),  (view) (cont)
+  split 435: CUDA2, 1 copies: node_10334
+  split 436: CUDA1, 1 copies: norm-47
+  split 437: CUDA2, 3 copies: Kcur-47 (view), Vcur-47 (view), Qcur-47 (view) (permuted)
+  split 438: CUDA1, 3 copies: kq-47, v_cont-47,  (view) (reshaped) (view)
+  split 439: CUDA2, 1 copies:  (view)
+  split 440: CUDA1, 4 copies: l_out-46, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped)
+  split 441: CUDA2, 1 copies: node_10509
+  split 442: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 443: CUDA2, 1 copies:  (view)
+  split 444: CUDA1, 41 copies: node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped)
+  split 445: CUDA2, 3 copies: node_11873,  (transposed) (cont), out_ids
+inkling2_loop | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=2
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 13 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA0, 2 copies: node_3767,  (transposed) (cont)
+  split 6: CUDA1, 1 copies: l_out-11 (reshaped)
+  split 7: CUDA0, 2 copies: node_3785,  (transposed) (cont)
+  split 8: CUDA1, 1 copies: node_3804
+  split 9: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 10: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 11: CUDA0, 3 copies: node_3822,  (view) (cont),  (view) (cont)
+  split 12: CUDA1, 1 copies: node_3831
+  split 13: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 14: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 15: CUDA0, 3 copies: node_3848,  (view) (cont),  (view) (cont)
+  split 16: CUDA1, 1 copies: node_3857
+  split 17: CUDA0, 1 copies: norm-24
+  split 18: CUDA1, 5 copies: Kcur-24 (view), attn_inp_k_idxs, Vcur-24 (view), attn_inp_v_idxs, Qcur-24 (view) (permuted)
+  split 19: CUDA0, 3 copies: kq-24, v_cont-24,  (view) (reshaped) (view)
+  split 20: CUDA1, 1 copies:  (view)
+  split 21: CUDA0, 0 copies
+  split 22: CUDA1, 1 copies: node_3975
+  split 23: CUDA0, 2 copies: norm-24,  (view) (reshaped) (view)
+  split 24: CUDA1, 1 copies:  (view)
+  split 25: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 26: CUDA1, 1 copies: node_4076
+  split 27: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 28: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 29: CUDA0, 3 copies: node_4094,  (view) (cont),  (view) (cont)
+  split 30: CUDA1, 1 copies: node_4103
+  split 31: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 32: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 33: CUDA0, 3 copies: node_4120,  (view) (cont),  (view) (cont)
+  split 34: CUDA1, 1 copies: node_4129
+  split 35: CUDA0, 1 copies: norm-25
+  split 36: CUDA1, 3 copies: Kcur-25 (view), Vcur-25 (view), Qcur-25 (view) (permuted)
+  split 37: CUDA0, 3 copies: kq-25, v_cont-25,  (view) (reshaped) (view)
+  split 38: CUDA1, 1 copies:  (view)
+  split 39: CUDA0, 0 copies
+  split 40: CUDA1, 1 copies: node_4248
+  split 41: CUDA0, 2 copies: norm-25,  (view) (reshaped) (view)
+  split 42: CUDA1, 1 copies:  (view)
+  split 43: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 44: CUDA1, 1 copies: node_4349
+  split 45: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 46: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 47: CUDA0, 3 copies: node_4367,  (view) (cont),  (view) (cont)
+  split 48: CUDA1, 1 copies: node_4376
+  split 49: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 50: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 51: CUDA0, 3 copies: node_4393,  (view) (cont),  (view) (cont)
+  split 52: CUDA1, 1 copies: node_4402
+  split 53: CUDA0, 1 copies: norm-26
+  split 54: CUDA1, 3 copies: Kcur-26 (view), Vcur-26 (view), Qcur-26 (view) (permuted)
+  split 55: CUDA0, 3 copies: kq-26, v_cont-26,  (view) (reshaped) (view)
+  split 56: CUDA1, 1 copies:  (view)
+  split 57: CUDA0, 0 copies
+  split 58: CUDA1, 1 copies: node_4521
+  split 59: CUDA0, 2 copies: norm-26,  (view) (reshaped) (view)
+  split 60: CUDA1, 1 copies:  (view)
+  split 61: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 62: CUDA1, 1 copies: node_4622
+  split 63: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 64: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 65: CUDA0, 3 copies: node_4640,  (view) (cont),  (view) (cont)
+  split 66: CUDA1, 1 copies: node_4649
+  split 67: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 68: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 69: CUDA0, 3 copies: node_4666,  (view) (cont),  (view) (cont)
+  split 70: CUDA1, 1 copies: node_4675
+  split 71: CUDA0, 1 copies: norm-27
+  split 72: CUDA1, 3 copies: Kcur-27 (view), Vcur-27 (view), Qcur-27 (view) (permuted)
+  split 73: CUDA0, 3 copies: kq-27, v_cont-27,  (view) (reshaped) (view)
+  split 74: CUDA1, 1 copies:  (view)
+  split 75: CUDA0, 0 copies
+  split 76: CUDA1, 1 copies: node_4794
+  split 77: CUDA0, 2 copies: norm-27,  (view) (reshaped) (view)
+  split 78: CUDA1, 1 copies:  (view)
+  split 79: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 80: CUDA1, 1 copies: node_4895
+  split 81: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 82: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 83: CUDA0, 3 copies: node_4913,  (view) (cont),  (view) (cont)
+  split 84: CUDA1, 1 copies: node_4922
+  split 85: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 86: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 87: CUDA0, 3 copies: node_4939,  (view) (cont),  (view) (cont)
+  split 88: CUDA1, 1 copies: node_4948
+  split 89: CUDA0, 1 copies: norm-28
+  split 90: CUDA1, 3 copies: Kcur-28 (view), Vcur-28 (view), Qcur-28 (view) (permuted)
+  split 91: CUDA0, 3 copies: kq-28, v_cont-28,  (view) (reshaped) (view)
+  split 92: CUDA1, 1 copies:  (view)
+  split 93: CUDA0, 0 copies
+  split 94: CUDA1, 1 copies: node_5067
+  split 95: CUDA0, 2 copies: norm-28,  (view) (reshaped) (view)
+  split 96: CUDA1, 1 copies:  (view)
+  split 97: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 98: CUDA1, 1 copies: node_5168
+  split 99: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 100: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 101: CUDA0, 3 copies: node_5186,  (view) (cont),  (view) (cont)
+  split 102: CUDA1, 1 copies: node_5195
+  split 103: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 104: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 105: CUDA0, 3 copies: node_5212,  (view) (cont),  (view) (cont)
+  split 106: CUDA1, 1 copies: node_5221
+  split 107: CUDA0, 1 copies: norm-29
+  split 108: CUDA1, 3 copies: Kcur-29 (view), Vcur-29 (view), Qcur-29 (view) (permuted)
+  split 109: CUDA0, 3 copies: kq-29, v_cont-29,  (view) (reshaped) (view)
+  split 110: CUDA1, 1 copies:  (view)
+  split 111: CUDA0, 0 copies
+  split 112: CUDA1, 1 copies: node_5394
+  split 113: CUDA0, 2 copies: norm-29,  (view) (reshaped) (view)
+  split 114: CUDA1, 1 copies:  (view)
+  split 115: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 116: CUDA1, 1 copies: node_5495
+  split 117: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 118: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 119: CUDA0, 3 copies: node_5513,  (view) (cont),  (view) (cont)
+  split 120: CUDA1, 1 copies: node_5522
+  split 121: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 122: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 123: CUDA0, 3 copies: node_5539,  (view) (cont),  (view) (cont)
+  split 124: CUDA1, 1 copies: node_5548
+  split 125: CUDA0, 1 copies: norm-30
+  split 126: CUDA1, 3 copies: Kcur-30 (view), Vcur-30 (view), Qcur-30 (view) (permuted)
+  split 127: CUDA0, 3 copies: kq-30, v_cont-30,  (view) (reshaped) (view)
+  split 128: CUDA1, 1 copies:  (view)
+  split 129: CUDA0, 0 copies
+  split 130: CUDA1, 1 copies: node_5668
+  split 131: CUDA0, 2 copies: norm-30,  (view) (reshaped) (view)
+  split 132: CUDA1, 1 copies:  (view)
+  split 133: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 134: CUDA1, 1 copies: node_5771
+  split 135: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 136: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 137: CUDA0, 3 copies: node_5789,  (view) (cont),  (view) (cont)
+  split 138: CUDA1, 1 copies: node_5798
+  split 139: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 140: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 141: CUDA0, 3 copies: node_5815,  (view) (cont),  (view) (cont)
+  split 142: CUDA1, 1 copies: node_5824
+  split 143: CUDA0, 1 copies: norm-31
+  split 144: CUDA1, 3 copies: Kcur-31 (view), Vcur-31 (view), Qcur-31 (view) (permuted)
+  split 145: CUDA0, 3 copies: kq-31, v_cont-31,  (view) (reshaped) (view)
+  split 146: CUDA1, 1 copies:  (view)
+  split 147: CUDA0, 0 copies
+  split 148: CUDA1, 1 copies: node_5945
+  split 149: CUDA0, 2 copies: norm-31,  (view) (reshaped) (view)
+  split 150: CUDA1, 1 copies:  (view)
+  split 151: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 152: CUDA1, 1 copies: node_6048
+  split 153: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 154: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 155: CUDA0, 3 copies: node_6066,  (view) (cont),  (view) (cont)
+  split 156: CUDA1, 1 copies: node_6075
+  split 157: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 158: CUDA1, 3 copies:  (view),  (view),  (view)
+  split 159: CUDA0, 3 copies: node_6092,  (view) (cont),  (view) (cont)
+  split 160: CUDA1, 1 copies: node_6101
+  split 161: CUDA0, 1 copies: norm-32
+  split 162: CUDA1, 3 copies: Kcur-32 (view), Vcur-32 (view), Qcur-32 (view) (permuted)
+  split 163: CUDA0, 3 copies: kq-32, v_cont-32,  (view) (reshaped) (view)
+  split 164: CUDA1, 1 copies:  (view)
+  split 165: CUDA0, 0 copies
+  split 166: CUDA1, 1 copies: node_6222
+  split 167: CUDA0, 2 copies: norm-32,  (view) (reshaped) (view)
+  split 168: CUDA1, 1 copies:  (view)
+  split 169: CUDA2, 1 copies: rs_s_copy
+  split 170: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 171: CUDA2, 1 copies: node_6325
+  split 172: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 173: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 174: CUDA0, 3 copies: node_6343,  (view) (cont),  (view) (cont)
+  split 175: CUDA2, 1 copies: node_6352
+  split 176: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 177: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 178: CUDA0, 3 copies: node_6369,  (view) (cont),  (view) (cont)
+  split 179: CUDA2, 1 copies: node_6378
+  split 180: CUDA0, 1 copies: norm-33
+  split 181: CUDA2, 5 copies: Kcur-33 (view), attn_inp_k_idxs, Vcur-33 (view), attn_inp_v_idxs, Qcur-33 (view) (permuted)
+  split 182: CUDA0, 3 copies: kq-33, v_cont-33,  (view) (reshaped) (view)
+  split 183: CUDA2, 1 copies:  (view)
+  split 184: CUDA0, 0 copies
+  split 185: CUDA2, 1 copies: node_6499
+  split 186: CUDA0, 2 copies: norm-33,  (view) (reshaped) (view)
+  split 187: CUDA2, 1 copies:  (view)
+  split 188: CUDA0, 1 copies: l_out-17 (reshaped)
+  split 189: CUDA2, 1 copies: node_6602
+  split 190: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 191: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 192: CUDA0, 3 copies: node_6620,  (view) (cont),  (view) (cont)
+  split 193: CUDA2, 1 copies: node_6629
+  split 194: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 195: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 196: CUDA0, 3 copies: node_6646,  (view) (cont),  (view) (cont)
+  split 197: CUDA2, 1 copies: node_6655
+  split 198: CUDA0, 1 copies: norm-34
+  split 199: CUDA2, 3 copies: Kcur-34 (view), Vcur-34 (view), Qcur-34 (view) (permuted)
+  split 200: CUDA0, 3 copies: kq-34, v_cont-34,  (view) (reshaped) (view)
+  split 201: CUDA2, 1 copies:  (view)
+  split 202: CUDA0, 0 copies
+  split 203: CUDA2, 1 copies: node_6776
+  split 204: CUDA0, 2 copies: norm-34,  (view) (reshaped) (view)
+  split 205: CUDA2, 1 copies:  (view)
+  split 206: CUDA0, 0 copies
+  split 207: CUDA1, 3 copies: node_6847,  (transposed) (cont), l_out-11 (reshaped)
+  split 208: CUDA2, 1 copies: node_6879
+  split 209: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 210: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 211: CUDA1, 3 copies: node_6897,  (view) (cont),  (view) (cont)
+  split 212: CUDA2, 1 copies: node_6906
+  split 213: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 214: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 215: CUDA1, 3 copies: node_6923,  (view) (cont),  (view) (cont)
+  split 216: CUDA2, 1 copies: node_6932
+  split 217: CUDA1, 1 copies: norm-35
+  split 218: CUDA2, 5 copies: Kcur-35 (view), attn_inp_k_idxs, Vcur-35 (view), attn_inp_v_idxs, Qcur-35 (view) (permuted)
+  split 219: CUDA1, 3 copies: kq-35, v_cont-35,  (view) (reshaped) (view)
+  split 220: CUDA2, 1 copies:  (view)
+  split 221: CUDA1, 4 copies: l_out-34, node_12 (reshaped), l_out-5 (reshaped), l_out-29 (reshaped)
+  split 222: CUDA2, 1 copies: node_7107
+  split 223: CUDA1, 2 copies: norm-35,  (view) (reshaped) (view)
+  split 224: CUDA2, 3 copies:  (view), node_12 (reshaped), l_out-5 (reshaped)
+  split 225: CUDA0, 2 copies: node_7169,  (transposed) (cont)
+  split 226: CUDA1, 1 copies: l_out-29 (reshaped)
+  split 227: CUDA0, 2 copies: node_7187,  (transposed) (cont)
+  split 228: CUDA2, 1 copies: node_7206
+  split 229: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 230: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 231: CUDA0, 3 copies: node_7224,  (view) (cont),  (view) (cont)
+  split 232: CUDA2, 1 copies: node_7233
+  split 233: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 234: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 235: CUDA0, 3 copies: node_7250,  (view) (cont),  (view) (cont)
+  split 236: CUDA2, 1 copies: node_7259
+  split 237: CUDA0, 1 copies: norm-36
+  split 238: CUDA2, 3 copies: Kcur-36 (view), Vcur-36 (view), Qcur-36 (view) (permuted)
+  split 239: CUDA0, 3 copies: kq-36, v_cont-36,  (view) (reshaped) (view)
+  split 240: CUDA2, 1 copies:  (view)
+  split 241: CUDA0, 0 copies
+  split 242: CUDA2, 1 copies: node_7377
+  split 243: CUDA0, 2 copies: norm-36,  (view) (reshaped) (view)
+  split 244: CUDA2, 1 copies:  (view)
+  split 245: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 246: CUDA2, 1 copies: node_7478
+  split 247: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 248: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 249: CUDA0, 3 copies: node_7496,  (view) (cont),  (view) (cont)
+  split 250: CUDA2, 1 copies: node_7505
+  split 251: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 252: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 253: CUDA0, 3 copies: node_7522,  (view) (cont),  (view) (cont)
+  split 254: CUDA2, 1 copies: node_7531
+  split 255: CUDA0, 1 copies: norm-37
+  split 256: CUDA2, 3 copies: Kcur-37 (view), Vcur-37 (view), Qcur-37 (view) (permuted)
+  split 257: CUDA0, 3 copies: kq-37, v_cont-37,  (view) (reshaped) (view)
+  split 258: CUDA2, 1 copies:  (view)
+  split 259: CUDA0, 0 copies
+  split 260: CUDA2, 1 copies: node_7650
+  split 261: CUDA0, 2 copies: norm-37,  (view) (reshaped) (view)
+  split 262: CUDA2, 1 copies:  (view)
+  split 263: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 264: CUDA2, 1 copies: node_7751
+  split 265: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 266: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 267: CUDA0, 3 copies: node_7769,  (view) (cont),  (view) (cont)
+  split 268: CUDA2, 1 copies: node_7778
+  split 269: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 270: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 271: CUDA0, 3 copies: node_7795,  (view) (cont),  (view) (cont)
+  split 272: CUDA2, 1 copies: node_7804
+  split 273: CUDA0, 1 copies: norm-38
+  split 274: CUDA2, 3 copies: Kcur-38 (view), Vcur-38 (view), Qcur-38 (view) (permuted)
+  split 275: CUDA0, 3 copies: kq-38, v_cont-38,  (view) (reshaped) (view)
+  split 276: CUDA2, 1 copies:  (view)
+  split 277: CUDA0, 0 copies
+  split 278: CUDA2, 1 copies: node_7923
+  split 279: CUDA0, 2 copies: norm-38,  (view) (reshaped) (view)
+  split 280: CUDA2, 1 copies:  (view)
+  split 281: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 282: CUDA2, 1 copies: node_8024
+  split 283: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 284: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 285: CUDA0, 3 copies: node_8042,  (view) (cont),  (view) (cont)
+  split 286: CUDA2, 1 copies: node_8051
+  split 287: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 288: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 289: CUDA0, 3 copies: node_8068,  (view) (cont),  (view) (cont)
+  split 290: CUDA2, 1 copies: node_8077
+  split 291: CUDA0, 1 copies: norm-39
+  split 292: CUDA2, 3 copies: Kcur-39 (view), Vcur-39 (view), Qcur-39 (view) (permuted)
+  split 293: CUDA0, 3 copies: kq-39, v_cont-39,  (view) (reshaped) (view)
+  split 294: CUDA2, 1 copies:  (view)
+  split 295: CUDA0, 0 copies
+  split 296: CUDA2, 1 copies: node_8196
+  split 297: CUDA0, 2 copies: norm-39,  (view) (reshaped) (view)
+  split 298: CUDA2, 1 copies:  (view)
+  split 299: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 300: CUDA2, 1 copies: node_8297
+  split 301: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 302: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 303: CUDA0, 3 copies: node_8315,  (view) (cont),  (view) (cont)
+  split 304: CUDA2, 1 copies: node_8324
+  split 305: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 306: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 307: CUDA0, 3 copies: node_8341,  (view) (cont),  (view) (cont)
+  split 308: CUDA2, 1 copies: node_8350
+  split 309: CUDA0, 1 copies: norm-40
+  split 310: CUDA2, 3 copies: Kcur-40 (view), Vcur-40 (view), Qcur-40 (view) (permuted)
+  split 311: CUDA0, 3 copies: kq-40, v_cont-40,  (view) (reshaped) (view)
+  split 312: CUDA2, 1 copies:  (view)
+  split 313: CUDA0, 0 copies
+  split 314: CUDA2, 1 copies: node_8469
+  split 315: CUDA0, 2 copies: norm-40,  (view) (reshaped) (view)
+  split 316: CUDA2, 1 copies:  (view)
+  split 317: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 318: CUDA2, 1 copies: node_8570
+  split 319: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 320: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 321: CUDA0, 3 copies: node_8588,  (view) (cont),  (view) (cont)
+  split 322: CUDA2, 1 copies: node_8597
+  split 323: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 324: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 325: CUDA0, 3 copies: node_8614,  (view) (cont),  (view) (cont)
+  split 326: CUDA2, 1 copies: node_8623
+  split 327: CUDA0, 1 copies: norm-41
+  split 328: CUDA2, 3 copies: Kcur-41 (view), Vcur-41 (view), Qcur-41 (view) (permuted)
+  split 329: CUDA0, 3 copies: kq-41, v_cont-41,  (view) (reshaped) (view)
+  split 330: CUDA2, 1 copies:  (view)
+  split 331: CUDA0, 0 copies
+  split 332: CUDA2, 1 copies: node_8796
+  split 333: CUDA0, 2 copies: norm-41,  (view) (reshaped) (view)
+  split 334: CUDA2, 1 copies:  (view)
+  split 335: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 336: CUDA2, 1 copies: node_8897
+  split 337: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 338: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 339: CUDA0, 3 copies: node_8915,  (view) (cont),  (view) (cont)
+  split 340: CUDA2, 1 copies: node_8924
+  split 341: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 342: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 343: CUDA0, 3 copies: node_8941,  (view) (cont),  (view) (cont)
+  split 344: CUDA2, 1 copies: node_8950
+  split 345: CUDA0, 1 copies: norm-42
+  split 346: CUDA2, 3 copies: Kcur-42 (view), Vcur-42 (view), Qcur-42 (view) (permuted)
+  split 347: CUDA0, 3 copies: kq-42, v_cont-42,  (view) (reshaped) (view)
+  split 348: CUDA2, 1 copies:  (view)
+  split 349: CUDA0, 0 copies
+  split 350: CUDA2, 1 copies: node_9070
+  split 351: CUDA0, 2 copies: norm-42,  (view) (reshaped) (view)
+  split 352: CUDA2, 1 copies:  (view)
+  split 353: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 354: CUDA2, 1 copies: node_9173
+  split 355: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 356: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 357: CUDA0, 3 copies: node_9191,  (view) (cont),  (view) (cont)
+  split 358: CUDA2, 1 copies: node_9200
+  split 359: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 360: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 361: CUDA0, 3 copies: node_9217,  (view) (cont),  (view) (cont)
+  split 362: CUDA2, 1 copies: node_9226
+  split 363: CUDA0, 1 copies: norm-43
+  split 364: CUDA2, 3 copies: Kcur-43 (view), Vcur-43 (view), Qcur-43 (view) (permuted)
+  split 365: CUDA0, 3 copies: kq-43, v_cont-43,  (view) (reshaped) (view)
+  split 366: CUDA2, 1 copies:  (view)
+  split 367: CUDA0, 0 copies
+  split 368: CUDA2, 1 copies: node_9347
+  split 369: CUDA0, 2 copies: norm-43,  (view) (reshaped) (view)
+  split 370: CUDA2, 1 copies:  (view)
+  split 371: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 372: CUDA2, 1 copies: node_9450
+  split 373: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 374: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 375: CUDA0, 3 copies: node_9468,  (view) (cont),  (view) (cont)
+  split 376: CUDA2, 1 copies: node_9477
+  split 377: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 378: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 379: CUDA0, 3 copies: node_9494,  (view) (cont),  (view) (cont)
+  split 380: CUDA2, 1 copies: node_9503
+  split 381: CUDA0, 1 copies: norm-44
+  split 382: CUDA2, 3 copies: Kcur-44 (view), Vcur-44 (view), Qcur-44 (view) (permuted)
+  split 383: CUDA0, 3 copies: kq-44, v_cont-44,  (view) (reshaped) (view)
+  split 384: CUDA2, 1 copies:  (view)
+  split 385: CUDA0, 0 copies
+  split 386: CUDA2, 1 copies: node_9624
+  split 387: CUDA0, 2 copies: norm-44,  (view) (reshaped) (view)
+  split 388: CUDA2, 1 copies:  (view)
+  split 389: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 390: CUDA2, 1 copies: node_9727
+  split 391: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 392: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 393: CUDA0, 3 copies: node_9745,  (view) (cont),  (view) (cont)
+  split 394: CUDA2, 1 copies: node_9754
+  split 395: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 396: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 397: CUDA0, 3 copies: node_9771,  (view) (cont),  (view) (cont)
+  split 398: CUDA2, 1 copies: node_9780
+  split 399: CUDA0, 1 copies: norm-45
+  split 400: CUDA2, 3 copies: Kcur-45 (view), Vcur-45 (view), Qcur-45 (view) (permuted)
+  split 401: CUDA0, 3 copies: kq-45, v_cont-45,  (view) (reshaped) (view)
+  split 402: CUDA2, 1 copies:  (view)
+  split 403: CUDA0, 0 copies
+  split 404: CUDA2, 1 copies: node_9901
+  split 405: CUDA0, 2 copies: norm-45,  (view) (reshaped) (view)
+  split 406: CUDA2, 1 copies:  (view)
+  split 407: CUDA0, 1 copies: l_out-35 (reshaped)
+  split 408: CUDA2, 1 copies: node_10004
+  split 409: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 410: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 411: CUDA0, 3 copies: node_10022,  (view) (cont),  (view) (cont)
+  split 412: CUDA2, 1 copies: node_10031
+  split 413: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 414: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 415: CUDA0, 3 copies: node_10048,  (view) (cont),  (view) (cont)
+  split 416: CUDA2, 1 copies: node_10057
+  split 417: CUDA0, 1 copies: norm-46
+  split 418: CUDA2, 3 copies: Kcur-46 (view), Vcur-46 (view), Qcur-46 (view) (permuted)
+  split 419: CUDA0, 3 copies: kq-46, v_cont-46,  (view) (reshaped) (view)
+  split 420: CUDA2, 1 copies:  (view)
+  split 421: CUDA0, 0 copies
+  split 422: CUDA2, 1 copies: node_10178
+  split 423: CUDA0, 2 copies: norm-46,  (view) (reshaped) (view)
+  split 424: CUDA2, 1 copies:  (view)
+  split 425: CUDA0, 0 copies
+  split 426: CUDA1, 3 copies: node_10249,  (transposed) (cont), l_out-29 (reshaped)
+  split 427: CUDA2, 1 copies: node_10281
+  split 428: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 429: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 430: CUDA1, 3 copies: node_10299,  (view) (cont),  (view) (cont)
+  split 431: CUDA2, 1 copies: node_10308
+  split 432: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 433: CUDA2, 3 copies:  (view),  (view),  (view)
+  split 434: CUDA1, 3 copies: node_10325,  (view) (cont),  (view) (cont)
+  split 435: CUDA2, 1 copies: node_10334
+  split 436: CUDA1, 1 copies: norm-47
+  split 437: CUDA2, 3 copies: Kcur-47 (view), Vcur-47 (view), Qcur-47 (view) (permuted)
+  split 438: CUDA1, 3 copies: kq-47, v_cont-47,  (view) (reshaped) (view)
+  split 439: CUDA2, 1 copies:  (view)
+  split 440: CUDA1, 4 copies: l_out-46, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped)
+  split 441: CUDA2, 1 copies: node_10509
+  split 442: CUDA1, 2 copies: norm-47,  (view) (reshaped) (view)
+  split 443: CUDA2, 1 copies:  (view)
+  split 444: CUDA1, 41 copies: node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-41 (reshaped)
+  split 445: CUDA2, 3 copies: node_11873,  (transposed) (cont), out_ids
+inkling2 | NVIDIA GeForce RTX 3090 (CUDA0) alone | LLAMA_LOOP_SLOTS=unset
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 12 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=0
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 42 copies: node_1838,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-8, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA2, 1 copies: rs_s_copy
+  split 6: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 7: CUDA2, 55 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=1
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 42 copies: node_1838,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-8, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA2, 1 copies: rs_s_copy
+  split 6: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 7: CUDA2, 55 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), out_ids
+inkling2 | 3 GPUs, layer split | LLAMA_LOOP_SLOTS=2
+  placement: (no line)
+  split 0: CPU, 0 copies
+  split 1: CUDA0, 11 copies: rs_s_copy, embd, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, inp_pos, attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask
+  split 2: CUDA1, 1 copies: rs_s_copy
+  split 3: CUDA0, 0 copies
+  split 4: CUDA1, 42 copies: node_1838,  (transposed) (cont), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, l_out-8, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped), node_12 (reshaped), l_out-5 (reshaped)
+  split 5: CUDA2, 1 copies: rs_s_copy
+  split 6: CUDA1, 2 copies: node_12 (reshaped), l_out-5 (reshaped)
+  split 7: CUDA2, 55 copies: node_3511,  (transposed) (cont),  (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos, attn_inp_kq_mask, l_out-16, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), attn_inp_k_idxs, attn_inp_v_idxs, attn_inp_rel_pos_swa, attn_inp_kq_mask, node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), node_12 (reshaped), l_out-5 (reshaped), l_out-11 (reshaped), out_ids
+Summary: all 6 test(s) passed
+

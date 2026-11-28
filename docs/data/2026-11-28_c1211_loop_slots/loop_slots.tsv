@@ -1,0 +1,33 @@
+build	fixture	model	devices	LLAMA_LOOP_SLOTS	splits	copies	card_changes	logits_vs_first_gpu_alone
+branch	fixture	inkling2_loop	NVIDIA GeForce RTX 3090 (CUDA0) alone	unset	2	12	0	reference
+branch	fixture	inkling2_loop	3 GPUs, layer split	0	24	64	22	OK (bit for bit)
+branch	fixture	inkling2_loop	3 GPUs, layer split	1	6	27	4	OK (bit for bit)
+branch	fixture	inkling2_loop	3 GPUs, layer split	2	6	27	4	OK (bit for bit)
+branch	fixture	inkling2	NVIDIA GeForce RTX 3090 (CUDA0) alone	unset	2	12	0	reference
+branch	fixture	inkling2	3 GPUs, layer split	0	6	24	4	OK (bit for bit)
+branch	fixture	inkling2	3 GPUs, layer split	1	6	24	4	OK (bit for bit)
+branch	fixture	inkling2	3 GPUs, layer split	2	6	24	4	OK (bit for bit)
+branch	inkling	inkling2_loop	NVIDIA GeForce RTX 3090 (CUDA0) alone	unset	2	12	0	reference
+branch	inkling	inkling2_loop	3 GPUs, layer split	0	446	866	444	OK (bit for bit)
+branch	inkling	inkling2_loop	3 GPUs, layer split	1	26	228	24	OK (bit for bit)
+branch	inkling	inkling2_loop	3 GPUs, layer split	2	26	236	24	OK (bit for bit)
+branch	inkling	inkling2	NVIDIA GeForce RTX 3090 (CUDA0) alone	unset	2	12	0	reference
+branch	inkling	inkling2	3 GPUs, layer split	0	8	112	6	OK (bit for bit)
+branch	inkling	inkling2	3 GPUs, layer split	1	8	112	6	OK (bit for bit)
+branch	inkling	inkling2	3 GPUs, layer split	2	8	112	6	OK (bit for bit)
+testonly	fixture	inkling2_loop	NVIDIA GeForce RTX 3090 (CUDA0) alone	unset	2	12	0	reference
+testonly	fixture	inkling2_loop	3 GPUs, layer split	0	24	64	22	OK (bit for bit)
+testonly	fixture	inkling2_loop	3 GPUs, layer split	1	24	64	22	OK (bit for bit)
+testonly	fixture	inkling2_loop	3 GPUs, layer split	2	24	64	22	OK (bit for bit)
+testonly	fixture	inkling2	NVIDIA GeForce RTX 3090 (CUDA0) alone	unset	2	12	0	reference
+testonly	fixture	inkling2	3 GPUs, layer split	0	6	24	4	OK (bit for bit)
+testonly	fixture	inkling2	3 GPUs, layer split	1	6	24	4	OK (bit for bit)
+testonly	fixture	inkling2	3 GPUs, layer split	2	6	24	4	OK (bit for bit)
+testonly	inkling	inkling2_loop	NVIDIA GeForce RTX 3090 (CUDA0) alone	unset	2	12	0	reference
+testonly	inkling	inkling2_loop	3 GPUs, layer split	0	446	866	444	OK (bit for bit)
+testonly	inkling	inkling2_loop	3 GPUs, layer split	1	446	866	444	OK (bit for bit)
+testonly	inkling	inkling2_loop	3 GPUs, layer split	2	446	866	444	OK (bit for bit)
+testonly	inkling	inkling2	NVIDIA GeForce RTX 3090 (CUDA0) alone	unset	2	12	0	reference
+testonly	inkling	inkling2	3 GPUs, layer split	0	8	112	6	OK (bit for bit)
+testonly	inkling	inkling2	3 GPUs, layer split	1	8	112	6	OK (bit for bit)
+testonly	inkling	inkling2	3 GPUs, layer split	2	8	112	6	OK (bit for bit)
