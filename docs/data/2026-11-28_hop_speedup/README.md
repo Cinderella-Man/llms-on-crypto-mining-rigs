@@ -94,7 +94,31 @@ clear loss.** Every value is one load; build `eee615cdb`, the v5 preset, stock c
 - **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth (the
   hops copy the same bytes).
 
-Pending: the bytes lane (rig 1) and the later lanes. Each result is added here with every load's value.
+### The bytes lane (rig 1, 13:55–15:20)
+
+**With the preset's Q8_0 hops, the hops are about 2.5 % of a decode step and a few percent of prompt time; the link's
+bandwidth is not what limits this rig.** Every value is one load; build `eee615cdb`, the v5 preset, stock clocks. F16 and
+F32 hops round the residual differently from Q8_0, so their replies (and their tokens per second) differ; the step
+time on the repeated request is the comparable measure.
+
+- **Decode step on the repeated request (pass 2), ms:** F16 hops (twice the preset's bytes) 101.14 and 101.19 at depth
+  0 against the preset's 98.71 and 98.79 (+2.41), 111.32 and 111.47 at 8,192 against 108.88 and 109.03 (+2.44), 116.55
+  and 116.74 at 32,768 against 114.50 and 114.51 (+2.14). A four-token verify pass sends 8 hops of 43,520 B in Q8_0
+  and of 81,920 B in F16, so the extra 307,200 B cost about 7.9 ns a byte, close to C140's bench (7.6 ns a byte for the
+  staged hop in 2 chunks): the preset's own hop bytes take an est. 2.6–2.8 ms of a 99–115 ms step.
+- **F32 hops** (four times the bytes, no cast) cost more than linear: 112.24 and 112.20 at depth 0 (+13.47 ms), 122.26
+  and 122.19 at 8,192 (+13.27), 128.26 and 128.46 at 32,768 (+13.85), about 14 ns a byte.
+- **The driver's own staged peer copy** (`drv`, Q8_0) is slower than the preset's ring for decoding: 99.56 and 99.83
+  at depth 0 (+0.94 ms), 109.50 and 109.61 at 8,192 (+0.60), 115.62 and 115.30 at 32,768 (+0.95).
+- **Prompt reading, tok/s:** F16 hops 214.0 and 214.6 at 8,192 against 215.9 and 216.7 (−0.9 %), 183.3 and 182.4 for
+  the 24,836 new tokens at 32,768 against 188.3 and 187.8 (−2.8 %): doubling the hop bytes costs 1–3 % of prompt speed.
+  F32 hops cost much more (177.8 and 177.7, −17.8 %; 164.1 and 163.4, −12.9 %). The driver's copy was +0.9 % at 8,192
+  (217.4 and 219.0, gain) and −1.3 % at 32,768 (186.3 and 184.9, loss).
+- **What this bounds:** a faster link (Gen2, est. twice the bytes per second) would save about half of the preset's
+  hop bytes, est. 1.3–1.4 ms a decode step (about 1.2 %) and est. 0.5–1.5 % of prompt time.
+- **Health:** nine loads, none stopped by the RAM watchdog.
+
+Pending: the later lanes. Each result is added here with every load's value.
 
 ## Files
 
@@ -103,6 +127,7 @@ Pending: the bytes lane (rig 1) and the later lanes. Each result is added here w
 | [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`) on top of `bench/deep_lane/remote.sh` |
 | [run/hop_paths.sh](run/hop_paths.sh) | the standalone checks (`vram_write`, `memops_check`) and C140's hop bench (`megakernel_p106 --hop`) on an idle rig, ~15 minutes |
 | [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
+| [bytes/table.md](bytes/table.md), [bytes/classes.tsv](bytes/classes.tsv) | the bytes lane's tables, the same figures |
 
 ## Commands
 
