@@ -73,7 +73,28 @@ protocol, which doubles the bytes on the wire.
 
 ## Results
 
-Pending: the lanes started 2026-11-28 at 13:55. Each result is added here with every load's value.
+### The mailbox lane (rig 2, 13:55–15:08)
+
+**For decoding the mailbox is a small gain; for prompts, moving the hops with GPU kernels through host memory is a
+clear loss.** Every value is one load; build `eee615cdb`, the v5 preset, stock clocks.
+
+- **Decode step on the repeated request (pass 2), ms:** the mailbox for hops up to 64 KiB (`mbd`) 98.24 and 98.32 at
+  depth 0 against the preset's 98.53 and 98.62 (−0.30 ms, gain), 108.26 and 108.49 at 8,192 against 108.89 and 108.78
+  (−0.45 ms, gain), 114.15 and 114.25 at 32,768 against 114.27 and 114.38 (−0.12 ms, gain). That is 0.1–0.4 % of a
+  step: hops are a small part of a decode step.
+- **Prompt reading, tok/s:** the mailbox for every hop (`mba`), which moves the 256-token micro-batches (2,785,280 B a
+  hop) through the ring of mapped host memory, read 8,192 tokens at 184.9 and 185.5 against the preset's 218.4 and
+  213.2 (−14.2 %, loss) and the 24,836 new tokens at depth 32,768 at 158.0 and 155.6 against 187.5 and 185.2 (−15.9 %,
+  loss). `mbd` and `mbg`, whose large hops stay on the staged ring, were within the spread (−1.7 % and −1.9 % at 8,192,
+  −0.9 % and −1.0 % at 32,768, negligible). For prompt-sized hops the staged ring, which moves them with the cards' copy
+  engines, is the faster path.
+- **Generation over all depths:** every arm within the spread (`mbd` +0.3 %, `mba` −0.4 %, `mbg` −0.3 %, negligible).
+  `mbg` had one slow request at 8,192 (`mbgb`, 120.80 ms a step on pass 1 against 111.69), and `mba` one at 32,768
+  (`mbaa`, 126.94 against 118.58).
+- **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth (the
+  hops copy the same bytes).
+
+Pending: the bytes lane (rig 1) and the later lanes. Each result is added here with every load's value.
 
 ## Files
 
@@ -81,6 +102,7 @@ Pending: the lanes started 2026-11-28 at 13:55. Each result is added here with e
 |---|---|
 | [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`) on top of `bench/deep_lane/remote.sh` |
 | [run/hop_paths.sh](run/hop_paths.sh) | the standalone checks (`vram_write`, `memops_check`) and C140's hop bench (`megakernel_p106 --hop`) on an idle rig, ~15 minutes |
+| [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
 
 ## Commands
 
