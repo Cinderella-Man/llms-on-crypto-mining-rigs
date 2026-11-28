@@ -309,6 +309,27 @@ report's tables).
   40,815 J of card energy a task against 29,991 and 34,497: longer replies at temperature 1), which equal work holds
   fixed; the cards' joules a task at equal work were 29,437 and 29,428 against 29,814 and 29,762 (−1.2 %).
 
+### Our own exchange: a star through pinned host memory (rig 2, 20:47–20:49, no model loaded)
+
+**A star all-reduce driven by the cards (each writes its part to host memory, the host sums, each reads the sum back)
+is 3.3 times faster than NCCL for one token's data, 1.5 to 1.8 times for a verify pass's, and the same for prompt-sized
+data, where the switches' shared uplinks set the time.** [bench/star_allreduce](../../../bench/star_allreduce/README.md),
+run by [run/star.sh](run/star.sh); every element of every round checked against its exact sum, no wrong value in any
+arm ([star/star.csv](star/star.csv)). Each value is the median of 2,000 rounds (200 above 256 KiB).
+
+- **Nine cards, 5 blocks a card, µs a round:** 107.72 at 5,120 B (p99 119.56), 399.79 at 20,480, 1,684.14 at 81,920,
+  6,864.99 at 327,680, 28,136.84 at 1,310,720. NCCL took 295.49 at 4,096 B and 409.22 at 8,192, 611.89 at 16,384 and
+  1,107.88 at 32,768, 24,778.60 at 1 MiB. The host's sum is 18.25 µs of the 107.72 at 5,120 B.
+- **Blocks a card:** 1 block 124.99 µs at 5,120 B, 4 blocks 114.75, 5 blocks (one per SM) 107.72.
+- **Fewer cards:** cards 0-3 behind one switch 105.57 µs at 5,120 B and 26,535.28 at 1,310,720; cards 3 and 4 on two
+  separate links 58.06 and 14,062.16. Nine cards take about as long as the four behind one switch: the uplink each
+  switch shares sets the time, at every size from 20 KB up.
+- **What it prices, est.:** for Flash-Next in tensor split, a four-token verify pass makes 96 all-reduces of 20,480 B,
+  96 × 399.79 µs = 38.4 ms (through NCCL about 70 ms), a one-token pass 96 × 107.72 µs = 10.3 ms, a 256-token prompt
+  micro-batch 96 × 28.1 ms = 2.7 s against layer split's 1.18 s. Half-size (8-bit) partials would halve the large ones.
+  A star cuts the decode exchange by about half; it cannot make prompts in tensor split faster than layer split on
+  these uplinks.
+
 ### NCCL's latency settings (rig 2, 20:29–20:37, no model loaded)
 
 **None of NCCL's settings makes its all-reduce faster here: its own choice per size already is the fastest, about
@@ -398,6 +419,7 @@ Pending: tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with
 | [agent-c4/](agent-c4/) | the coding-agent check of four chunks a hop: `agent.tsv` (one row a run), `classes.tsv` (each measure's class against the preset), `compare.md`, `gonogo.md`, `report_table.md` |
 | [nccl2/table.md](nccl2/table.md), [nccl2/classes.tsv](nccl2/classes.tsv) | the NCCL lane's second run (NCCL carrying the hops) |
 | [allreduce2/allreduce.md](allreduce2/allreduce.md), [allreduce2/allreduce.csv](allreduce2/allreduce.csv) | NCCL's latency settings, each one change from the plain all-reduce |
+| [run/star.sh](run/star.sh), [star/star.csv](star/star.csv) | our own star all-reduce through pinned host memory (`bench/star_allreduce`) on the rig, every arm's rounds by size |
 | [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
 | [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 
