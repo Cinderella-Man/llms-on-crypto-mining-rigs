@@ -248,6 +248,25 @@ from the gzipped CSVs in [timing2/](timing2/)).
   mailbox's gain is not in the hop itself (est.: less host work per hop).
 - **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth.
 
+### The write-combined lane (rig 2, 17:56–19:09)
+
+**Write-combined host memory for the hop buffers changes nothing measurable; the mailbox for decode hops gained a
+third time.** Build `926fea4d4`. The switch's own log line is at info level, which the server's log leaves out; each
+load's setting is in `loads.tsv` (`GGML_CUDA_HOP_WC=1` for `wcr`, `=2` for `mbdw`), and the switch was checked on a
+build machine (18 buffers write-combined).
+
+- **Decode step on the repeated request (pass 2), ms:** the ring's slots write-combined (`wcr`) 98.71 and 98.62 at
+  depth 0 against the preset's 98.58 and 99.55 (−0.40), 108.73 and 108.72 at 8,192 against 108.88 and 108.65 (−0.05),
+  115.48 and 114.40 at 32,768 against 114.43 and 114.39 (+0.53), all negligible. The mailbox's slots write-combined
+  (`mbdw`) 98.31 and 98.26, 108.32 and 108.44, 114.77 and 114.46, against the plain mailbox's (`mbd`) 98.21 and 98.21,
+  108.46 and 108.51, 114.18 and 114.28: the same within the spread.
+- **The mailbox for hops up to 64 KiB against the preset:** −0.86 ms at depth 0 (negligible: the control's two loads
+  were 0.96 apart), −0.28 at 8,192 and −0.18 at 32,768 (gain, gain). Three lanes on two rigs now show it gaining on
+  decode.
+- **Prompt reading and generation:** every arm within the spread (`wcr` −0.3 % at 8,192 and −0.8 % at 32,768, `mbdw`
+  +0.7 % and −1.1 %; generation over all depths −0.8 %, +0.2 % and +0.2 %).
+- **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth.
+
 ### The standalone checks (rig 1, 15:12–15:24, no model loaded)
 
 **The host writing into a card's video memory is no faster than the card reading host memory, stream memory
@@ -291,7 +310,7 @@ slowest in the engine.** `run/hop_paths.sh`; every value a median.
 - **The stamps' own cost, decode step on the repeated request, ms:** the preset with timing on (`q8t`) 99.08 and 99.10 at depth 0 against 98.62 and 98.65 (+0.46), 109.40 and 109.26 at 8,192 against 108.70 and 108.86 (+0.55), 114.83 and 115.43 at 32,768 against 114.43 and 114.74 (+0.55). Prompt reading within the spread. The F32 arm with timing (`f32t`) repeats the bytes lane: +14.44, +14.40 and +15.72 ms.
 - **The summary came too early:** it was written when the first CUDA context was freed, and llama-server frees one while it starts, so each load's summary held only its first 8–16 hops (warm-up passes of about 6 ms each) and the first hop into the last card used that card's clock before its calibration. Fixed in `c38235f98`: a summary of everything so far at every context freed, timing going on, every card calibrated before its first timed hop. The lane runs again on that build.
 
-Pending: the NCCL lane's second run, the write-combined lane and the coding-agent checks. Each result is added here with every load's value.
+Pending: the NCCL lane's second run and the coding-agent checks. Each result is added here with every load's value.
 
 ## Files
 
@@ -310,6 +329,7 @@ Pending: the NCCL lane's second run, the write-combined lane and the coding-agen
 | [allreduce/allreduce.md](allreduce/allreduce.md), [allreduce/allreduce.csv](allreduce/allreduce.csv) | their times by message size, per arm |
 | [run/hop_timing_table.py](run/hop_timing_table.py) | per-boundary hop medians from `GGML_CUDA_HOP_TIMING_FILE` CSVs |
 | [timing2/](timing2/) | the timing lane's second run: `table.md`, `classes.tsv`, `hops_by_boundary.md` and every timed hop (`hoptiming-<arm>-<pid>.csv.gz`: src, dst, bytes, path, host_ns, src_done_ns, dst_go_ns) |
+| [wc/table.md](wc/table.md), [wc/classes.tsv](wc/classes.tsv) | the write-combined lane's tables |
 | [run/tp_sizes.py](run/tp_sizes.py) | sums a GGUF's tensors by how tensor split places them (cut across the cards or copied onto each), pure Python |
 | [tensor/layer.md](tensor/layer.md), [tensor/tp_sizes.txt](tensor/tp_sizes.txt) | the tensor-split run's layer-split control (`llama-bench`) and the file's tensors by placement |
 
