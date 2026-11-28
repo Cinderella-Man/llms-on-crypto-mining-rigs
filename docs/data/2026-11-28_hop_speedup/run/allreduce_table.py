@@ -7,7 +7,8 @@ import os
 import re
 import sys
 
-ARMS = ["ar9", "ar9f32", "ar9graph", "ar4", "ar9def", "sr01", "sr34", "sr05"]
+ARMS = ["ar9", "ar9f32", "ar9graph", "ar4", "ar9def", "sr01", "sr34", "sr05", "arLL", "arLL128", "arSimple",
+        "arTree", "arTreeLL", "arMemcpy", "arCh1", "sr34memcpy"]
 WHAT = {
     "ar9": "all-reduce, 9 cards, BF16",
     "ar9f32": "all-reduce, 9 cards, F32",
@@ -17,6 +18,14 @@ WHAT = {
     "sr01": "send+receive, cards 0 and 1 (one switch)",
     "sr34": "send+receive, cards 3 and 4 (switch to chipset)",
     "sr05": "send+receive, cards 0 and 5 (across switches)",
+    "arLL": "all-reduce, 9 cards, BF16, NCCL_PROTO=LL",
+    "arLL128": "all-reduce, 9 cards, BF16, NCCL_PROTO=LL128",
+    "arSimple": "all-reduce, 9 cards, BF16, NCCL_PROTO=Simple",
+    "arTree": "all-reduce, 9 cards, BF16, NCCL_ALGO=Tree",
+    "arTreeLL": "all-reduce, 9 cards, BF16, NCCL_ALGO=Tree NCCL_PROTO=LL",
+    "arMemcpy": "all-reduce, 9 cards, BF16, NCCL_SHM_USE_CUDA_MEMCPY=1",
+    "arCh1": "all-reduce, 9 cards, BF16, one channel",
+    "sr34memcpy": "send+receive, cards 3 and 4, NCCL_SHM_USE_CUDA_MEMCPY=1",
 }
 LOG = re.compile(r"[A-Za-z][\w.-]*:\d+:\d+ \[\d+\] NCCL (?:INFO|WARN)[^\n]*\n")
 ROW = re.compile(r"^\s*(\d+)\s+(\d+)\s+(\w+)\s+(\w+)\s+(-?\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\d+|N/A)\s+"

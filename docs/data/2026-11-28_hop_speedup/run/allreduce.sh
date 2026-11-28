@@ -16,6 +16,16 @@
 #   sr01      sendrecv_perf, cards 0 and 1 (inside one switch)
 #   sr34      sendrecv_perf, cards 3 and 4 (a switch to the chipset card)
 #   sr05      sendrecv_perf, cards 0 and 5 (across the two switches)
+# NCCL's latency settings, each an ar9 with one change (run as ARMS="ar9 arLL arLL128 arSimple arTree arTreeLL arMemcpy
+# arCh1 sr34 sr34memcpy" on 2026-11-28):
+#   arLL      NCCL_PROTO=LL (8-byte flag+data stores, the low-latency protocol)
+#   arLL128   NCCL_PROTO=LL128
+#   arSimple  NCCL_PROTO=Simple
+#   arTree    NCCL_ALGO=Tree (inside one machine a chain)
+#   arTreeLL  NCCL_ALGO=Tree NCCL_PROTO=LL
+#   arMemcpy  NCCL_SHM_USE_CUDA_MEMCPY=1: the shared memory transport moves data with the cards' copy engines
+#   arCh1     NCCL_MAX_NCHANNELS=1 (one channel instead of two)
+#   sr34memcpy sr34 with NCCL_SHM_USE_CUDA_MEMCPY=1
 # Run from a machine that runs only ssh and tar. Env: RIG, BIN_DIR (local folder holding both binaries), OUT (local
 # folder), RDIR (rig folder, default /var/tmp/allreduce, removed at the end), ARMS (default all), ITERS (default 50).
 set -uo pipefail
@@ -49,6 +59,14 @@ for arm in $ARMS; do
     sr01) C=0,1; X="./sendrecv_perf -g 2 -b 4K -e 4M -f 2 -d bfloat16" ;;
     sr34) C=3,4; X="./sendrecv_perf -g 2 -b 4K -e 4M -f 2 -d bfloat16" ;;
     sr05) C=0,5; X="./sendrecv_perf -g 2 -b 4K -e 4M -f 2 -d bfloat16" ;;
+    arLL) C=0,1,2,3,4,5,6,7,8; X="./all_reduce_perf -g 9 -b 4K -e 4M -f 2 -d bfloat16"; E="$SMALL NCCL_PROTO=LL" ;;
+    arLL128) C=0,1,2,3,4,5,6,7,8; X="./all_reduce_perf -g 9 -b 4K -e 4M -f 2 -d bfloat16"; E="$SMALL NCCL_PROTO=LL128" ;;
+    arSimple) C=0,1,2,3,4,5,6,7,8; X="./all_reduce_perf -g 9 -b 4K -e 4M -f 2 -d bfloat16"; E="$SMALL NCCL_PROTO=Simple" ;;
+    arTree) C=0,1,2,3,4,5,6,7,8; X="./all_reduce_perf -g 9 -b 4K -e 4M -f 2 -d bfloat16"; E="$SMALL NCCL_ALGO=Tree" ;;
+    arTreeLL) C=0,1,2,3,4,5,6,7,8; X="./all_reduce_perf -g 9 -b 4K -e 4M -f 2 -d bfloat16"; E="$SMALL NCCL_ALGO=Tree NCCL_PROTO=LL" ;;
+    arMemcpy) C=0,1,2,3,4,5,6,7,8; X="./all_reduce_perf -g 9 -b 4K -e 4M -f 2 -d bfloat16"; E="$SMALL NCCL_SHM_USE_CUDA_MEMCPY=1" ;;
+    arCh1) C=0,1,2,3,4,5,6,7,8; X="./all_reduce_perf -g 9 -b 4K -e 4M -f 2 -d bfloat16"; E="NCCL_BUFFSIZE=1048576 NCCL_MAX_NCHANNELS=1" ;;
+    sr34memcpy) C=3,4; X="./sendrecv_perf -g 2 -b 4K -e 4M -f 2 -d bfloat16"; E="$SMALL NCCL_SHM_USE_CUDA_MEMCPY=1" ;;
     *) log "unknown arm $arm"; continue ;;
   esac
   log "arm $arm: cards $C, ${E:-NCCL defaults}, $X"
