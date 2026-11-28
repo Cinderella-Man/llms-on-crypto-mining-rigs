@@ -122,6 +122,29 @@ time on the repeated request is the comparable measure.
   hop bytes, est. 1.3–1.4 ms a decode step (about 1.2 %) and est. 0.5–1.5 % of prompt time.
 - **Health:** nine loads, none stopped by the RAM watchdog.
 
+### The ring lane (rig 1, 15:25–16:50)
+
+**Four chunks a hop instead of two save 0.30, 0.29 and 0.22 ms of a decode step at the three depths; larger slots
+change nothing; over whole requests every arm is within the spread.** Every value is one load; build `eee615cdb`, the v5 preset, stock
+clocks.
+
+- **Decode step on the repeated request (pass 2), ms:** four chunks (`c4`) 98.58 and 98.43 at depth 0 against the
+  preset's 98.87 and 98.74 (−0.30, gain), 108.65 and 108.67 at 8,192 against 108.93 and 108.97 (−0.29, gain), 114.29
+  and 114.53 at 32,768 against 114.68 and 114.58 (−0.22, negligible). Eight chunks (`c8`) 98.61 and 98.51 (−0.25,
+  gain), 108.68 and 108.86 (−0.18, negligible), 114.24 and 114.40 (−0.31, gain). Slots of 1 MiB (`s1m`) 98.74 and
+  98.82 (−0.03), 108.96 and 109.18 (+0.12), 114.43 and 114.61 (−0.11), all negligible. C140's bench predicted about
+  −0.3 ms a verify pass for four chunks (8 hops × 41 µs); the lane measured that.
+- **Prompt reading, tok/s:** `c4` 217.2 and 219.3 at 8,192 against 217.1 and 220.6 (−0.3 %, negligible) and 185.1 and
+  184.6 for the 24,836 new tokens at 32,768 against 187.6 and 186.3 (−1.1 %, loss); `c8` 215.2 and 207.1 (−3.5 %,
+  negligible: one slow load) and 188.4 and 188.0 (+0.7 %, negligible); `s1m` 216.7 and 216.9 (−0.9 %) and 185.5 and
+  185.8 (−0.7 %), negligible. Larger slots do not make prompt hops faster.
+- **Generation over all depths:** `c4` +0.8 %, `c8` −1.0 %, `s1m` +0.3 %, all negligible. `c8` had slow requests
+  (`c8b` at depth 0 on pass 1, 109.96 ms a step against 103.11 for `c8a`; `c8a` at 8,192 on pass 1, 127.22 against
+  113.80; `c8b`'s sampler request at 8,192, 160.5 ms a step against 114.6), so eight chunks are not the safer choice.
+- **What it means:** four chunks are the one ring setting that gained, on decode only, by about the 0.3 ms its hop
+  bench predicted, and they cost 1.1 % of prompt speed at depth 32,768. The agent check decides it (Q1943).
+- **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth.
+
 ### The standalone checks (rig 1, 15:12–15:24, no model loaded)
 
 **The host writing into a card's video memory is no faster than the card reading host memory, stream memory
@@ -165,7 +188,7 @@ slowest in the engine.** `run/hop_paths.sh`; every value a median.
 - **The stamps' own cost, decode step on the repeated request, ms:** the preset with timing on (`q8t`) 99.08 and 99.10 at depth 0 against 98.62 and 98.65 (+0.46), 109.40 and 109.26 at 8,192 against 108.70 and 108.86 (+0.55), 114.83 and 115.43 at 32,768 against 114.43 and 114.74 (+0.55). Prompt reading within the spread. The F32 arm with timing (`f32t`) repeats the bytes lane: +14.44, +14.40 and +15.72 ms.
 - **The summary came too early:** it was written when the first CUDA context was freed, and llama-server frees one while it starts, so each load's summary held only its first 8–16 hops (warm-up passes of about 6 ms each) and the first hop into the last card used that card's clock before its calibration. Fixed in `c38235f98`: a summary of everything so far at every context freed, timing going on, every card calibrated before its first timed hop. The lane runs again on that build.
 
-Pending: the timing lane's second run, the ring lane (rig 1), the NCCL lane (rig 2) and tensor split. Each result is added here with every load's value.
+Pending: the timing lane's second run, the NCCL lane (rig 2), the write-combined lane and tensor split. Each result is added here with every load's value.
 
 ## Files
 
@@ -177,6 +200,7 @@ Pending: the timing lane's second run, the ring lane (rig 1), the NCCL lane (rig
 | [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
 | [bytes/table.md](bytes/table.md), [bytes/classes.tsv](bytes/classes.tsv) | the bytes lane's tables, the same figures |
 | [hop_paths/](hop_paths/) | the standalone checks: `vram_<card>.csv` (`vram_write`), `memops_<A>_<B>.txt` (`memops_check`), `hop_<A>_<B>.csv` (`megakernel_p106 --hop`, CSV columns section, mix, stages = bytes, variant, grid, key, value, unit) |
+| [ring/table.md](ring/table.md), [ring/classes.tsv](ring/classes.tsv) | the ring lane's tables (chunks and slot size), the same figures |
 | [timing/table.md](timing/table.md), [timing/classes.tsv](timing/classes.tsv) | the timing lane's first run (the stamps' cost) |
 
 ## Commands
