@@ -108,8 +108,10 @@ every load, and both class rules (against the larger spread, and against the con
   - **One sampled reply did not repeat:** `r49a`'s at 3,328 tokens parts from `r49b`'s, which is the preset's, after
     19 equal tokens, although at that depth 0.49 runs the preset's kernels and both loads wrote the same replies
     before it. `r49a`'s sampled reply at 3,584 then differs too (after 139 tokens), the draft's shortlist carrying the
-    difference. Every greedy reply and every prime repeated. The cause is not known: code row C1196
-    ([Q1937](../../../quants/experiments.md)) looks for it.
+    difference. Every greedy reply and every prime repeated. Code row C1196 ([Q1937](../../../quants/experiments.md))
+    read the fork for the cause ([sampled_repeat.md](../../research/notes/sampled_repeat.md)): it ranks the card's
+    top-k order at an exact tie first, a race in an overlapped step second, and card memory read before it is written
+    third; the rig replay R258 tells them apart.
 - **Prompt reading** ([table.md](table.md)): negligible except two figures on calls that no arm changes (prompt calls
   hold 64 tokens or more and follow `_PROMPT_MIN_RATIO`): 0.42 at depth 0 (above) and 0.45's prime at 3,840 tokens,
   181.0 and 181.4 tok/s against 184.1 and 182.7 (−1.2 %), the primes' known scatter between loads (R69, R175, C1175,
