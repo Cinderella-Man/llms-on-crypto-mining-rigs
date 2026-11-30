@@ -365,8 +365,9 @@ arms `pre mbd pre2 mbd2` (`GGML_CUDA_HOP_MAILBOX=1 GGML_CUDA_HOP_MAILBOX_MAX_KB=
 four chunks a hop (`GGML_CUDA_HOP_CHUNKS=4`, the section above). 12 tasks a run; files in [agent-mbd/](agent-mbd/).
 
 - **Tasks passed:** `pre` 11/12, `mbd` 12/12, `pre2` 12/12, `mbd2` 12/12. In `pre`, `bugfix-javascript-complex-numbers`
-  ran to the task's time limit (34 turns, 12.0 minutes; 5 turns and 0.7 to 0.9 minutes in the other three runs). One
-  more task, `bugfix-python-scale-generator`, took 11.4 minutes in `pre` against 1.9, 1.9 and 3.0, on one long reply.
+  ran to the task's time limit (34 turns, 12.0 minutes; 5 turns and 0.9, 0.7 and 0.7 minutes in `mbd`, `pre2` and
+  `mbd2`). One more task, `bugfix-python-scale-generator`, took 11.4 minutes in `pre` against 1.9, 1.9 and 3.0, on
+  one long reply.
 - **A task at equal work:** 2.77 and 2.83 minutes against the preset's 2.95 and 2.81 (−2.8 %, negligible: the preset's
   spread is 0.14). The work held fixed is `pre`'s, which includes those two long tasks, so these minutes are about
   twice the four-chunk check's.
