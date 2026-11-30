@@ -1,0 +1,27 @@
+metric	depth	arm	control	loads	control_loads	spread	delta	percent	class
+generation	0	t128	mbd	23.37 23.39	23.55 23.40	0.15	-0.10	-0.4	negligible
+generation	0	t512	mbd	23.39 23.39	23.55 23.40	0.15	-0.09	-0.4	negligible
+generation	8192	t128	mbd	32.06 32.05	30.84 32.09	1.25	0.59	1.9	negligible
+generation	8192	t512	mbd	32.05 32.03	30.84 32.09	1.25	0.57	1.8	negligible
+generation	32768	t128	mbd	24.42 24.43	24.36 24.41	0.05	0.04	0.2	negligible
+generation	32768	t512	mbd	24.26 24.43	24.36 24.41	0.17	-0.04	-0.2	negligible
+generation_all	all	t128	mbd	26.10 26.11	25.88 26.12	0.24	0.11	0.4	negligible
+generation_all	all	t512	mbd	26.05 26.11	25.88 26.12	0.24	0.08	0.3	negligible
+step_pass1	0	t128	mbd	103.55 103.21	101.91 103.23	1.33	0.81	0.8	negligible
+step_pass1	0	t512	mbd	103.36 103.29	101.91 103.23	1.33	0.76	0.7	negligible
+step_pass1	8192	t128	mbd	111.61 111.93	120.27 111.61	8.67	-4.17	-3.6	negligible
+step_pass1	8192	t512	mbd	111.79 112.12	120.27 111.61	8.67	-3.98	-3.4	negligible
+step_pass1	32768	t128	mbd	118.39 118.62	119.08 118.53	0.55	-0.30	-0.3	negligible
+step_pass1	32768	t512	mbd	120.14 118.41	119.08 118.53	1.73	0.48	0.4	negligible
+step_pass2	0	t128	mbd	98.37 98.48	98.43 98.40	0.11	0.01	0.0	negligible
+step_pass2	0	t512	mbd	98.38 98.40	98.43 98.40	0.04	-0.03	-0.0	negligible
+step_pass2	8192	t128	mbd	108.66 108.41	108.64 108.43	0.25	-0.00	-0.0	negligible
+step_pass2	8192	t512	mbd	108.54 108.34	108.64 108.43	0.21	-0.10	-0.1	negligible
+step_pass2	32768	t128	mbd	114.62 114.24	114.43 114.54	0.38	-0.05	-0.0	negligible
+step_pass2	32768	t512	mbd	114.31 114.42	114.43 114.54	0.11	-0.12	-0.1	gain
+prompt	0	t128	mbd	50.3 52.4	53.2 50.8	2.4	-0.7	-1.3	negligible
+prompt	0	t512	mbd	50.5 51.9	53.2 50.8	2.4	-0.8	-1.6	negligible
+prompt	8192	t128	mbd	212.1 214.4	214.9 213.2	2.3	-0.8	-0.4	negligible
+prompt	8192	t512	mbd	215.2 214.6	214.9 213.2	1.7	0.9	0.4	negligible
+prompt	32768	t128	mbd	184.0 183.0	187.3 184.7	2.7	-2.5	-1.3	negligible
+prompt	32768	t512	mbd	184.1 184.9	187.3 184.7	2.7	-1.5	-0.8	negligible

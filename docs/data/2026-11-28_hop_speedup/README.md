@@ -44,6 +44,7 @@ and classes every setting against the control: gain, negligible or loss.
 | `wc` | next free | on the hop-paths build: `q8` the preset; `wcr` the staged ring's slots write-combined (`GGML_CUDA_HOP_WC=1`); `mbd` the decode mailbox; `mbdw` the same with its slots write-combined (`GGML_CUDA_HOP_WC=2`) | whether write-combined host buffers move a hop faster |
 | `nccl` | next free | on the hop-paths build linked with NCCL: `q8` the preset; `ncd` NCCL for hops up to 64 KiB (`GGML_CUDA_HOP_NCCL=1 GGML_CUDA_HOP_NCCL_MAX_KB=64`); `nca` NCCL for every hop; `mbd` the decode mailbox | whether NCCL's shared host memory transport moves a hop faster than the staged ring or the mailbox |
 | `mbset` | 2 (2026-11-30) | `mbd` the decode mailbox at its defaults (8 chunks a hop, polls at most 4 µs apart); `k4`, `k16` 4 and 16 chunks a hop (`GGML_CUDA_HOP_MAILBOX_CHUNKS`); `p1`, `p16` polls at most 1 and 16 µs apart (`GGML_CUDA_HOP_MAILBOX_POLL_US`); every arm on the preset with its ring in 4 chunks | the mailbox's own settings on the release line |
+| `mbthr` | 2 (2026-11-30) | `mbd` the decode mailbox at its defaults (256 threads a kernel); `t128`, `t512` 128 and 512 threads a kernel (`GGML_CUDA_HOP_MAILBOX_THREADS`); every arm on the preset with its ring in 4 chunks | the mailbox's threads a kernel on the release line |
 
 The mailbox (`GGML_CUDA_HOP_MAILBOX`, Q682) puts one kernel on each card: the sender streams the bytes into a ring of
 pinned host memory mapped into both cards and sets a sequence flag after each chunk; the receiver polls the flag and
@@ -140,9 +141,45 @@ round in reverse order).
   +0.17 ms at 32,768 on pass 2, where pass 1 was within the spread), `p16` negligible. A one-token hop is 1,360 B a
   chunk at the default 8 chunks, 2,720 B at 4 and 680 B at 16; the poll pause between 1 and 16 µs moves no decode
   step on the repeated request by more than 0.22 ms. The threads of each kernel (128 and 512, default 256) are
-  Q1945's second run.
+  [the next section](#the-mailboxs-threads-rig-2-2026-11-30-15341629).
 - **Health:** eleven loads, all valid, none stopped by the RAM watchdog; draft acceptance identical and the greedy
   replies the same in every arm at every depth; no graph reallocation.
+
+### The mailbox's threads (rig 2, 2026-11-30, 15:34–16:29)
+
+**The mailbox keeps 256 threads a kernel: 128 and 512 threads read as the default does at every depth, within the
+spread between loads.** Lane `mbthr` (registry Q1945, its second run): every arm is the mailbox for hops up to 64 KiB
+with 8 chunks a hop and polls at most 4 µs apart, the control (`mbd`) at its default 256 threads a kernel and the two
+other arms at 128 and 512 (`GGML_CUDA_HOP_MAILBOX_THREADS`), on top of the v5 preset with its staged ring in 4 chunks
+(`GGML_CUDA_HOP_CHUNKS=4`, at this repository's commit `f5ada918`). Every value is one load; build `eee615cdb`, stock
+clocks, seven loads (a warm-up, then each arm twice, the second round in reverse order). Each server's start line lists
+the threads variable as set in its arm.
+
+- **Decode step on the repeated request (pass 2), ms:** the defaults 98.43 and 98.40 at depth 0, 108.64 and 108.43 at
+  8,192, 114.43 and 114.54 at 32,768. 128 threads (`t128`) 98.37 and 98.48 (+0.01), 108.66 and 108.41 (−0.00),
+  114.62 and 114.24 (−0.05), negligible at each depth. 512 threads (`t512`) 98.38 and 98.40 (−0.03, negligible),
+  108.54 and 108.34 (−0.10, negligible), 114.31 and 114.42 (−0.12, gain: the larger spread is 0.11).
+- **Decode step on the first request at each depth (pass 1), ms:** the defaults 101.91 and 103.23, 120.27 and 111.61
+  (`mbda` slow), 119.08 and 118.53. `t128` 103.55 and 103.21, 111.61 and 111.93, 118.39 and 118.62; `t512` 103.36
+  and 103.29, 111.79 and 112.12, 120.14 and 118.41 (`t512a` slow); negligible at each depth, with the control's two
+  loads 1.33 and 8.67 ms apart at 0 and 8,192.
+- **Prompt reading, tok/s:** 8,192 tokens at 214.9 and 213.2 with the defaults; `t128` 212.1 and 214.4 (−0.4 %),
+  `t512` 215.2 and 214.6 (+0.4 %). The 24,836 new tokens at depth 32,768 at 187.3 and 184.7; `t128` 184.0 and 183.0
+  (−1.3 %), `t512` 184.1 and 184.9 (−0.8 %). The 64-token prompt at depth 0 at 53.2 and 50.8; `t128` 50.3 and 52.4
+  (−1.3 %), `t512` 50.5 and 51.9 (−1.6 %). All negligible: a prompt's hops are larger than 64 KiB and go through the
+  staged ring in every arm.
+- **Generation over all depths, tok/s:** the defaults 25.88 and 26.12 (`mbda`'s slow requests); `t128` 26.10 and
+  26.11 (+0.4 %), `t512` 26.05 and 26.11 (+0.3 %), both negligible.
+- **Slow requests, in every arm the control included:** `mbda`'s first request at 8,192 took 120.27 ms a step against
+  111.61 in `mbdb`, and its sampler request at depth 0 110.3 against 101.2 in `mbdb`; `t512a`'s sampler request at
+  32,768 took 129.2 against 118.4 in `t512b`.
+- **Classes against the defaults:** `t128` negligible; `t512` negligible (a gain at 32,768 on the repeated request
+  only). Each side of a hop is one block: at 8 chunks a one-token hop is 85 copies of 16 B a chunk, one pass at any of
+  the three thread counts, and a four-token verify hop 340 a chunk, three passes at 128 threads, two at 256 and one at
+  512; neither moved a decode step beyond the spread. With the chunks and the poll pause above, the mailbox's settings
+  are decided: 8 chunks, 4 µs and 256 threads.
+- **Health:** seven loads, all valid, none stopped by the RAM watchdog; the greedy replies the same and the draft
+  acceptance identical in every arm at every depth; no graph reallocation.
 
 ### The bytes lane (rig 1, 13:55–15:20)
 
@@ -528,7 +565,7 @@ Pending: tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with
 
 | File | What |
 |---|---|
-| [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`, `nccl`, `mbset`) on top of `bench/deep_lane/remote.sh` |
+| [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`, `nccl`, `mbset`, `mbthr`) on top of `bench/deep_lane/remote.sh` |
 | [run/hop_paths.sh](run/hop_paths.sh) | the standalone checks (`vram_write`, `memops_check`) and C140's hop bench (`megakernel_p106 --hop`) on an idle rig, ~15 minutes |
 | [run/tensor_bench.sh](run/tensor_bench.sh) | tensor split against layer split on the rig with `llama-bench`, the all-reduce through NCCL and without |
 | [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
@@ -543,6 +580,7 @@ Pending: tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with
 | [timing2/](timing2/) | the timing lane's second run: `table.md`, `classes.tsv`, `hops_by_boundary.md` and every timed hop (`hoptiming-<arm>-<pid>.csv.gz`: src, dst, bytes, path, host_ns, src_done_ns, dst_go_ns) |
 | [wc/table.md](wc/table.md), [wc/classes.tsv](wc/classes.tsv) | the write-combined lane's tables |
 | [mbset/table.md](mbset/table.md), [mbset/classes.tsv](mbset/classes.tsv) | the mailbox's settings (2026-11-30), each arm's class against the mailbox at its defaults |
+| [mbthr/table.md](mbthr/table.md), [mbthr/classes.tsv](mbthr/classes.tsv) | the mailbox's threads a kernel (2026-11-30), each arm's class against the mailbox at its defaults |
 | [agent-c4/](agent-c4/) | the coding-agent check of four chunks a hop: `agent.tsv` (one row a run), `classes.tsv` (each measure's class against the preset), `compare.md`, `gonogo.md`, `report_table.md` |
 | [agent-mbd/](agent-mbd/) | the coding-agent check of the mailbox for decode hops (2026-11-30): the same files, plus `agent_ref_pre2.tsv` and `classes_ref_pre2.tsv` (`pre2`'s work held fixed) and `agent_skip_runaway.tsv` and `classes_skip_runaway.tsv` (the task that timed out in `pre` left out of every run) |
 | [nccl2/table.md](nccl2/table.md), [nccl2/classes.tsv](nccl2/classes.tsv) | the NCCL lane's second run (NCCL carrying the hops) |
@@ -561,7 +599,7 @@ RIG=<rig> LANE=bytes BIN=<llama-server on the rig> MODEL=<first shard on the rig
   TEXT_LOCAL=<recorded agent text, proxy.jsonl.bodies.gz> STEP=dry bash docs/data/2026-11-28_hop_speedup/run/hops.sh
 # then STEP=start, STEP=wait, and STEP=collect OUT=<folder>; the same with LANE=mailbox or LANE=ring
 python3 -I bench/deep_lane/deep_table.py <OUT> --control q8
-# LANE=mbset's control is its first arm, the mailbox at its defaults
+# LANE=mbset's and LANE=mbthr's control is their first arm, the mailbox at its defaults
 python3 -I bench/deep_lane/deep_table.py <OUT> --control mbd
 # tensor split against layer split, llama-bench of a build linked with NCCL (fork pascal-p106-v5-tp-drmshare)
 RIG=<rig> BENCH_BIN=<local llama-bench> MODEL=<first shard on the rig> OUT=<folder> \
