@@ -1,0 +1,65 @@
+product	op	type	ne0 (K)	ne1 (rows)	experts	split	per card, before rotation	cards with work	largest share	largest share / full
+fn.gdn25.attn_qkv	MUL_MAT	Q3_K	2560	10240		axis 1 (rows), granularity 256 (from ssm_out's IQ4_XS)	0/1280/1280/1280/1280/1280/1280/1280/1280	8	1280	0.1250
+fn.gdn25.attn_gate	MUL_MAT	Q3_K	2560	6144		axis 1 (rows), granularity 256 (from ssm_out's IQ4_XS)	0/768/768/768/768/768/768/768/768	8	768	0.1250
+fn.gdn25.ssm_alpha	MUL_MAT	BF16	2560	48		axis 1 (rows), granularity 2 (from ssm_out's IQ4_XS)	0/6/6/6/6/6/6/6/6	8	6	0.1250
+fn.gdn25.ssm_beta	MUL_MAT	BF16	2560	48		axis 1 (rows), granularity 2 (from ssm_out's IQ4_XS)	0/6/6/6/6/6/6/6/6	8	6	0.1250
+fn.gdn25.ssm_out	MUL_MAT	IQ4_XS	6144	2560		axis 0 (K), granularity 256 (from ssm_out's IQ4_XS)	0/768/768/768/768/768/768/768/768	8	768	0.1250
+fn.gdn25.hc_attn_down	MUL_MAT	BF16	10240	320		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.hc_attn_up	MUL_MAT	BF16	320	10240		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.hc_attn_inject	MUL_MAT	BF16	10240	4		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.hc_ffn_down	MUL_MAT	BF16	10240	320		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.hc_ffn_up	MUL_MAT	BF16	320	10240		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.hc_ffn_inject	MUL_MAT	BF16	10240	4		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.ffn_gate_inp	MUL_MAT	F32	2560	512		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.ffn_gate_inp_shexp	MUL_MAT	F32	2560	1		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.ffn_gate_shexp	MUL_MAT	Q2_0	2560	640		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.ffn_up_shexp	MUL_MAT	Q3_K	2560	640		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.ffn_down_shexp	MUL_MAT	Q2_0	640	2560		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.gdn25.ffn_gate_exps	MUL_MAT_ID	Q2_0	2560	640	512	axis 1 (rows), granularity 128 (from ffn_down_exps's Q2_0)	0/128/0/128/0/128/0/128/128	5	128	0.2000
+fn.gdn25.ffn_up_exps	MUL_MAT_ID	Q2_0	2560	640	512	axis 1 (rows), granularity 128 (from ffn_down_exps's Q2_0)	0/128/0/128/0/128/0/128/128	5	128	0.2000
+fn.gdn25.ffn_down_exps	MUL_MAT_ID	Q2_0	640	2560	512	axis 0 (K), granularity 128 (from ffn_down_exps's Q2_0)	0/128/0/128/0/128/0/128/128	5	128	0.2000
+fn.attn19.attn_q	MUL_MAT	Q3_K	2560	12288		axis 1 (rows), granularity 6144 (from attn_output's Q4_K)	0/0/0/0/6144/0/0/0/6144	2	6144	0.5000
+fn.attn19.attn_k	MUL_MAT	Q3_K	2560	512		axis 1 (rows), granularity 256 (from attn_output's Q4_K)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+fn.attn19.attn_v	MUL_MAT	Q4_K	2560	512		axis 1 (rows), granularity 256 (from attn_output's Q4_K)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+fn.attn19.attn_output	MUL_MAT	Q4_K	6144	2560		axis 0 (K), granularity 3072 (from attn_output's Q4_K)	0/0/0/0/3072/0/0/0/3072	2	3072	0.5000
+fn.attn19.indexer.q_proj	MUL_MAT	BF16	2560	512		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.indexer.k_proj	MUL_MAT	BF16	2560	128		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.hc_attn_down	MUL_MAT	BF16	10240	320		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.hc_attn_up	MUL_MAT	BF16	320	10240		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.hc_attn_inject	MUL_MAT	BF16	10240	4		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.hc_ffn_down	MUL_MAT	BF16	10240	320		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.hc_ffn_up	MUL_MAT	BF16	320	10240		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.hc_ffn_inject	MUL_MAT	BF16	10240	4		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.ffn_gate_inp	MUL_MAT	F32	2560	512		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.ffn_gate_inp_shexp	MUL_MAT	F32	2560	1		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.ffn_gate_shexp	MUL_MAT	Q2_0	2560	640		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.ffn_up_shexp	MUL_MAT	Q3_K	2560	640		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.ffn_down_shexp	MUL_MAT	Q4_0	640	2560		mirrored	-/-/-/-/-/-/-/-/-	9		
+fn.attn19.ffn_gate_exps	MUL_MAT_ID	Q2_0	2560	640	512	axis 1 (rows), granularity 128 (from ffn_down_exps's Q2_0)	0/128/0/128/0/128/0/128/128	5	128	0.2000
+fn.attn19.ffn_up_exps	MUL_MAT_ID	Q2_0	2560	640	512	axis 1 (rows), granularity 128 (from ffn_down_exps's Q2_0)	0/128/0/128/0/128/0/128/128	5	128	0.2000
+fn.attn19.ffn_down_exps	MUL_MAT_ID	Q2_0	640	2560	512	axis 0 (K), granularity 128 (from ffn_down_exps's Q2_0)	0/128/0/128/0/128/0/128/128	5	128	0.2000
+q36.gdn0.attn_qkv	MUL_MAT	Q8_0	2048	8192		axis 1 (rows), granularity 128 (from ssm_out's Q8_0)	512/1024/1024/1024/512/1024/1024/1024/1024	9	1024	0.1250
+q36.gdn0.attn_gate	MUL_MAT	Q8_0	2048	4096		axis 1 (rows), granularity 128 (from ssm_out's Q8_0)	256/512/512/512/256/512/512/512/512	9	512	0.1250
+q36.gdn0.ssm_alpha	MUL_MAT	Q8_0	2048	32		axis 1 (rows), granularity 1 (from ssm_out's Q8_0)	2/4/4/4/2/4/4/4/4	9	4	0.1250
+q36.gdn0.ssm_beta	MUL_MAT	Q8_0	2048	32		axis 1 (rows), granularity 1 (from ssm_out's Q8_0)	2/4/4/4/2/4/4/4/4	9	4	0.1250
+q36.gdn0.ssm_out	MUL_MAT	Q8_0	4096	2048		axis 0 (K), granularity 128 (from ssm_out's Q8_0)	256/512/512/512/256/512/512/512/512	9	512	0.1250
+q36.gdn0.ffn_gate_inp	MUL_MAT	F32	2048	256		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.gdn0.ffn_gate_inp_shexp	MUL_MAT	F32	2048	1		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.gdn0.ffn_gate_shexp	MUL_MAT	Q8_0	2048	512		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.gdn0.ffn_up_shexp	MUL_MAT	Q8_0	2048	512		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.gdn0.ffn_down_shexp	MUL_MAT	Q8_0	512	2048		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.gdn0.ffn_gate_exps	MUL_MAT_ID	Q4_K	2048	512	256	axis 1 (rows), granularity 256 (from ffn_down_exps's Q4_K)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+q36.gdn0.ffn_up_exps	MUL_MAT_ID	Q4_K	2048	512	256	axis 1 (rows), granularity 256 (from ffn_down_exps's Q4_K)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+q36.gdn0.ffn_down_exps	MUL_MAT_ID	Q4_K	512	2048	256	axis 0 (K), granularity 256 (from ffn_down_exps's Q4_K)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+q36.attn3.attn_q	MUL_MAT	Q8_0	2048	8192		axis 1 (rows), granularity 4096 (from attn_output's Q8_0)	0/0/0/0/4096/0/0/0/4096	2	4096	0.5000
+q36.attn3.attn_k	MUL_MAT	Q8_0	2048	512		axis 1 (rows), granularity 256 (from attn_output's Q8_0)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+q36.attn3.attn_v	MUL_MAT	Q8_0	2048	512		axis 1 (rows), granularity 256 (from attn_output's Q8_0)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+q36.attn3.attn_output	MUL_MAT	Q8_0	4096	2048		axis 0 (K), granularity 2048 (from attn_output's Q8_0)	0/0/0/0/2048/0/0/0/2048	2	2048	0.5000
+q36.attn3.ffn_gate_inp	MUL_MAT	F32	2048	256		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.attn3.ffn_gate_inp_shexp	MUL_MAT	F32	2048	1		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.attn3.ffn_gate_shexp	MUL_MAT	Q8_0	2048	512		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.attn3.ffn_up_shexp	MUL_MAT	Q8_0	2048	512		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.attn3.ffn_down_shexp	MUL_MAT	Q8_0	512	2048		mirrored	-/-/-/-/-/-/-/-/-	9		
+q36.attn3.ffn_gate_exps	MUL_MAT_ID	Q4_K	2048	512	256	axis 1 (rows), granularity 256 (from ffn_down_exps's Q4_K)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+q36.attn3.ffn_up_exps	MUL_MAT_ID	Q4_K	2048	512	256	axis 1 (rows), granularity 256 (from ffn_down_exps's Q4_K)	0/0/0/0/256/0/0/0/256	2	256	0.5000
+q36.attn3.ffn_down_exps	MUL_MAT_ID	Q4_K	512	2048	256	axis 0 (K), granularity 256 (from ffn_down_exps's Q4_K)	0/0/0/0/256/0/0/0/256	2	256	0.5000

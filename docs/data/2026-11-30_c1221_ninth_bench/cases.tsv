@@ -1,0 +1,145 @@
+model	op	type	k	m	n	n_mats	n_used	b	weight_bytes	products (product:part)
+fn	MUL_MAT	Q3_K	2560	10240	1				11264000	fn.gdn25.attn_qkv:full
+fn	MUL_MAT	Q3_K	2560	10240	4				11264000	fn.gdn25.attn_qkv:full
+fn	MUL_MAT	Q3_K	2560	10240	256				11264000	fn.gdn25.attn_qkv:full
+fn	MUL_MAT	Q3_K	2560	1280	1				1408000	fn.gdn25.attn_qkv:card1280
+fn	MUL_MAT	Q3_K	2560	1280	4				1408000	fn.gdn25.attn_qkv:card1280
+fn	MUL_MAT	Q3_K	2560	1280	256				1408000	fn.gdn25.attn_qkv:card1280
+fn	MUL_MAT	Q3_K	2560	6144	1				6758400	fn.gdn25.attn_gate:full fn.attn19.attn_q:card6144
+fn	MUL_MAT	Q3_K	2560	6144	4				6758400	fn.gdn25.attn_gate:full fn.attn19.attn_q:card6144
+fn	MUL_MAT	Q3_K	2560	6144	256				6758400	fn.gdn25.attn_gate:full fn.attn19.attn_q:card6144
+fn	MUL_MAT	Q3_K	2560	768	1				844800	fn.gdn25.attn_gate:card768
+fn	MUL_MAT	Q3_K	2560	768	4				844800	fn.gdn25.attn_gate:card768
+fn	MUL_MAT	Q3_K	2560	768	256				844800	fn.gdn25.attn_gate:card768
+fn	MUL_MAT	BF16	2560	48	1				245760	fn.gdn25.ssm_alpha:full fn.gdn25.ssm_beta:full
+fn	MUL_MAT	BF16	2560	48	4				245760	fn.gdn25.ssm_alpha:full fn.gdn25.ssm_beta:full
+fn	MUL_MAT	BF16	2560	48	256				245760	fn.gdn25.ssm_alpha:full fn.gdn25.ssm_beta:full
+fn	MUL_MAT	BF16	2560	6	1				30720	fn.gdn25.ssm_alpha:card6 fn.gdn25.ssm_beta:card6
+fn	MUL_MAT	BF16	2560	6	4				30720	fn.gdn25.ssm_alpha:card6 fn.gdn25.ssm_beta:card6
+fn	MUL_MAT	BF16	2560	6	256				30720	fn.gdn25.ssm_alpha:card6 fn.gdn25.ssm_beta:card6
+fn	MUL_MAT	IQ4_XS	6144	2560	1				8355840	fn.gdn25.ssm_out:full
+fn	MUL_MAT	IQ4_XS	6144	2560	4				8355840	fn.gdn25.ssm_out:full
+fn	MUL_MAT	IQ4_XS	6144	2560	256				8355840	fn.gdn25.ssm_out:full
+fn	MUL_MAT	IQ4_XS	768	2560	1				1044480	fn.gdn25.ssm_out:card768
+fn	MUL_MAT	IQ4_XS	768	2560	4				1044480	fn.gdn25.ssm_out:card768
+fn	MUL_MAT	IQ4_XS	768	2560	256				1044480	fn.gdn25.ssm_out:card768
+fn	MUL_MAT	BF16	10240	320	1				6553600	fn.gdn25.hc_attn_down:full fn.gdn25.hc_ffn_down:full fn.attn19.hc_attn_down:full fn.attn19.hc_ffn_down:full
+fn	MUL_MAT	BF16	10240	320	4				6553600	fn.gdn25.hc_attn_down:full fn.gdn25.hc_ffn_down:full fn.attn19.hc_attn_down:full fn.attn19.hc_ffn_down:full
+fn	MUL_MAT	BF16	10240	320	256				6553600	fn.gdn25.hc_attn_down:full fn.gdn25.hc_ffn_down:full fn.attn19.hc_attn_down:full fn.attn19.hc_ffn_down:full
+fn	MUL_MAT	BF16	320	10240	1				6553600	fn.gdn25.hc_attn_up:full fn.gdn25.hc_ffn_up:full fn.attn19.hc_attn_up:full fn.attn19.hc_ffn_up:full
+fn	MUL_MAT	BF16	320	10240	4				6553600	fn.gdn25.hc_attn_up:full fn.gdn25.hc_ffn_up:full fn.attn19.hc_attn_up:full fn.attn19.hc_ffn_up:full
+fn	MUL_MAT	BF16	320	10240	256				6553600	fn.gdn25.hc_attn_up:full fn.gdn25.hc_ffn_up:full fn.attn19.hc_attn_up:full fn.attn19.hc_ffn_up:full
+fn	MUL_MAT	BF16	10240	4	1				81920	fn.gdn25.hc_attn_inject:full fn.gdn25.hc_ffn_inject:full fn.attn19.hc_attn_inject:full fn.attn19.hc_ffn_inject:full
+fn	MUL_MAT	BF16	10240	4	4				81920	fn.gdn25.hc_attn_inject:full fn.gdn25.hc_ffn_inject:full fn.attn19.hc_attn_inject:full fn.attn19.hc_ffn_inject:full
+fn	MUL_MAT	BF16	10240	4	256				81920	fn.gdn25.hc_attn_inject:full fn.gdn25.hc_ffn_inject:full fn.attn19.hc_attn_inject:full fn.attn19.hc_ffn_inject:full
+fn	MUL_MAT	F32	2560	512	1				5242880	fn.gdn25.ffn_gate_inp:full fn.attn19.ffn_gate_inp:full
+fn	MUL_MAT	F32	2560	512	4				5242880	fn.gdn25.ffn_gate_inp:full fn.attn19.ffn_gate_inp:full
+fn	MUL_MAT	F32	2560	512	256				5242880	fn.gdn25.ffn_gate_inp:full fn.attn19.ffn_gate_inp:full
+fn	MUL_MAT	F32	2560	1	1				10240	fn.gdn25.ffn_gate_inp_shexp:full fn.attn19.ffn_gate_inp_shexp:full
+fn	MUL_MAT	F32	2560	1	4				10240	fn.gdn25.ffn_gate_inp_shexp:full fn.attn19.ffn_gate_inp_shexp:full
+fn	MUL_MAT	F32	2560	1	256				10240	fn.gdn25.ffn_gate_inp_shexp:full fn.attn19.ffn_gate_inp_shexp:full
+fn	MUL_MAT	Q2_0	2560	640	1				460800	fn.gdn25.ffn_gate_shexp:full fn.attn19.ffn_gate_shexp:full
+fn	MUL_MAT	Q2_0	2560	640	4				460800	fn.gdn25.ffn_gate_shexp:full fn.attn19.ffn_gate_shexp:full
+fn	MUL_MAT	Q2_0	2560	640	256				460800	fn.gdn25.ffn_gate_shexp:full fn.attn19.ffn_gate_shexp:full
+fn	MUL_MAT	Q3_K	2560	640	1				704000	fn.gdn25.ffn_up_shexp:full fn.attn19.ffn_up_shexp:full
+fn	MUL_MAT	Q3_K	2560	640	4				704000	fn.gdn25.ffn_up_shexp:full fn.attn19.ffn_up_shexp:full
+fn	MUL_MAT	Q3_K	2560	640	256				704000	fn.gdn25.ffn_up_shexp:full fn.attn19.ffn_up_shexp:full
+fn	MUL_MAT	Q2_0	640	2560	1				460800	fn.gdn25.ffn_down_shexp:full
+fn	MUL_MAT	Q2_0	640	2560	4				460800	fn.gdn25.ffn_down_shexp:full
+fn	MUL_MAT	Q2_0	640	2560	256				460800	fn.gdn25.ffn_down_shexp:full
+fn	MUL_MAT_ID	Q2_0	2560	640	1	512	10	1	235929600	fn.gdn25.ffn_gate_exps:full fn.gdn25.ffn_up_exps:full fn.attn19.ffn_gate_exps:full fn.attn19.ffn_up_exps:full
+fn	MUL_MAT_ID	Q2_0	2560	640	4	512	10	1	235929600	fn.gdn25.ffn_gate_exps:full fn.gdn25.ffn_up_exps:full fn.attn19.ffn_gate_exps:full fn.attn19.ffn_up_exps:full
+fn	MUL_MAT_ID	Q2_0	2560	640	256	512	10	1	235929600	fn.gdn25.ffn_gate_exps:full fn.gdn25.ffn_up_exps:full fn.attn19.ffn_gate_exps:full fn.attn19.ffn_up_exps:full
+fn	MUL_MAT_ID	Q2_0	2560	128	1	512	10	1	47185920	fn.gdn25.ffn_gate_exps:card128 fn.gdn25.ffn_up_exps:card128 fn.attn19.ffn_gate_exps:card128 fn.attn19.ffn_up_exps:card128
+fn	MUL_MAT_ID	Q2_0	2560	128	4	512	10	1	47185920	fn.gdn25.ffn_gate_exps:card128 fn.gdn25.ffn_up_exps:card128 fn.attn19.ffn_gate_exps:card128 fn.attn19.ffn_up_exps:card128
+fn	MUL_MAT_ID	Q2_0	2560	128	256	512	10	1	47185920	fn.gdn25.ffn_gate_exps:card128 fn.gdn25.ffn_up_exps:card128 fn.attn19.ffn_gate_exps:card128 fn.attn19.ffn_up_exps:card128
+fn	MUL_MAT_ID	Q2_0	640	2560	1	512	10	0	235929600	fn.gdn25.ffn_down_exps:full fn.attn19.ffn_down_exps:full
+fn	MUL_MAT_ID	Q2_0	640	2560	4	512	10	0	235929600	fn.gdn25.ffn_down_exps:full fn.attn19.ffn_down_exps:full
+fn	MUL_MAT_ID	Q2_0	640	2560	256	512	10	0	235929600	fn.gdn25.ffn_down_exps:full fn.attn19.ffn_down_exps:full
+fn	MUL_MAT_ID	Q2_0	128	2560	1	512	10	0	47185920	fn.gdn25.ffn_down_exps:card128 fn.attn19.ffn_down_exps:card128
+fn	MUL_MAT_ID	Q2_0	128	2560	4	512	10	0	47185920	fn.gdn25.ffn_down_exps:card128 fn.attn19.ffn_down_exps:card128
+fn	MUL_MAT_ID	Q2_0	128	2560	256	512	10	0	47185920	fn.gdn25.ffn_down_exps:card128 fn.attn19.ffn_down_exps:card128
+fn	MUL_MAT	Q3_K	2560	12288	1				13516800	fn.attn19.attn_q:full
+fn	MUL_MAT	Q3_K	2560	12288	4				13516800	fn.attn19.attn_q:full
+fn	MUL_MAT	Q3_K	2560	12288	256				13516800	fn.attn19.attn_q:full
+fn	MUL_MAT	Q3_K	2560	512	1				563200	fn.attn19.attn_k:full
+fn	MUL_MAT	Q3_K	2560	512	4				563200	fn.attn19.attn_k:full
+fn	MUL_MAT	Q3_K	2560	512	256				563200	fn.attn19.attn_k:full
+fn	MUL_MAT	Q3_K	2560	256	1				281600	fn.attn19.attn_k:card256
+fn	MUL_MAT	Q3_K	2560	256	4				281600	fn.attn19.attn_k:card256
+fn	MUL_MAT	Q3_K	2560	256	256				281600	fn.attn19.attn_k:card256
+fn	MUL_MAT	Q4_K	2560	512	1				737280	fn.attn19.attn_v:full
+fn	MUL_MAT	Q4_K	2560	512	4				737280	fn.attn19.attn_v:full
+fn	MUL_MAT	Q4_K	2560	512	256				737280	fn.attn19.attn_v:full
+fn	MUL_MAT	Q4_K	2560	256	1				368640	fn.attn19.attn_v:card256
+fn	MUL_MAT	Q4_K	2560	256	4				368640	fn.attn19.attn_v:card256
+fn	MUL_MAT	Q4_K	2560	256	256				368640	fn.attn19.attn_v:card256
+fn	MUL_MAT	Q4_K	6144	2560	1				8847360	fn.attn19.attn_output:full
+fn	MUL_MAT	Q4_K	6144	2560	4				8847360	fn.attn19.attn_output:full
+fn	MUL_MAT	Q4_K	6144	2560	256				8847360	fn.attn19.attn_output:full
+fn	MUL_MAT	Q4_K	3072	2560	1				4423680	fn.attn19.attn_output:card3072
+fn	MUL_MAT	Q4_K	3072	2560	4				4423680	fn.attn19.attn_output:card3072
+fn	MUL_MAT	Q4_K	3072	2560	256				4423680	fn.attn19.attn_output:card3072
+fn	MUL_MAT	BF16	2560	512	1				2621440	fn.attn19.indexer.q_proj:full
+fn	MUL_MAT	BF16	2560	512	4				2621440	fn.attn19.indexer.q_proj:full
+fn	MUL_MAT	BF16	2560	512	256				2621440	fn.attn19.indexer.q_proj:full
+fn	MUL_MAT	BF16	2560	128	1				655360	fn.attn19.indexer.k_proj:full
+fn	MUL_MAT	BF16	2560	128	4				655360	fn.attn19.indexer.k_proj:full
+fn	MUL_MAT	BF16	2560	128	256				655360	fn.attn19.indexer.k_proj:full
+fn	MUL_MAT	Q4_0	640	2560	1				921600	fn.attn19.ffn_down_shexp:full
+fn	MUL_MAT	Q4_0	640	2560	4				921600	fn.attn19.ffn_down_shexp:full
+fn	MUL_MAT	Q4_0	640	2560	256				921600	fn.attn19.ffn_down_shexp:full
+q36	MUL_MAT	Q8_0	2048	8192	1				17825792	q36.gdn0.attn_qkv:full q36.attn3.attn_q:full
+q36	MUL_MAT	Q8_0	2048	8192	4				17825792	q36.gdn0.attn_qkv:full q36.attn3.attn_q:full
+q36	MUL_MAT	Q8_0	2048	8192	256				17825792	q36.gdn0.attn_qkv:full q36.attn3.attn_q:full
+q36	MUL_MAT	Q8_0	2048	1024	1				2228224	q36.gdn0.attn_qkv:card1024
+q36	MUL_MAT	Q8_0	2048	1024	4				2228224	q36.gdn0.attn_qkv:card1024
+q36	MUL_MAT	Q8_0	2048	1024	256				2228224	q36.gdn0.attn_qkv:card1024
+q36	MUL_MAT	Q8_0	2048	512	1				1114112	q36.gdn0.attn_qkv:card512 q36.gdn0.attn_gate:card512 q36.gdn0.ffn_gate_shexp:full q36.gdn0.ffn_up_shexp:full q36.attn3.attn_k:full q36.attn3.attn_v:full q36.attn3.ffn_gate_shexp:full q36.attn3.ffn_up_shexp:full
+q36	MUL_MAT	Q8_0	2048	512	4				1114112	q36.gdn0.attn_qkv:card512 q36.gdn0.attn_gate:card512 q36.gdn0.ffn_gate_shexp:full q36.gdn0.ffn_up_shexp:full q36.attn3.attn_k:full q36.attn3.attn_v:full q36.attn3.ffn_gate_shexp:full q36.attn3.ffn_up_shexp:full
+q36	MUL_MAT	Q8_0	2048	512	256				1114112	q36.gdn0.attn_qkv:card512 q36.gdn0.attn_gate:card512 q36.gdn0.ffn_gate_shexp:full q36.gdn0.ffn_up_shexp:full q36.attn3.attn_k:full q36.attn3.attn_v:full q36.attn3.ffn_gate_shexp:full q36.attn3.ffn_up_shexp:full
+q36	MUL_MAT	Q8_0	2048	4096	1				8912896	q36.gdn0.attn_gate:full q36.attn3.attn_q:card4096
+q36	MUL_MAT	Q8_0	2048	4096	4				8912896	q36.gdn0.attn_gate:full q36.attn3.attn_q:card4096
+q36	MUL_MAT	Q8_0	2048	4096	256				8912896	q36.gdn0.attn_gate:full q36.attn3.attn_q:card4096
+q36	MUL_MAT	Q8_0	2048	256	1				557056	q36.gdn0.attn_gate:card256 q36.attn3.attn_k:card256 q36.attn3.attn_v:card256
+q36	MUL_MAT	Q8_0	2048	256	4				557056	q36.gdn0.attn_gate:card256 q36.attn3.attn_k:card256 q36.attn3.attn_v:card256
+q36	MUL_MAT	Q8_0	2048	256	256				557056	q36.gdn0.attn_gate:card256 q36.attn3.attn_k:card256 q36.attn3.attn_v:card256
+q36	MUL_MAT	Q8_0	2048	32	1				69632	q36.gdn0.ssm_alpha:full q36.gdn0.ssm_beta:full
+q36	MUL_MAT	Q8_0	2048	32	4				69632	q36.gdn0.ssm_alpha:full q36.gdn0.ssm_beta:full
+q36	MUL_MAT	Q8_0	2048	32	256				69632	q36.gdn0.ssm_alpha:full q36.gdn0.ssm_beta:full
+q36	MUL_MAT	Q8_0	2048	4	1				8704	q36.gdn0.ssm_alpha:card4 q36.gdn0.ssm_beta:card4
+q36	MUL_MAT	Q8_0	2048	4	4				8704	q36.gdn0.ssm_alpha:card4 q36.gdn0.ssm_beta:card4
+q36	MUL_MAT	Q8_0	2048	4	256				8704	q36.gdn0.ssm_alpha:card4 q36.gdn0.ssm_beta:card4
+q36	MUL_MAT	Q8_0	2048	2	1				4352	q36.gdn0.ssm_alpha:card2 q36.gdn0.ssm_beta:card2
+q36	MUL_MAT	Q8_0	2048	2	4				4352	q36.gdn0.ssm_alpha:card2 q36.gdn0.ssm_beta:card2
+q36	MUL_MAT	Q8_0	2048	2	256				4352	q36.gdn0.ssm_alpha:card2 q36.gdn0.ssm_beta:card2
+q36	MUL_MAT	Q8_0	4096	2048	1				8912896	q36.gdn0.ssm_out:full q36.attn3.attn_output:full
+q36	MUL_MAT	Q8_0	4096	2048	4				8912896	q36.gdn0.ssm_out:full q36.attn3.attn_output:full
+q36	MUL_MAT	Q8_0	4096	2048	256				8912896	q36.gdn0.ssm_out:full q36.attn3.attn_output:full
+q36	MUL_MAT	Q8_0	512	2048	1				1114112	q36.gdn0.ssm_out:card512 q36.gdn0.ffn_down_shexp:full q36.attn3.ffn_down_shexp:full
+q36	MUL_MAT	Q8_0	512	2048	4				1114112	q36.gdn0.ssm_out:card512 q36.gdn0.ffn_down_shexp:full q36.attn3.ffn_down_shexp:full
+q36	MUL_MAT	Q8_0	512	2048	256				1114112	q36.gdn0.ssm_out:card512 q36.gdn0.ffn_down_shexp:full q36.attn3.ffn_down_shexp:full
+q36	MUL_MAT	Q8_0	256	2048	1				557056	q36.gdn0.ssm_out:card256
+q36	MUL_MAT	Q8_0	256	2048	4				557056	q36.gdn0.ssm_out:card256
+q36	MUL_MAT	Q8_0	256	2048	256				557056	q36.gdn0.ssm_out:card256
+q36	MUL_MAT	F32	2048	256	1				2097152	q36.gdn0.ffn_gate_inp:full q36.attn3.ffn_gate_inp:full
+q36	MUL_MAT	F32	2048	256	4				2097152	q36.gdn0.ffn_gate_inp:full q36.attn3.ffn_gate_inp:full
+q36	MUL_MAT	F32	2048	256	256				2097152	q36.gdn0.ffn_gate_inp:full q36.attn3.ffn_gate_inp:full
+q36	MUL_MAT	F32	2048	1	1				8192	q36.gdn0.ffn_gate_inp_shexp:full q36.attn3.ffn_gate_inp_shexp:full
+q36	MUL_MAT	F32	2048	1	4				8192	q36.gdn0.ffn_gate_inp_shexp:full q36.attn3.ffn_gate_inp_shexp:full
+q36	MUL_MAT	F32	2048	1	256				8192	q36.gdn0.ffn_gate_inp_shexp:full q36.attn3.ffn_gate_inp_shexp:full
+q36	MUL_MAT_ID	Q4_K	2048	512	1	256	8	1	150994944	q36.gdn0.ffn_gate_exps:full q36.gdn0.ffn_up_exps:full q36.attn3.ffn_gate_exps:full q36.attn3.ffn_up_exps:full
+q36	MUL_MAT_ID	Q4_K	2048	512	4	256	8	1	150994944	q36.gdn0.ffn_gate_exps:full q36.gdn0.ffn_up_exps:full q36.attn3.ffn_gate_exps:full q36.attn3.ffn_up_exps:full
+q36	MUL_MAT_ID	Q4_K	2048	512	256	256	8	1	150994944	q36.gdn0.ffn_gate_exps:full q36.gdn0.ffn_up_exps:full q36.attn3.ffn_gate_exps:full q36.attn3.ffn_up_exps:full
+q36	MUL_MAT_ID	Q4_K	2048	256	1	256	8	1	75497472	q36.gdn0.ffn_gate_exps:card256 q36.gdn0.ffn_up_exps:card256 q36.attn3.ffn_gate_exps:card256 q36.attn3.ffn_up_exps:card256
+q36	MUL_MAT_ID	Q4_K	2048	256	4	256	8	1	75497472	q36.gdn0.ffn_gate_exps:card256 q36.gdn0.ffn_up_exps:card256 q36.attn3.ffn_gate_exps:card256 q36.attn3.ffn_up_exps:card256
+q36	MUL_MAT_ID	Q4_K	2048	256	256	256	8	1	75497472	q36.gdn0.ffn_gate_exps:card256 q36.gdn0.ffn_up_exps:card256 q36.attn3.ffn_gate_exps:card256 q36.attn3.ffn_up_exps:card256
+q36	MUL_MAT_ID	Q4_K	512	2048	1	256	8	0	150994944	q36.gdn0.ffn_down_exps:full q36.attn3.ffn_down_exps:full
+q36	MUL_MAT_ID	Q4_K	512	2048	4	256	8	0	150994944	q36.gdn0.ffn_down_exps:full q36.attn3.ffn_down_exps:full
+q36	MUL_MAT_ID	Q4_K	512	2048	256	256	8	0	150994944	q36.gdn0.ffn_down_exps:full q36.attn3.ffn_down_exps:full
+q36	MUL_MAT_ID	Q4_K	256	2048	1	256	8	0	75497472	q36.gdn0.ffn_down_exps:card256 q36.attn3.ffn_down_exps:card256
+q36	MUL_MAT_ID	Q4_K	256	2048	4	256	8	0	75497472	q36.gdn0.ffn_down_exps:card256 q36.attn3.ffn_down_exps:card256
+q36	MUL_MAT_ID	Q4_K	256	2048	256	256	8	0	75497472	q36.gdn0.ffn_down_exps:card256 q36.attn3.ffn_down_exps:card256
+q36	MUL_MAT	Q8_0	2048	2048	1				4456448	q36.attn3.attn_output:card2048
+q36	MUL_MAT	Q8_0	2048	2048	4				4456448	q36.attn3.attn_output:card2048
+q36	MUL_MAT	Q8_0	2048	2048	256				4456448	q36.attn3.attn_output:card2048
