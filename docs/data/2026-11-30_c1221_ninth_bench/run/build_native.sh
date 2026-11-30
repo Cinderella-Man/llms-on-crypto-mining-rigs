@@ -3,7 +3,7 @@
 # check tools left out with CHECK_TOOLS=0) at the lowest CPU priority, safe to run detached: the log goes to
 # $OUT/$TAG.log, then "<exit code> <seconds>" to $OUT/$TAG.exit (the done marker) and the tarball's md5 and size to
 # $OUT/$TAG.md5. CUDA architecture 61 (the script's), as in the rigs' tarballs: sm_61 code for the P106 plus its
-# compute-6.1 PTX, which a newer card runs with CUDA_FORCE_PTX_JIT=1 for the eval check.
+# compute-6.1 PTX, which the driver compiles for a newer card in the eval check (run/eval_check.sh).
 #
 #   SCRIPT=<build_llamacpp_docker.sh> WORK=<folder> OUT=<log folder> TAG=<name> HF_UI_VERSION=b<N> \
 #       [CUDA_HOME=<CUDA 12.x>] [JOBS=8] bash build_native.sh fork/pascal-p106-v5-ninth-bench

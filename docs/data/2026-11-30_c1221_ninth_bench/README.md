@@ -92,10 +92,15 @@ preset's prompt micro-batch); products of a model's two layers that have the sam
   68,067,913 B, md5 `285942ad6ff11ae62310450ee68106c4`.
 - **Smoke on the CPU:** two cases in perf mode on the build machine's CPU (a 4-row `MUL_MAT` with 512 copies, an
   expert `MUL_MAT_ID` with 8) ran; their times were not kept.
-- **Eval check on the V100** ([run/eval_check.sh](run/eval_check.sh), the 144 cases against the CPU through the
-  compute-6.1 PTX, `CUDA_FORCE_PTX_JIT=1`, the fork's default kernels and the Pascal ones): **not run yet**. On
-  2026-11-30 the build machine's NVIDIA driver was not loaded (a kernel update without its module), so the check waits
-  for the card; the build itself needs no GPU.
+- **Eval check on the V100** ([run/eval_check.sh](run/eval_check.sh), 2026-11-30 15:15–15:19): the 144 cases on a
+  V100 against the CPU, the card running the build's compute-6.1 PTX (the build holds no code for the V100's own
+  architecture, so the driver compiles the PTX, and the host takes the P106's kernel tables). **144 of 144 pass in
+  both arms:** the fork's default kernels for that card, and the Pascal kernels on any card
+  (`GGML_CUDA_MMVQ_PASCAL=2`) with the v5 Flash-Next preset's kernel switches, the 1- and 4-token kernels a P106 takes.
+  The expert products take MMQ at every size, as on a P106; the 29 dense quantized products at 256 tokens went to
+  cuBLAS on the V100 (a card with FP16 tensor cores gets them from 64 tokens up), where a P106 runs MMQ, so those 29
+  were checked through another kernel than the one the rig times. `CUDA_FORCE_PTX_JIT=1` is not used: it also asks
+  cuBLAS for PTX that cuBLAS does not ship, and `cublasCreate` then fails.
 
 ## The rig run (part a, row R253)
 
