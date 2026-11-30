@@ -4,8 +4,9 @@ What this measures: how long Qwen3.8-Flash-Next's hand-offs between cards take o
 goes, and whether any software path moves them faster than the v5 preset does. Everything here runs at stock clocks
 with the PCIe links as the board trains them (no overclocking, no link-speed change). Registry rows
 [Q1942](../../../quants/experiments.md) (the bytes lane), [Q682](../../../quants/experiments.md) (the mailbox),
-[Q1943](../../../quants/experiments.md) (the staged ring's settings), [Q1941](../../../quants/experiments.md) (the host
-writing into a card's video memory) and [Q752](../../../quants/experiments.md) (stream memory operations). Background:
+[Q1943](../../../quants/experiments.md) (the staged ring's settings), [Q1945](../../../quants/experiments.md) (the
+mailbox's settings), [Q1941](../../../quants/experiments.md) (the host writing into a card's video memory) and
+[Q752](../../../quants/experiments.md) (stream memory operations). Background:
 [card hops](../../research/notes/card_hops_x1.md) and [the DIY interconnect note](../../research/notes/diy_card_interconnect.md).
 
 ## The problem, for a reader new to this rig
@@ -42,6 +43,7 @@ and classes every setting against the control: gain, negligible or loss.
 | `timing` | next free | on the hop-paths build: `q8` the preset, timing off; `q8t` the preset with `GGML_CUDA_HOP_TIMING=1`; `f32t` F32 hops with timing; `mbdt` the decode mailbox with timing | each hop's time in the engine per path and size class, and whether the host or the card waits (`q8` against `q8t` is the stamps' own cost) |
 | `wc` | next free | on the hop-paths build: `q8` the preset; `wcr` the staged ring's slots write-combined (`GGML_CUDA_HOP_WC=1`); `mbd` the decode mailbox; `mbdw` the same with its slots write-combined (`GGML_CUDA_HOP_WC=2`) | whether write-combined host buffers move a hop faster |
 | `nccl` | next free | on the hop-paths build linked with NCCL: `q8` the preset; `ncd` NCCL for hops up to 64 KiB (`GGML_CUDA_HOP_NCCL=1 GGML_CUDA_HOP_NCCL_MAX_KB=64`); `nca` NCCL for every hop; `mbd` the decode mailbox | whether NCCL's shared host memory transport moves a hop faster than the staged ring or the mailbox |
+| `mbset` | 2 (2026-11-30) | `mbd` the decode mailbox at its defaults (8 chunks a hop, polls at most 4 µs apart); `k4`, `k16` 4 and 16 chunks a hop (`GGML_CUDA_HOP_MAILBOX_CHUNKS`); `p1`, `p16` polls at most 1 and 16 µs apart (`GGML_CUDA_HOP_MAILBOX_POLL_US`); every arm on the preset with its ring in 4 chunks | the mailbox's own settings on the release line |
 
 The mailbox (`GGML_CUDA_HOP_MAILBOX`, Q682) puts one kernel on each card: the sender streams the bytes into a ring of
 pinned host memory mapped into both cards and sets a sequence flag after each chunk; the receiver polls the flag and
@@ -97,6 +99,50 @@ clear loss.** Every value is one load; build `eee615cdb`, the v5 preset, stock c
   (`mbaa`, 126.94 against 118.58).
 - **Health:** nine loads, none stopped by the RAM watchdog; draft acceptance identical in every arm at every depth (the
   hops copy the same bytes).
+
+### The mailbox's settings (rig 2, 2026-11-30, 13:57–15:26)
+
+**The mailbox's defaults stay (8 chunks a hop, polls at most 4 µs apart): no setting tried was faster beyond the
+spread at more than one depth, and 16 chunks a hop were slower.** Lane `mbset` (registry Q1945): every arm is the
+mailbox for hops up to 64 KiB, the control (`mbd`) at its defaults and each other arm with one setting changed, on top
+of the v5 preset with its staged ring in 4 chunks (`GGML_CUDA_HOP_CHUNKS=4`, at this repository's commit `848f43be`).
+Every value is one load; build `eee615cdb`, stock clocks, eleven loads (a warm-up, then each arm twice, the second
+round in reverse order).
+
+- **Decode step on the repeated request (pass 2), ms:** 4 chunks a hop (`k4`, `GGML_CUDA_HOP_MAILBOX_CHUNKS=4`)
+  98.33 and 98.38 at depth 0 against the defaults' 98.36 and 98.64 (−0.15, negligible), 108.46 and 108.39 at 8,192
+  against 108.57 and 108.80 (−0.26, gain), 115.47 and 114.40 at 32,768 against 114.32 and 114.43 (+0.56, negligible:
+  `k4a` was slow there). 16 chunks a hop (`k16`) 98.68 and 98.63 (+0.15, negligible), 108.87 and 108.96 (+0.23,
+  loss), 114.74 and 114.65 (+0.32, loss). Polls at most 1 µs apart (`p1`, `GGML_CUDA_HOP_MAILBOX_POLL_US=1`) 98.42
+  and 98.32 (−0.13, negligible), 108.81 and 108.61 (+0.02, negligible), 114.57 and 114.52 (+0.17, loss). At most
+  16 µs apart (`p16`) 98.42 and 98.50 (−0.05), 108.71 and 108.78 (+0.06), 114.79 and 114.41 (+0.22), all negligible.
+- **Decode step on the first request at each depth (pass 1), ms:** the defaults 103.09 and 103.13, 111.99 and 111.88,
+  118.67 and 118.53. `k4` 103.17 and 102.95, 112.01 and 111.56, 118.71 and 122.93 (`k4b` slow), negligible at each
+  depth; `k16` 103.54 and 103.42 (+0.37, loss), 111.85 and 111.91 (negligible), 118.69 and 118.86 (+0.18, loss);
+  `p1` 103.37 and 103.07, 111.97 and 111.57, 118.17 and 118.60, negligible at each depth; `p16` 103.31 and 103.25
+  (+0.17, loss), 111.42 and 111.70 (−0.37, gain), 118.52 and 118.40 (negligible).
+- **Prompt reading, tok/s:** 8,192 tokens at 214.6 and 217.3 with the defaults; `k4` 215.0 and 216.0 (−0.2 %), `k16`
+  212.7 and 214.1 (−1.2 %), `p1` 214.0 and 217.4 (−0.1 %), `p16` 216.7 and 214.6 (−0.1 %). The 24,836 new tokens at
+  depth 32,768 at 187.0 and 184.2 with the defaults; `k4` 183.3 and 186.7 (−0.3 %), `k16` 187.2 and 183.8 (−0.1 %),
+  `p1` 187.9 and 184.4 (+0.3 %), `p16` 184.4 and 187.4 (+0.2 %). All negligible: these hops (2,785,280 B in the
+  256-token micro-batches) go through the staged ring in every arm. The 64-token prompt at depth 0, one micro-batch
+  (696,320 B a hop, through the staged ring too), read at 51.4 and 52.2 with the defaults; `k4` 51.8 and 51.0 (−0.8 %,
+  negligible), `k16` 50.3 and 51.1 (−2.1 %), `p1` 50.2 and 50.7 (−2.7 %), `p16` 50.3 and 50.7 (−2.5 %), losses by
+  the spread rule on a read that takes 1.25 s at 51.4 tok/s.
+- **Generation over all depths, tok/s:** the defaults 26.11 and 26.10; `k4` 26.07 and 25.97 (−0.3 %, negligible),
+  `k16` 26.05 and 26.05 (−0.2 %, loss), `p1` 26.10 and 26.12 (+0.0 %, negligible), `p16` 26.10 and 26.11 (+0.0 %,
+  negligible).
+- **Slow requests, in every arm the control included:** the sampler request at 32,768 took 128.3 ms a step in
+  `mbda`, 129.2 in `k4b`, 128.6 in `k16a` and 127.3 in `p1a`, against 118.4 in `mbdb`, 118.9 in `k4a`, 118.9 in
+  `k16b`, 118.7 in `p1b`, 118.4 in `p16a` and 118.4 in `p16b`; `p16b`'s sampler request at 8,192 took 125.8 against
+  114.5 in `p16a`.
+- **Classes against the defaults:** `k4` negligible (a gain at 8,192 only), `k16` loss, `p1` negligible (one loss,
+  +0.17 ms at 32,768 on pass 2, where pass 1 was within the spread), `p16` negligible. A one-token hop is 1,360 B a
+  chunk at the default 8 chunks, 2,720 B at 4 and 680 B at 16; the poll pause between 1 and 16 µs moves no decode
+  step on the repeated request by more than 0.22 ms. The threads of each kernel (128 and 512, default 256) are
+  Q1945's second run.
+- **Health:** eleven loads, all valid, none stopped by the RAM watchdog; draft acceptance identical and the greedy
+  replies the same in every arm at every depth; no graph reallocation.
 
 ### The bytes lane (rig 1, 13:55–15:20)
 
@@ -433,7 +479,7 @@ Pending: tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with
 
 | File | What |
 |---|---|
-| [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`, `nccl`) on top of `bench/deep_lane/remote.sh` |
+| [run/hops.sh](run/hops.sh) | the lanes (`LANE=bytes`, `mailbox`, `ring`, `timing`, `wc`, `nccl`, `mbset`) on top of `bench/deep_lane/remote.sh` |
 | [run/hop_paths.sh](run/hop_paths.sh) | the standalone checks (`vram_write`, `memops_check`) and C140's hop bench (`megakernel_p106 --hop`) on an idle rig, ~15 minutes |
 | [run/tensor_bench.sh](run/tensor_bench.sh) | tensor split against layer split on the rig with `llama-bench`, the all-reduce through NCCL and without |
 | [mailbox/table.md](mailbox/table.md), [mailbox/classes.tsv](mailbox/classes.tsv) | the mailbox lane's tables: every load's generation, step, prompt reading and draft figures by depth, and each arm's class against the preset |
@@ -447,6 +493,7 @@ Pending: tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with
 | [run/hop_timing_table.py](run/hop_timing_table.py) | per-boundary hop medians from `GGML_CUDA_HOP_TIMING_FILE` CSVs |
 | [timing2/](timing2/) | the timing lane's second run: `table.md`, `classes.tsv`, `hops_by_boundary.md` and every timed hop (`hoptiming-<arm>-<pid>.csv.gz`: src, dst, bytes, path, host_ns, src_done_ns, dst_go_ns) |
 | [wc/table.md](wc/table.md), [wc/classes.tsv](wc/classes.tsv) | the write-combined lane's tables |
+| [mbset/table.md](mbset/table.md), [mbset/classes.tsv](mbset/classes.tsv) | the mailbox's settings (2026-11-30), each arm's class against the mailbox at its defaults |
 | [agent-c4/](agent-c4/) | the coding-agent check of four chunks a hop: `agent.tsv` (one row a run), `classes.tsv` (each measure's class against the preset), `compare.md`, `gonogo.md`, `report_table.md` |
 | [nccl2/table.md](nccl2/table.md), [nccl2/classes.tsv](nccl2/classes.tsv) | the NCCL lane's second run (NCCL carrying the hops) |
 | [allreduce2/allreduce.md](allreduce2/allreduce.md), [allreduce2/allreduce.csv](allreduce2/allreduce.csv) | NCCL's latency settings, each one change from the plain all-reduce |
@@ -464,6 +511,8 @@ RIG=<rig> LANE=bytes BIN=<llama-server on the rig> MODEL=<first shard on the rig
   TEXT_LOCAL=<recorded agent text, proxy.jsonl.bodies.gz> STEP=dry bash docs/data/2026-11-28_hop_speedup/run/hops.sh
 # then STEP=start, STEP=wait, and STEP=collect OUT=<folder>; the same with LANE=mailbox or LANE=ring
 python3 -I bench/deep_lane/deep_table.py <OUT> --control q8
+# LANE=mbset's control is its first arm, the mailbox at its defaults
+python3 -I bench/deep_lane/deep_table.py <OUT> --control mbd
 # tensor split against layer split, llama-bench of a build linked with NCCL (fork pascal-p106-v5-tp-drmshare)
 RIG=<rig> BENCH_BIN=<local llama-bench> MODEL=<first shard on the rig> OUT=<folder> \
   bash docs/data/2026-11-28_hop_speedup/run/tensor_bench.sh
