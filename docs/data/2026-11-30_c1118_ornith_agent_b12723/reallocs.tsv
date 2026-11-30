@@ -1,0 +1,11 @@
+log	prompt_tokens	requests	prompt_s	reallocs_same	reallocs_changed	requests_with_realloc	graphs_reused
+o5new	0-511	39	116.0	0	0	0	396006
+o5new	512-1023	11	90.1	0	0	0	106595
+o5new	1024-1999	10	96.6	0	0	0	55788
+o5new	2000+	3	51.9	0	0	0	36863
+o5new	all	63	354.7	0	0	0	595252
+o5ref	0-511	41	138.3	0	0	0	530179
+o5ref	512-1023	10	81.3	0	0	0	134228
+o5ref	1024-1999	11	105.9	0	0	0	74200
+o5ref	2000+	3	52.4	0	0	0	41452
+o5ref	all	65	377.8	0	0	0	780059

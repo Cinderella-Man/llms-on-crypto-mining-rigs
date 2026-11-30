@@ -44,3 +44,37 @@ if [ ${#ARMS[@]} -ge 2 ]; then
   py $D/run/class.py "$T/agent.tsv" "$T/work.tsv" "$T/decode.md" docs/data/2026-11-25_c1102_kdp_agent \
     "${ARMS[0]}" "${ARMS[1]}" > "$T/class.tsv"
 fi
+# the tasks that ran to a cap (12 minutes or the turn cap) in any run here, and the same tables and class without them
+# (C912's and row 12d's second view; added after the runs, the gate stays the class over all 12 tasks)
+py - "${ARMS[@]/#/$D/agent/}" > "$T/capped.tsv" <<'PY'
+import csv, sys
+print("run\ttask\tcap\twall_s\tturns\tpassed")
+for d in sys.argv[1:]:
+    for a in csv.DictReader(open(f"{d}/attempts.csv")):
+        if a["runaway_kind"] in ("time", "turns"):
+            print(f"{a['file']}\t{a['task_id']}\t{a['runaway_kind']}\t{a['wall_s']}\t{a['turns']}\t{a['pass']}")
+PY
+CAPPED=$(tail -n +2 "$T/capped.tsv" | cut -f 2 | sort -u | paste -sd,)
+rm -f "$T"/agent_nocap.tsv "$T"/work_nocap.* "$T"/decode_nocap.md "$T"/class_nocap.tsv
+if [ -n "$CAPPED" ] && [ ${#ARMS[@]} -ge 2 ]; then
+  SKIP_TASKS=$CAPPED OUT_TAG=_nocap py bench/agent_check/agent_tables.py "$T" v3ka "${ARMS[@]}" \
+    > "$T/agent_tables_nocap.out" 2>&1
+  nc=()
+  for a in "${ARMS[@]}"; do
+    mkdir -p "$T/nocap/$a"
+    CAPPED=$CAPPED py - "$D/agent/$a/turns.csv" "$T/nocap/$a/turns.csv" <<'PY'
+import csv, os, sys
+skip = set(os.environ["CAPPED"].split(","))
+rows = list(csv.DictReader(open(sys.argv[1])))
+with open(sys.argv[2], "w", newline="") as fh:
+    w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows(r for r in rows if r["task_id"] not in skip)
+PY
+    nc+=("$a=$T/nocap/$a/turns.csv")
+  done
+  py bench/agent_check/report.py work "${nc[@]}" --tsv "$T/work_nocap.tsv" > "$T/work_nocap.md"
+  py $C854/run/decode_by_context.py "${nc[@]}" > "$T/decode_nocap.md"
+  py $D/run/class.py "$T/agent_nocap.tsv" "$T/work_nocap.tsv" "$T/decode_nocap.md" docs/data/2026-11-25_c1102_kdp_agent \
+    "${ARMS[0]}" "${ARMS[1]}" > "$T/class_nocap.tsv"
+fi
