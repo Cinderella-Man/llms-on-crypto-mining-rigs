@@ -53,6 +53,12 @@ One run of the candidate cannot tell the engine from the host's state. The next 
 [Q1975](../../../quants/experiments.md): the decode step on both builds with repeats, the loads alternated on one
 boot.
 
+**That check ran the same evening and passes the gate on the step**
+([2026-11-30_r257_b12723_step](../2026-11-30_r257_b12723_step/README.md)): on the deep lane, with the two builds
+alternated on this boot, the step over every greedy decode request took 107.42 and 107.01 ms on the candidate
+against 107.19 and 107.76 on `eee615cdb` (negligible), the candidate swapped no more (at most 51 and 52 MiB
+against 38 and 340), and the one load that swapped had that run's two slowest requests.
+
 ## The runs
 
 Each value is one run. `mbdnew` is the candidate; `mbd` and `mbd2` are the control. `pre` and `pre2` ran on the
