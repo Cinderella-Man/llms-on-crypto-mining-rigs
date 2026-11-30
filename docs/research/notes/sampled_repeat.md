@@ -10,7 +10,7 @@ always compare the same text.
 This note is the reading half of registry row [Q1937](../../../quants/experiments.md): the fork at
 [`eee615cdb`](https://github.com/Cinderella-Man/miner-llama/tree/eee615cdb) (R245's build) read for everything in a
 sampled request with the MTP draft that can depend on timing or on state left by an earlier request. Nothing was built
-or run. The rig replay that tests the candidates is R258 (below).
+or run. The rig replay that tests the candidates is R258 (below; its result in "The replay's result").
 
 **Result of the reading:** the random draws are seeded afresh by every request, and every earlier request of the two
 loads was the same, so the parting needs something that varies from run to run. One such mechanism is in this build
@@ -147,3 +147,34 @@ first sampled request at 3,328 tokens is R245's parting one, whose reply was `8b
   - numbers and ties equal and a reply still parts: the draws differ after all, against this reading;
   - nothing parts and no step differs: R245's parting did not recur in 4 loads with 6 sampled requests each. The
     tie count then says how often candidate 1 could strike.
+
+## The replay's result (R258, 2026-11-30)
+
+Rig 1 at stock clocks, 20:08–20:36, four loads `ca ta sa cb`
+([data](../../data/2026-11-30_r258_sampled_replay/README.md)). The prompts were R245's (all three md5s above).
+
+- **Nothing parted, and nothing varied.** Every reply was the same in all four loads; the parting request wrote
+  `8b620a4c`, as five of R245's six loads on these kernels did. The four step dumps are the same apart from the
+  server's start time: 550 verify steps each, the same drafts, tokens and probabilities to 1e-5, greedy and sampled.
+  So no arm had anything to stop, and the run cannot rank the three candidates against each other. By the verdict
+  rules above it is the last case: the parting did not recur in 4 loads, here with 2 sampled requests each.
+- **R245's parting token had no tie.** The step that wrote token 19 drafted ` a` with the draft's probability 0.62363
+  and the target's 0.70404 (0.709 after top-p), so the target kept it for certain. `r49a`'s ` broken` had 0.36811 and
+  0.28876. For `r49a` to take it, its draft drew ` broken` or a probability there differed far beyond rounding; two
+  equal logits swapping places (candidate 1) cannot do that here, because both chains sort their candidates by logit
+  on the host and these two logits are far apart. `GGML_CUDA_TOP_K_SORT=1` would not have prevented this parting, so
+  no preset change follows.
+- **Ties are rare and small.** Among the target's 8 most probable tokens, 4 of 1,557 output rows have two probabilities
+  equal to 1e-5 at 0.001 or more, none at 0.01 or more, and in no row is the token taken one of an equal pair; among
+  the draft's candidates 5 of 1,645 positions have an equal pair at 0.01 or more. Candidate 1 can strike, but seldom.
+- **The design's four extra rounds did not run.** `bench/deep_lane/deep_client.py` keeps each depth once (it sorts the
+  depths as a set), so each load sent R245's 8 requests up to and including the parting one. The comparison between
+  loads ran in full; the one within a load (candidate 3 against 2) did not.
+- **A fourth candidate.** R245 ran on the other rig with its tuned clock profile; this replay ran at stock. A rare wrong
+  result from an overclocked card would differ between loads and within one, at random, and would show in a dump as
+  one step whose numbers differ. At that request the parting is rare (1 of R245's 6 loads, none of these 4), so a
+  replay under R245's conditions needs more loads: R260 (rig row, Q1937) repeats this run's control on R245's rig with
+  its clock profile, about eight loads with the dump on.
+
+**For checks now:** in four loads of one setting every sampled reply, draft and probability repeated, so a lane's
+sampled figures and an agent check's turns compared the same text. R245's parting stays rare and unexplained.

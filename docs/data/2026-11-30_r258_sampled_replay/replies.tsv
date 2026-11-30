@@ -1,0 +1,33 @@
+k	kind	pass	depth	round	load	prompt_md5	ids_md5	first_diff_vs_control	draft	group
+0	warmup	0	0		ca	84a46669	2d6b7b9e		15/42	a
+0	warmup	0	0		ta	84a46669	2d6b7b9e		15/42	a
+0	warmup	0	0		sa	84a46669	2d6b7b9e		15/42	a
+0	warmup	0	0		cb	84a46669	2d6b7b9e		15/42	a
+1	decode	1	0	0	ca	5ffc9d08	2aadc9cf		147/321	a
+1	decode	1	0	0	ta	5ffc9d08	2aadc9cf		147/321	a
+1	decode	1	0	0	sa	5ffc9d08	2aadc9cf		147/321	a
+1	decode	1	0	0	cb	5ffc9d08	2aadc9cf		147/321	a
+2	decode	2	0	0	ca	5ffc9d08	2aadc9cf		148/318	a
+2	decode	2	0	0	ta	5ffc9d08	2aadc9cf		148/318	a
+2	decode	2	0	0	sa	5ffc9d08	2aadc9cf		148/318	a
+2	decode	2	0	0	cb	5ffc9d08	2aadc9cf		148/318	a
+3	sample	s	0	0	ca	5ffc9d08	1f333fb2		159/285	a
+3	sample	s	0	0	ta	5ffc9d08	1f333fb2		159/285	a
+3	sample	s	0	0	sa	5ffc9d08	1f333fb2		159/285	a
+3	sample	s	0	0	cb	5ffc9d08	1f333fb2		159/285	a
+4	prime	0	3328	1	ca	7d5c1ea6	c034e8cd		0/0	a
+4	prime	0	3328	1	ta	7d5c1ea6	c034e8cd		0/0	a
+4	prime	0	3328	1	sa	7d5c1ea6	c034e8cd		0/0	a
+4	prime	0	3328	1	cb	7d5c1ea6	c034e8cd		0/0	a
+5	decode	1	3328	1	ca	a371e296	8d3487ea		180/224	a
+5	decode	1	3328	1	ta	a371e296	8d3487ea		180/224	a
+5	decode	1	3328	1	sa	a371e296	8d3487ea		180/224	a
+5	decode	1	3328	1	cb	a371e296	8d3487ea		180/224	a
+6	decode	2	3328	1	ca	a371e296	8d3487ea		181/221	a
+6	decode	2	3328	1	ta	a371e296	8d3487ea		181/221	a
+6	decode	2	3328	1	sa	a371e296	8d3487ea		181/221	a
+6	decode	2	3328	1	cb	a371e296	8d3487ea		181/221	a
+7	sample	s	3328	1	ca	a371e296	8b620a4c		177/233	a
+7	sample	s	3328	1	ta	a371e296	8b620a4c		177/233	a
+7	sample	s	3328	1	sa	a371e296	8b620a4c		177/233	a
+7	sample	s	3328	1	cb	a371e296	8b620a4c		177/233	a

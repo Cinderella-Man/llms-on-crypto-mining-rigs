@@ -111,7 +111,8 @@ every load, and both class rules (against the larger spread, and against the con
     difference. Every greedy reply and every prime repeated. Code row C1196 ([Q1937](../../../quants/experiments.md))
     read the fork for the cause ([sampled_repeat.md](../../research/notes/sampled_repeat.md)): it ranks the card's
     top-k order at an exact tie first, a race in an overlapped step second, and card memory read before it is written
-    third; the rig replay R258 tells them apart.
+    third. The rig replay R258 ([data](../2026-11-30_r258_sampled_replay/README.md)) did not part in four loads, every
+    step repeated, and the parting token had no tie, so the top-k order did not cause it.
 - **Prompt reading** ([table.md](table.md)): negligible except two figures on calls that no arm changes (prompt calls
   hold 64 tokens or more and follow `_PROMPT_MIN_RATIO`): 0.42 at depth 0 (above) and 0.45's prime at 3,840 tokens,
   181.0 and 181.4 tok/s against 184.1 and 182.7 (−1.2 %), the primes' known scatter between loads (R69, R175, C1175,

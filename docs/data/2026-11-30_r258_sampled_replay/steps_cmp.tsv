@@ -1,0 +1,22 @@
+loads	pair	temp	n_prompt	steps_a	steps_b	paired	compared	part_pos	first_num	num_fields	first_tok	order	n_num	max_dp
+ca|cb	0:warmup/0/0	0	64	15	15	15	15					0	0	0
+ca|cb	1:decode/1/0	0	64	107	107	107	107					0	0	0
+ca|cb	2:decode/2/0	0	64	106	106	106	106					0	0	0
+ca|cb	3:sample/s/0	1	64	95	95	95	95					0	0	0
+ca|cb	4:decode/1/3328	0	3328	75	75	75	75					0	0	0
+ca|cb	5:decode/2/3328	0	3328	74	74	74	74					0	0	0
+ca|cb	6:sample/s/3328	1	3328	78	78	78	78					0	0	0
+ca|ta	0:warmup/0/0	0	64	15	15	15	15					0	0	0
+ca|ta	1:decode/1/0	0	64	107	107	107	107					0	0	0
+ca|ta	2:decode/2/0	0	64	106	106	106	106					0	0	0
+ca|ta	3:sample/s/0	1	64	95	95	95	95					0	0	0
+ca|ta	4:decode/1/3328	0	3328	75	75	75	75					0	0	0
+ca|ta	5:decode/2/3328	0	3328	74	74	74	74					0	0	0
+ca|ta	6:sample/s/3328	1	3328	78	78	78	78					0	0	0
+ca|sa	0:warmup/0/0	0	64	15	15	15	15					0	0	0
+ca|sa	1:decode/1/0	0	64	107	107	107	107					0	0	0
+ca|sa	2:decode/2/0	0	64	106	106	106	106					0	0	0
+ca|sa	3:sample/s/0	1	64	95	95	95	95					0	0	0
+ca|sa	4:decode/1/3328	0	3328	75	75	75	75					0	0	0
+ca|sa	5:decode/2/3328	0	3328	74	74	74	74					0	0	0
+ca|sa	6:sample/s/3328	1	3328	78	78	78	78					0	0	0
