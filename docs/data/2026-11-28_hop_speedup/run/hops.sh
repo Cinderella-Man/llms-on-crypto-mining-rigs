@@ -6,8 +6,8 @@
 # values a token) to the next card through host memory, eight hops a pass: the preset casts it to Q8_0 at each card
 # boundary (LLAMA_HOP_CAST=q8_0, 10,880 B a token) and sends it through a pinned host ring (GGML_CUDA_HOP_STAGED=1).
 # Lanes, each on one rig and boot, loads alternating, the second round in reverse order (Q1253); LANE=ring (the staged
-# ring's chunk count and slot size), timing, wc, nccl and mbset (the mailbox's chunks and poll pause) are described at
-# their arms below:
+# ring's chunk count and slot size), timing, wc, nccl, mbset (the mailbox's chunks and poll pause) and mbthr (its threads
+# a kernel) are described at their arms below:
 #   LANE=bytes   how a hop's cost scales with its bytes, which decides what a faster link (Gen2, Q994) can give:
 #                q8   the preset (control): Q8_0 hops through the staged ring, 10,880 B a token
 #                f16  F16 hops through the staged ring, 20,480 B a token (KLD passed, Q231)
@@ -31,10 +31,10 @@
 # Env: RIG (the rig's ssh alias), WORK (the run folder on the rig), BIN (the build's llama-server on the rig), MODEL
 # (the model's first shard on the rig; the other shards beside it), MODEL_DRAFT (the MTP draft on the rig), TEXT_LOCAL
 # (the recorded agent text here, as R245), PRESET (default release/flash-next-v5/settings.env), OUT (here, for collect),
-# LANE (bytes, mailbox, ring, timing, wc, nccl or mbset). STEP: dry, start, wait, status, collect, stop (as R245's run/r245.sh).
+# LANE (bytes, mailbox, ring, timing, wc, nccl, mbset or mbthr). STEP: dry, start, wait, status, collect, stop (as R245's run/r245.sh).
 set -uo pipefail
 : "${RIG:?RIG=<ssh alias of the rig>}"
-: "${LANE:?LANE=bytes|mailbox|ring|timing|wc|nccl|mbset}"
+: "${LANE:?LANE=bytes|mailbox|ring|timing|wc|nccl|mbset|mbthr}"
 export RIG WORK=${WORK:-/tmp/hops-$LANE}
 [ -n "${DRY:-}" ] && export DRY
 L=bench/deep_lane/remote.sh
@@ -121,7 +121,21 @@ common() {
       ARM_ENV_mbd="$D" ARM_ENV_k4="$D ${MB}_CHUNKS=4" ARM_ENV_k16="$D ${MB}_CHUNKS=16" \
       ARM_ENV_p1="$D ${MB}_POLL_US=1" ARM_ENV_p16="$D ${MB}_POLL_US=16" \
       LOADS="warm:mbd mbda:mbd k4a:k4 k16a:k16 p1a:p1 p16a:p16 p16b:p16 p1b:p1 k16b:k16 k4b:k4 mbdb:mbd" ;;
-  *) echo "LANE=bytes|mailbox|ring|timing|wc|nccl|mbset"; exit 1 ;;
+  mbthr)
+    # the mailbox's threads a kernel (Q1945, C1204, after mbset kept its chunks and poll pause at their defaults): each
+    # side of a hop is one block, the sending kernel copying a chunk into its ring slot 16 B a thread, the receiving one
+    # copying every chunk already in the ring out of it. At 8 chunks a one-token Q8_0 hop (10,880 B) is 85 such copies a
+    # chunk, one pass at 128 threads or more; a four-token verify hop (43,520 B) is 340 a chunk, three passes at 128
+    # threads, two at 256 and one at 512. The preset stays under every arm (prompt micro-batches through its staged ring
+    # in 4 chunks, GGML_CUDA_HOP_CHUNKS=4)
+    #            mbd   the mailbox for hops up to 64 KiB at its defaults, 256 threads a kernel (control)
+    #            t128  128 threads a kernel: GGML_CUDA_HOP_MAILBOX_THREADS=128
+    #            t512  512 threads a kernel: GGML_CUDA_HOP_MAILBOX_THREADS=512
+    D="$MB=1 ${MB}_MAX_KB=64"
+    export ENV_DROP="" ARMS="mbd t128 t512" \
+      ARM_ENV_mbd="$D" ARM_ENV_t128="$D ${MB}_THREADS=128" ARM_ENV_t512="$D ${MB}_THREADS=512" \
+      LOADS="warm:mbd mbda:mbd t128a:t128 t512a:t512 t512b:t512 t128b:t128 mbdb:mbd" ;;
+  *) echo "LANE=bytes|mailbox|ring|timing|wc|nccl|mbset|mbthr"; exit 1 ;;
   esac
 }
 case ${STEP:-start} in
