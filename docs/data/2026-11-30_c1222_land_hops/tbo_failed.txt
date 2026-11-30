@@ -1,0 +1,11 @@
+== base, arm default ==
+CPY(type_src=f32,type_dst=q5_1,ne_src=[2560,4,512,1],permute_src=[0,0,0,0],permute_dst=[0,0,0,0],_src_transpose=0): [CPY] ERR = 0.000000004 > 0.000000003
+CPY(type_src=f32,type_dst=q5_0,ne_src=[2560,4,512,1],permute_src=[0,0,0,0],permute_dst=[0,0,0,0],_src_transpose=0): [CPY] ERR = 0.000000004 > 0.000000003
+== cand, arm default ==
+CPY(type_src=f32,type_dst=q4_1,ne_src=[2560,4,512,1],permute_src=[0,0,0,0],permute_dst=[0,0,0,0],_src_transpose=0): [CPY] ERR = 0.000000045 > 0.000000012
+== base, arm pascal ==
+MUL_MAT(type_a=q4_K,m=2560,n=8,k=2560,n_mats=0,n_used=1,big=250000.000000): [MUL_MAT] NaN at index 0 (CUDA0=nan CPU=-86737.664062)
+MUL_MAT(type_a=q5_K,m=2560,n=8,k=2560,n_mats=0,n_used=1,big=250000.000000): [MUL_MAT] NaN at index 0 (CUDA0=nan CPU=-88622.359375)
+== cand, arm pascal ==
+MUL_MAT(type_a=q4_K,m=2560,n=8,k=2560,n_mats=0,n_used=1,big=250000.000000): [MUL_MAT] NaN at index 0 (CUDA0=nan CPU=-102242.898438)
+MUL_MAT(type_a=q5_K,m=2560,n=8,k=2560,n_mats=0,n_used=1,big=250000.000000): [MUL_MAT] NaN at index 0 (CUDA0=nan CPU=55336.257812)

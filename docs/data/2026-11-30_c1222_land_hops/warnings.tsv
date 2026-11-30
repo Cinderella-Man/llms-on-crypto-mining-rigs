@@ -1,0 +1,34 @@
+file	warning	base	cand
+	Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"	1	1
+common/sampling.cpp	warning: missing initializer for member 'common_sampler::stats' [-Wmissing-field-initializers]	3	3
+ggml/src/ggml-cuda/keepalive.cu	warning: cast from type 'volatile long long unsigned int*' to type 'void*' casts away qualifiers [-Wcast-qual]	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::LPR [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::LPR [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::LPR [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::LPR [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::LPR [with type=GGML_TYPE_Q8_0, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NA [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NA [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NA [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NA [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NA [with type=GGML_TYPE_Q8_0, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NIT [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NIT [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NIT [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NIT [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::NIT [with type=GGML_TYPE_Q8_0, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::RB [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::RB [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::RB [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::RB [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::RB [with type=GGML_TYPE_Q8_0, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::ROWS_PER_PASS [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::ROWS_PER_PASS [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::ROWS_PER_PASS [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=1, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::ROWS_PER_PASS [with type=GGML_TYPE_Q5_K, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_prod<type, gate, K, R_WANT, SEQ>::ROWS_PER_PASS [with type=GGML_TYPE_Q8_0, gate=true, K=2048, R_WANT=2, SEQ=false]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_shape<type, gate, K>::RPP1 [with type=GGML_TYPE_IQ4_XS, gate=true, K=2048]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_shape<type, gate, K>::RPP1 [with type=GGML_TYPE_Q5_0, gate=true, K=2048]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_shape<type, gate, K>::RPP1 [with type=GGML_TYPE_Q5_K, gate=true, K=2048]" was declared but never referenced	1	1
+ggml/src/ggml-cuda/moe-persistent.cu	warning #177-D: member "<unnamed>::moep_shape<type, gate, K>::RPP1 [with type=GGML_TYPE_Q8_0, gate=true, K=2048]" was declared but never referenced	1	1
+all	(lines with "warning")	34	34

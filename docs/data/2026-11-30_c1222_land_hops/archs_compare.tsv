@@ -1,0 +1,4 @@
+run_a	run_b	models	rows_a	rows_b	same	differ	only_a	only_b	models_that_differ
+base	cand	all	737	737	736	1	0	0	qwen4exp
+base	chunks	qwen35	4	4	3	1	0	0	qwen35
+base	chunksasync	qwen35	4	4	3	1	0	0	qwen35

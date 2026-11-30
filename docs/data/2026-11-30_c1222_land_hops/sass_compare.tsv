@@ -1,0 +1,3 @@
+kind	kernels_base	kernels_cand	same	differ	only_base	only_cand	differing	base_only	cand_only
+sass_sm61	9508	9509	9508	0	0	1	-	-	_Z11k_hop_stampPy
+ptx_compute61	10075	10076	10075	0	0	1	-	-	_Z11k_hop_stampPy

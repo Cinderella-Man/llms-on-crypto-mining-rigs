@@ -1,0 +1,15 @@
+== base against cand (every model) ==
+qwen4exp | Meta | MoE
+  base: ggml/src/ggml-backend-meta.cpp:571: GGML_ASSERT(ret.axis != GGML_BACKEND_SPLIT_AXIS_UNKNOWN) failed
+  cand: ggml/src/ggml-backend-meta.cpp:572: GGML_ASSERT(ret.axis != GGML_BACKEND_SPLIT_AXIS_UNKNOWN) failed
+
+== base against chunks (qwen35) ==
+qwen35 | Meta | Dense
+  base: OK (1.88e-14) | SKIP | OK (1.31e-14)
+  chunks: OK (1.89e-14) | SKIP | OK (1.31e-14)
+
+== base against chunksasync (qwen35) ==
+qwen35 | Meta | Dense
+  base: OK (1.88e-14) | SKIP | OK (1.31e-14)
+  chunksasync: OK (1.89e-14) | SKIP | OK (1.31e-14)
+

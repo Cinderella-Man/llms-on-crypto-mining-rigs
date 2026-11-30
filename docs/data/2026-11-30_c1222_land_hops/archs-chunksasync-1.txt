@@ -1,0 +1,7 @@
+|     Model arch.|                                  Device|Config|   NMSE vs. CPU|Roundtrip|    Mixed batch|
+|----------------|----------------------------------------|------|---------------|---------|---------------|
+|          qwen35|            Tesla V100-PCIE-32GB (CUDA0)| Dense|  OK (1.88e-14)|       OK|  OK (1.31e-14)|
+|          qwen35|AMD Ryzen 7 5700X 8-Core Processor (CPU)| Dense|  OK (0.00e+00)|       OK|  OK (1.43e-15)|
+|          qwen35|                                    Meta| Dense|  OK (1.89e-14)|     SKIP|  OK (1.31e-14)|
+Summary: all 3 test(s) passed
+arch qwen35 rc=0
