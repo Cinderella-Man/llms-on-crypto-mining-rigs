@@ -355,6 +355,54 @@ report's tables).
   40,815 J of card energy a task against 29,991 and 34,497: longer replies at temperature 1), which equal work holds
   fixed; the cards' joules a task at equal work were 29,437 and 29,428 against 29,814 and 29,762 (−1.2 %).
 
+### The coding-agent check of the mailbox for decode hops (rig 1, 2026-11-30, 13:56–15:46)
+
+**On the agent check the mailbox for hops up to 64 KiB is negligible against the v5 preset:** every speed measure is
+within the spread of the preset's two runs. It stays behind its switch, off by default. `bench/agent_check/preset_agent.sh`,
+arms `pre mbd pre2 mbd2` (`GGML_CUDA_HOP_MAILBOX=1 GGML_CUDA_HOP_MAILBOX_MAX_KB=64` added to the preset in `mbd` and
+`mbd2`), alternated on one rig, engine (`eee615cdb`) and boot. The preset is
+[release/flash-next-v5/settings.env](../../../release/flash-next-v5/settings.env) at commit `6513e440`, which includes
+four chunks a hop (`GGML_CUDA_HOP_CHUNKS=4`, the section above). 12 tasks a run; files in [agent-mbd/](agent-mbd/).
+
+- **Tasks passed:** `pre` 11/12, `mbd` 12/12, `pre2` 12/12, `mbd2` 12/12. In `pre`, `bugfix-javascript-complex-numbers`
+  ran to the task's time limit (34 turns, 12.0 minutes; 5 turns and 0.7 to 0.9 minutes in the other three runs). One
+  more task, `bugfix-python-scale-generator`, took 11.4 minutes in `pre` against 1.9, 1.9 and 3.0, on one long reply.
+- **A task at equal work:** 2.77 and 2.83 minutes against the preset's 2.95 and 2.81 (−2.8 %, negligible: the preset's
+  spread is 0.14). The work held fixed is `pre`'s, which includes those two long tasks, so these minutes are about
+  twice the four-chunk check's.
+- **Generation:** 29.33 and 28.83 tok/s against 27.34 and 29.08 (+3.1 %, negligible against a spread of 1.74).
+- **Prompt reading:** 156.6 and 151.9 tok/s against 150.6 and 149.5 (+2.8 %, negligible against the mailbox runs'
+  spread of 4.7). Prompt-sized hops stay on the staged ring in this setting, as in the mailbox lane.
+- **First token:** median 2.46 and 2.80 s against 2.36 and 3.21, p90 8.92 and 8.34 against 8.72 and 8.31, a task's
+  first turn 4.92 and 4.95 against 5.28 and 4.98 (all negligible). The longest wait was 19.55 and 19.46 s against
+  20.20 and 19.84 (−0.52 s). By the rule that is a gain, since both spreads are smaller (0.09 and 0.36).
+- **The cards' joules a task at equal work:** 57,285 and 58,536 against 60,390 and 58,226 (−2.4 %, negligible). The
+  minutes for all tasks (19.4 and 15.1 against 35.4 and 16.9) follow what each run generated.
+- **The same class with other work held fixed** (diagnostics, the same runs):
+  - with `pre2`, the preset's run without a long task, as the reference: a task at equal work 1.38 and 1.41 minutes
+    against 1.47 and 1.40 (−2.8 %, negligible; `agent_ref_pre2.tsv`, `classes_ref_pre2.tsv`);
+  - with the timed-out task left out of every run: 2.07 and 2.09 minutes against 2.13 and 2.09 (−1.4 %), generation
+    29.29 and 28.87 tok/s against 28.16 and 29.03 (+1.7 %), prompts 152.3 and 152.7 against 155.4 and 150.5 (−0.3 %),
+    all negligible (`agent_skip_runaway.tsv`, `classes_skip_runaway.tsv`).
+- **Health:** four loads, none stopped by the RAM watchdog. The lowest MemAvailable was 335 and 252 MiB with the
+  mailbox against 315 and 277 for the preset. Swap use rose to 833 MiB in `pre` and 442 in `mbd`, and stayed at 8 in
+  `pre2` and 9 in `mbd2`. Graph reallocations: 0 in
+  every run. Malformed tool calls: 0 of 268. The report's go/no-go (`gonogo.md`) says NO-GO on memory, as for four
+  chunks, and on the proxy rows, because the timed-out task's last request has no reply. The build logs no count of
+  the hops the mailbox carried; each `mbd` server's start-up list of switches shows both mailbox variables read.
+
+The tables, from the repository's root, with `OUT` the check's collected `agent/` folder:
+
+```bash
+python3 -I bench/agent_check/agent_tables.py $OUT pre pre mbd pre2 mbd2
+python3 -I bench/agent_check/class_arms.py $OUT/agent.tsv mbd=mbd,mbd2 pre=pre,pre2 > classes.tsv
+OUT_TAG=_ref_pre2 python3 -I bench/agent_check/agent_tables.py $OUT pre2 pre mbd pre2 mbd2
+SKIP_TASKS=bugfix-javascript-complex-numbers OUT_TAG=_skip_runaway \
+  python3 -I bench/agent_check/agent_tables.py $OUT pre pre mbd pre2 mbd2
+python3 -I bench/agent_check/class_arms.py $OUT/agent_ref_pre2.tsv mbd=mbd,mbd2 pre=pre,pre2 > classes_ref_pre2.tsv
+python3 -I bench/agent_check/class_arms.py $OUT/agent_skip_runaway.tsv mbd=mbd,mbd2 pre=pre,pre2 > classes_skip_runaway.tsv
+```
+
 ### Tensor split on Qwen3.6-35B-A3B (rig 1, 20:21–20:57)
 
 **On a model that fits, tensor split is much slower than layer split on this rig: prompts 2.6 and 7.1 times slower,
@@ -495,6 +543,7 @@ Pending: tensor split on Qwen3.6-35B-A3B (Q1950). Each result is added here with
 | [wc/table.md](wc/table.md), [wc/classes.tsv](wc/classes.tsv) | the write-combined lane's tables |
 | [mbset/table.md](mbset/table.md), [mbset/classes.tsv](mbset/classes.tsv) | the mailbox's settings (2026-11-30), each arm's class against the mailbox at its defaults |
 | [agent-c4/](agent-c4/) | the coding-agent check of four chunks a hop: `agent.tsv` (one row a run), `classes.tsv` (each measure's class against the preset), `compare.md`, `gonogo.md`, `report_table.md` |
+| [agent-mbd/](agent-mbd/) | the coding-agent check of the mailbox for decode hops (2026-11-30): the same files, plus `agent_ref_pre2.tsv` and `classes_ref_pre2.tsv` (`pre2`'s work held fixed) and `agent_skip_runaway.tsv` and `classes_skip_runaway.tsv` (the task that timed out in `pre` left out of every run) |
 | [nccl2/table.md](nccl2/table.md), [nccl2/classes.tsv](nccl2/classes.tsv) | the NCCL lane's second run (NCCL carrying the hops) |
 | [allreduce2/allreduce.md](allreduce2/allreduce.md), [allreduce2/allreduce.csv](allreduce2/allreduce.csv) | NCCL's latency settings, each one change from the plain all-reduce |
 | [run/star.sh](run/star.sh), [star/star.csv](star/star.csv) | our own star all-reduce through pinned host memory (`bench/star_allreduce`) on the rig, every arm's rounds by size |

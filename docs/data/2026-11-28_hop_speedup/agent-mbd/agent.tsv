@@ -1,0 +1,5 @@
+arm	passed	turns	prompt_tok_s	gen_tok_s	ttft_median_s	ttft_p90_s	ttft_turn1_median_s	acceptance	tokens_per_step	minutes_all	minutes_per_task_median	equal_work_min_per_task	equal_work_vs_ref	prompt_read_per_task	reread_per_task	reread_s_per_task	reread_turns	ttft_max_s	energy_kj	joules_per_task	joules_per_token	w_generating	w_prompt	w_idle	equal_work_j_per_task	equal_work_j_vs_ref
+pre	11/12	93	150.6	27.34	2.36	8.72	5.28	0.722	3.17	35.4	1.24	2.95	+0.0 %	4528	0	0.00	0	20.20	728.81	60734	15.80	332.4	390.7	299.3	60390	+0.0 %
+mbd	12/12	68	156.6	29.33	2.46	8.92	4.92	0.770	3.31	19.4	1.42	2.77	-6.1 %	3333	0	0.00	0	19.55	407.08	33924	15.76	335.3	392.9	307.4	57285	-5.1 %
+pre2	12/12	65	149.5	29.08	3.21	8.31	4.98	0.757	3.27	16.9	1.19	2.81	-4.7 %	3030	0	0.00	0	19.84	355.06	29588	16.48	336.0	390.8	308.5	58226	-3.6 %
+mbd2	12/12	62	151.9	28.83	2.80	8.34	4.95	0.747	3.24	15.1	0.93	2.83	-4.1 %	2936	0	0.00	0	19.46	319.67	26639	17.20	336.4	392.2	309.2	58536	-3.1 %
