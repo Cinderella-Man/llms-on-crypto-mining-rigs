@@ -1,0 +1,6 @@
+run	turns	first_turns	new_tokens	prompt_s	ms_a_token
+pre	12	11	11676	73.95	6.333
+pre2	12	11	11676	74.22	6.357
+c05	12	11	11676	74.05	6.342
+c052	12	11	11676	74.18	6.353
+class pre+pre2 against c05+c052: 74.08 s against 74.12 (spreads 0.28, 0.12), diff -0.03 s (-0.0 %), negligible
