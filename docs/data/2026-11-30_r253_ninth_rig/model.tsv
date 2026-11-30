@@ -1,0 +1,7 @@
+model	tokens	layers	whole layers on one card, ms	busiest cards at a ninth, ms	S	busiest cards with C1223's best offset, ms	S with C1223
+Qwen3.6-35B-A3B Q4_K_M	1	30 gdn + 10 attn	17.44	8.46	2.06	7.25	2.40
+Qwen3.6-35B-A3B Q4_K_M	4	30 gdn + 10 attn	116.27	52.04	2.23	46.43	2.50
+Qwen3.6-35B-A3B Q4_K_M	256	30 gdn + 10 attn	862.87	416.01	2.07	387.57	2.23
+Flash-Next (Swift GSQ-RCO Q2_0), est.	1	36 gdn + 12 attn	38.81	20.65	1.88	20.02	1.94
+Flash-Next (Swift GSQ-RCO Q2_0), est.	4	36 gdn + 12 attn	61.46	30.76	2.00	28.57	2.15
+Flash-Next (Swift GSQ-RCO Q2_0), est.	256	36 gdn + 12 attn	3066.77	1075.55	2.85	1016.68	3.02

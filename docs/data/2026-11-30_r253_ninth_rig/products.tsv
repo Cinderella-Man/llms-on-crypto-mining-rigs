@@ -1,0 +1,193 @@
+product	tokens	split	rows per card	full us	busiest card us	full / busiest
+fn.gdn25.attn_qkv	1	axis 1 (rows)	0/1280/1280/1280/1280/1280/1280/1280/1280	184.81	28.18	6.56
+fn.gdn25.attn_qkv	4	axis 1 (rows)	0/1280/1280/1280/1280/1280/1280/1280/1280	158.77	34.50	4.60
+fn.gdn25.attn_qkv	256	axis 1 (rows)	0/1280/1280/1280/1280/1280/1280/1280/1280	5106.42	671.90	7.60
+fn.gdn25.attn_gate	1	axis 1 (rows)	0/768/768/768/768/768/768/768/768	113.67	25.57	4.45
+fn.gdn25.attn_gate	4	axis 1 (rows)	0/768/768/768/768/768/768/768/768	101.30	23.11	4.38
+fn.gdn25.attn_gate	256	axis 1 (rows)	0/768/768/768/768/768/768/768/768	3111.44	429.30	7.25
+fn.gdn25.ssm_alpha	1	axis 1 (rows)	0/6/6/6/6/6/6/6/6	4.61	3.33	1.38
+fn.gdn25.ssm_alpha	4	axis 1 (rows)	0/6/6/6/6/6/6/6/6	5.84	4.03	1.45
+fn.gdn25.ssm_alpha	256	axis 1 (rows)	0/6/6/6/6/6/6/6/6	93.84	50.23	1.87
+fn.gdn25.ssm_beta	1	axis 1 (rows)	0/6/6/6/6/6/6/6/6	4.61	3.33	1.38
+fn.gdn25.ssm_beta	4	axis 1 (rows)	0/6/6/6/6/6/6/6/6	5.84	4.03	1.45
+fn.gdn25.ssm_beta	256	axis 1 (rows)	0/6/6/6/6/6/6/6/6	93.84	50.23	1.87
+fn.gdn25.ssm_out	1	axis 0 (K)	0/768/768/768/768/768/768/768/768	74.19	19.40	3.82
+fn.gdn25.ssm_out	4	axis 0 (K)	0/768/768/768/768/768/768/768/768	110.12	36.95	2.98
+fn.gdn25.ssm_out	256	axis 0 (K)	0/768/768/768/768/768/768/768/768	2090.74	274.34	7.62
+fn.gdn25.hc_attn_down	1	mirrored	-/-/-/-/-/-/-/-/-	42.80	42.80	1.00
+fn.gdn25.hc_attn_down	4	mirrored	-/-/-/-/-/-/-/-/-	46.43	46.43	1.00
+fn.gdn25.hc_attn_down	256	mirrored	-/-/-/-/-/-/-/-/-	1269.87	1269.87	1.00
+fn.gdn25.hc_attn_up	1	mirrored	-/-/-/-/-/-/-/-/-	40.27	40.27	1.00
+fn.gdn25.hc_attn_up	4	mirrored	-/-/-/-/-/-/-/-/-	49.81	49.81	1.00
+fn.gdn25.hc_attn_up	256	mirrored	-/-/-/-/-/-/-/-/-	1064.79	1064.79	1.00
+fn.gdn25.hc_attn_inject	1	mirrored	-/-/-/-/-/-/-/-/-	4.67	4.67	1.00
+fn.gdn25.hc_attn_inject	4	mirrored	-/-/-/-/-/-/-/-/-	7.07	7.07	1.00
+fn.gdn25.hc_attn_inject	256	mirrored	-/-/-/-/-/-/-/-/-	175.39	175.39	1.00
+fn.gdn25.hc_ffn_down	1	mirrored	-/-/-/-/-/-/-/-/-	42.80	42.80	1.00
+fn.gdn25.hc_ffn_down	4	mirrored	-/-/-/-/-/-/-/-/-	46.43	46.43	1.00
+fn.gdn25.hc_ffn_down	256	mirrored	-/-/-/-/-/-/-/-/-	1269.87	1269.87	1.00
+fn.gdn25.hc_ffn_up	1	mirrored	-/-/-/-/-/-/-/-/-	40.27	40.27	1.00
+fn.gdn25.hc_ffn_up	4	mirrored	-/-/-/-/-/-/-/-/-	49.81	49.81	1.00
+fn.gdn25.hc_ffn_up	256	mirrored	-/-/-/-/-/-/-/-/-	1064.79	1064.79	1.00
+fn.gdn25.hc_ffn_inject	1	mirrored	-/-/-/-/-/-/-/-/-	4.67	4.67	1.00
+fn.gdn25.hc_ffn_inject	4	mirrored	-/-/-/-/-/-/-/-/-	7.07	7.07	1.00
+fn.gdn25.hc_ffn_inject	256	mirrored	-/-/-/-/-/-/-/-/-	175.39	175.39	1.00
+fn.gdn25.ffn_gate_inp	1	mirrored	-/-/-/-/-/-/-/-/-	38.56	38.56	1.00
+fn.gdn25.ffn_gate_inp	4	mirrored	-/-/-/-/-/-/-/-/-	49.92	49.92	1.00
+fn.gdn25.ffn_gate_inp	256	mirrored	-/-/-/-/-/-/-/-/-	396.35	396.35	1.00
+fn.gdn25.ffn_gate_inp_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	3.54	3.54	1.00
+fn.gdn25.ffn_gate_inp_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	5.03	5.03	1.00
+fn.gdn25.ffn_gate_inp_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	20.63	20.63	1.00
+fn.gdn25.ffn_gate_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	10.20	10.20	1.00
+fn.gdn25.ffn_gate_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	18.42	18.42	1.00
+fn.gdn25.ffn_gate_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	250.05	250.05	1.00
+fn.gdn25.ffn_up_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	24.93	24.93	1.00
+fn.gdn25.ffn_up_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	22.93	22.93	1.00
+fn.gdn25.ffn_up_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	358.17	358.17	1.00
+fn.gdn25.ffn_down_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	11.53	11.53	1.00
+fn.gdn25.ffn_down_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	20.24	20.24	1.00
+fn.gdn25.ffn_down_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	282.14	282.14	1.00
+fn.gdn25.ffn_gate_exps	1	axis 1 (rows)	0/128/0/128/0/128/0/128/128	53.34	17.25	3.09
+fn.gdn25.ffn_gate_exps	4	axis 1 (rows)	0/128/0/128/0/128/0/128/128	195.76	56.61	3.46
+fn.gdn25.ffn_gate_exps	256	axis 1 (rows)	0/128/0/128/0/128/0/128/128	14236.53	2985.32	4.77
+fn.gdn25.ffn_up_exps	1	axis 1 (rows)	0/128/0/128/0/128/0/128/128	53.34	17.25	3.09
+fn.gdn25.ffn_up_exps	4	axis 1 (rows)	0/128/0/128/0/128/0/128/128	195.76	56.61	3.46
+fn.gdn25.ffn_up_exps	256	axis 1 (rows)	0/128/0/128/0/128/0/128/128	14236.53	2985.32	4.77
+fn.gdn25.ffn_down_exps	1	axis 0 (K)	0/128/0/128/0/128/0/128/128	63.70	17.77	3.59
+fn.gdn25.ffn_down_exps	4	axis 0 (K)	0/128/0/128/0/128/0/128/128	178.34	69.77	2.56
+fn.gdn25.ffn_down_exps	256	axis 0 (K)	0/128/0/128/0/128/0/128/128	18613.62	7627.57	2.44
+fn.attn19.attn_q	1	axis 1 (rows)	0/0/0/0/6144/0/0/0/6144	216.25	113.67	1.90
+fn.attn19.attn_q	4	axis 1 (rows)	0/0/0/0/6144/0/0/0/6144	189.23	101.30	1.87
+fn.attn19.attn_q	256	axis 1 (rows)	0/0/0/0/6144/0/0/0/6144	6224.25	3111.44	2.00
+fn.attn19.attn_k	1	axis 1 (rows)	0/0/0/0/256/0/0/0/256	23.68	21.94	1.08
+fn.attn19.attn_k	4	axis 1 (rows)	0/0/0/0/256/0/0/0/256	19.92	19.17	1.04
+fn.attn19.attn_k	256	axis 1 (rows)	0/0/0/0/256/0/0/0/256	318.10	188.53	1.69
+fn.attn19.attn_v	1	axis 1 (rows)	0/0/0/0/256/0/0/0/256	13.00	11.68	1.11
+fn.attn19.attn_v	4	axis 1 (rows)	0/0/0/0/256/0/0/0/256	15.00	14.17	1.06
+fn.attn19.attn_v	256	axis 1 (rows)	0/0/0/0/256/0/0/0/256	292.39	170.77	1.71
+fn.attn19.attn_output	1	axis 0 (K)	0/0/0/0/3072/0/0/0/3072	64.50	34.91	1.85
+fn.attn19.attn_output	4	axis 0 (K)	0/0/0/0/3072/0/0/0/3072	140.79	57.22	2.46
+fn.attn19.attn_output	256	axis 0 (K)	0/0/0/0/3072/0/0/0/3072	2991.67	1435.28	2.08
+fn.attn19.indexer.q_proj	1	mirrored	-/-/-/-/-/-/-/-/-	18.77	18.77	1.00
+fn.attn19.indexer.q_proj	4	mirrored	-/-/-/-/-/-/-/-/-	25.97	25.97	1.00
+fn.attn19.indexer.q_proj	256	mirrored	-/-/-/-/-/-/-/-/-	438.45	438.45	1.00
+fn.attn19.indexer.k_proj	1	mirrored	-/-/-/-/-/-/-/-/-	7.85	7.85	1.00
+fn.attn19.indexer.k_proj	4	mirrored	-/-/-/-/-/-/-/-/-	11.35	11.35	1.00
+fn.attn19.indexer.k_proj	256	mirrored	-/-/-/-/-/-/-/-/-	159.98	159.98	1.00
+fn.attn19.hc_attn_down	1	mirrored	-/-/-/-/-/-/-/-/-	42.80	42.80	1.00
+fn.attn19.hc_attn_down	4	mirrored	-/-/-/-/-/-/-/-/-	46.43	46.43	1.00
+fn.attn19.hc_attn_down	256	mirrored	-/-/-/-/-/-/-/-/-	1269.87	1269.87	1.00
+fn.attn19.hc_attn_up	1	mirrored	-/-/-/-/-/-/-/-/-	40.27	40.27	1.00
+fn.attn19.hc_attn_up	4	mirrored	-/-/-/-/-/-/-/-/-	49.81	49.81	1.00
+fn.attn19.hc_attn_up	256	mirrored	-/-/-/-/-/-/-/-/-	1064.79	1064.79	1.00
+fn.attn19.hc_attn_inject	1	mirrored	-/-/-/-/-/-/-/-/-	4.67	4.67	1.00
+fn.attn19.hc_attn_inject	4	mirrored	-/-/-/-/-/-/-/-/-	7.07	7.07	1.00
+fn.attn19.hc_attn_inject	256	mirrored	-/-/-/-/-/-/-/-/-	175.39	175.39	1.00
+fn.attn19.hc_ffn_down	1	mirrored	-/-/-/-/-/-/-/-/-	42.80	42.80	1.00
+fn.attn19.hc_ffn_down	4	mirrored	-/-/-/-/-/-/-/-/-	46.43	46.43	1.00
+fn.attn19.hc_ffn_down	256	mirrored	-/-/-/-/-/-/-/-/-	1269.87	1269.87	1.00
+fn.attn19.hc_ffn_up	1	mirrored	-/-/-/-/-/-/-/-/-	40.27	40.27	1.00
+fn.attn19.hc_ffn_up	4	mirrored	-/-/-/-/-/-/-/-/-	49.81	49.81	1.00
+fn.attn19.hc_ffn_up	256	mirrored	-/-/-/-/-/-/-/-/-	1064.79	1064.79	1.00
+fn.attn19.hc_ffn_inject	1	mirrored	-/-/-/-/-/-/-/-/-	4.67	4.67	1.00
+fn.attn19.hc_ffn_inject	4	mirrored	-/-/-/-/-/-/-/-/-	7.07	7.07	1.00
+fn.attn19.hc_ffn_inject	256	mirrored	-/-/-/-/-/-/-/-/-	175.39	175.39	1.00
+fn.attn19.ffn_gate_inp	1	mirrored	-/-/-/-/-/-/-/-/-	38.56	38.56	1.00
+fn.attn19.ffn_gate_inp	4	mirrored	-/-/-/-/-/-/-/-/-	49.92	49.92	1.00
+fn.attn19.ffn_gate_inp	256	mirrored	-/-/-/-/-/-/-/-/-	396.35	396.35	1.00
+fn.attn19.ffn_gate_inp_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	3.54	3.54	1.00
+fn.attn19.ffn_gate_inp_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	5.03	5.03	1.00
+fn.attn19.ffn_gate_inp_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	20.63	20.63	1.00
+fn.attn19.ffn_gate_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	10.20	10.20	1.00
+fn.attn19.ffn_gate_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	18.42	18.42	1.00
+fn.attn19.ffn_gate_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	250.05	250.05	1.00
+fn.attn19.ffn_up_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	24.93	24.93	1.00
+fn.attn19.ffn_up_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	22.93	22.93	1.00
+fn.attn19.ffn_up_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	358.17	358.17	1.00
+fn.attn19.ffn_down_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	17.71	17.71	1.00
+fn.attn19.ffn_down_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	22.15	22.15	1.00
+fn.attn19.ffn_down_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	276.02	276.02	1.00
+fn.attn19.ffn_gate_exps	1	axis 1 (rows)	0/128/0/128/0/128/0/128/128	53.34	17.25	3.09
+fn.attn19.ffn_gate_exps	4	axis 1 (rows)	0/128/0/128/0/128/0/128/128	195.76	56.61	3.46
+fn.attn19.ffn_gate_exps	256	axis 1 (rows)	0/128/0/128/0/128/0/128/128	14236.53	2985.32	4.77
+fn.attn19.ffn_up_exps	1	axis 1 (rows)	0/128/0/128/0/128/0/128/128	53.34	17.25	3.09
+fn.attn19.ffn_up_exps	4	axis 1 (rows)	0/128/0/128/0/128/0/128/128	195.76	56.61	3.46
+fn.attn19.ffn_up_exps	256	axis 1 (rows)	0/128/0/128/0/128/0/128/128	14236.53	2985.32	4.77
+fn.attn19.ffn_down_exps	1	axis 0 (K)	0/128/0/128/0/128/0/128/128	63.70	17.77	3.59
+fn.attn19.ffn_down_exps	4	axis 0 (K)	0/128/0/128/0/128/0/128/128	178.34	69.77	2.56
+fn.attn19.ffn_down_exps	256	axis 0 (K)	0/128/0/128/0/128/0/128/128	18613.62	7627.57	2.44
+q36.gdn0.attn_qkv	1	axis 1 (rows)	512/1024/1024/1024/512/1024/1024/1024/1024	122.68	20.82	5.89
+q36.gdn0.attn_qkv	4	axis 1 (rows)	512/1024/1024/1024/512/1024/1024/1024/1024	450.54	64.99	6.93
+q36.gdn0.attn_qkv	256	axis 1 (rows)	512/1024/1024/1024/512/1024/1024/1024/1024	2241.68	331.25	6.77
+q36.gdn0.attn_gate	1	axis 1 (rows)	256/512/512/512/256/512/512/512/512	65.20	13.41	4.86
+q36.gdn0.attn_gate	4	axis 1 (rows)	256/512/512/512/256/512/512/512/512	230.30	37.98	6.06
+q36.gdn0.attn_gate	256	axis 1 (rows)	256/512/512/512/256/512/512/512/512	1140.92	187.80	6.08
+q36.gdn0.ssm_alpha	1	axis 1 (rows)	2/4/4/4/2/4/4/4/4	6.51	6.56	0.99
+q36.gdn0.ssm_alpha	4	axis 1 (rows)	2/4/4/4/2/4/4/4/4	9.11	8.57	1.06
+q36.gdn0.ssm_alpha	256	axis 1 (rows)	2/4/4/4/2/4/4/4/4	93.14	94.34	0.99
+q36.gdn0.ssm_beta	1	axis 1 (rows)	2/4/4/4/2/4/4/4/4	6.51	6.56	0.99
+q36.gdn0.ssm_beta	4	axis 1 (rows)	2/4/4/4/2/4/4/4/4	9.11	8.57	1.06
+q36.gdn0.ssm_beta	256	axis 1 (rows)	2/4/4/4/2/4/4/4/4	93.14	94.34	0.99
+q36.gdn0.ssm_out	1	axis 0 (K)	256/512/512/512/256/512/512/512/512	59.51	13.47	4.42
+q36.gdn0.ssm_out	4	axis 0 (K)	256/512/512/512/256/512/512/512/512	212.22	30.07	7.06
+q36.gdn0.ssm_out	256	axis 0 (K)	256/512/512/512/256/512/512/512/512	1260.89	157.04	8.03
+q36.gdn0.ffn_gate_inp	1	mirrored	-/-/-/-/-/-/-/-/-	15.95	15.95	1.00
+q36.gdn0.ffn_gate_inp	4	mirrored	-/-/-/-/-/-/-/-/-	21.02	21.02	1.00
+q36.gdn0.ffn_gate_inp	256	mirrored	-/-/-/-/-/-/-/-/-	186.93	186.93	1.00
+q36.gdn0.ffn_gate_inp_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	3.25	3.25	1.00
+q36.gdn0.ffn_gate_inp_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	4.78	4.78	1.00
+q36.gdn0.ffn_gate_inp_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	15.97	15.97	1.00
+q36.gdn0.ffn_gate_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	13.41	13.41	1.00
+q36.gdn0.ffn_gate_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	37.98	37.98	1.00
+q36.gdn0.ffn_gate_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	187.80	187.80	1.00
+q36.gdn0.ffn_up_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	13.41	13.41	1.00
+q36.gdn0.ffn_up_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	37.98	37.98	1.00
+q36.gdn0.ffn_up_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	187.80	187.80	1.00
+q36.gdn0.ffn_down_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	13.47	13.47	1.00
+q36.gdn0.ffn_down_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	30.07	30.07	1.00
+q36.gdn0.ffn_down_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	157.04	157.04	1.00
+q36.gdn0.ffn_gate_exps	1	axis 1 (rows)	0/0/0/0/256/0/0/0/256	42.60	25.15	1.69
+q36.gdn0.ffn_gate_exps	4	axis 1 (rows)	0/0/0/0/256/0/0/0/256	633.91	318.67	1.99
+q36.gdn0.ffn_gate_exps	256	axis 1 (rows)	0/0/0/0/256/0/0/0/256	5290.31	2655.28	1.99
+q36.gdn0.ffn_up_exps	1	axis 1 (rows)	0/0/0/0/256/0/0/0/256	42.60	25.15	1.69
+q36.gdn0.ffn_up_exps	4	axis 1 (rows)	0/0/0/0/256/0/0/0/256	633.91	318.67	1.99
+q36.gdn0.ffn_up_exps	256	axis 1 (rows)	0/0/0/0/256/0/0/0/256	5290.31	2655.28	1.99
+q36.gdn0.ffn_down_exps	1	axis 0 (K)	0/0/0/0/256/0/0/0/256	43.67	25.85	1.69
+q36.gdn0.ffn_down_exps	4	axis 0 (K)	0/0/0/0/256/0/0/0/256	638.82	319.11	2.00
+q36.gdn0.ffn_down_exps	256	axis 0 (K)	0/0/0/0/256/0/0/0/256	5663.74	3212.38	1.76
+q36.attn3.attn_q	1	axis 1 (rows)	0/0/0/0/4096/0/0/0/4096	122.68	65.20	1.88
+q36.attn3.attn_q	4	axis 1 (rows)	0/0/0/0/4096/0/0/0/4096	450.54	230.30	1.96
+q36.attn3.attn_q	256	axis 1 (rows)	0/0/0/0/4096/0/0/0/4096	2241.68	1140.92	1.96
+q36.attn3.attn_k	1	axis 1 (rows)	0/0/0/0/256/0/0/0/256	13.41	9.92	1.35
+q36.attn3.attn_k	4	axis 1 (rows)	0/0/0/0/256/0/0/0/256	37.98	24.06	1.58
+q36.attn3.attn_k	256	axis 1 (rows)	0/0/0/0/256/0/0/0/256	187.80	112.10	1.68
+q36.attn3.attn_v	1	axis 1 (rows)	0/0/0/0/256/0/0/0/256	13.41	9.92	1.35
+q36.attn3.attn_v	4	axis 1 (rows)	0/0/0/0/256/0/0/0/256	37.98	24.06	1.58
+q36.attn3.attn_v	256	axis 1 (rows)	0/0/0/0/256/0/0/0/256	187.80	112.10	1.68
+q36.attn3.attn_output	1	axis 0 (K)	0/0/0/0/2048/0/0/0/2048	59.51	35.80	1.66
+q36.attn3.attn_output	4	axis 0 (K)	0/0/0/0/2048/0/0/0/2048	212.22	122.46	1.73
+q36.attn3.attn_output	256	axis 0 (K)	0/0/0/0/2048/0/0/0/2048	1260.89	607.54	2.08
+q36.attn3.ffn_gate_inp	1	mirrored	-/-/-/-/-/-/-/-/-	15.95	15.95	1.00
+q36.attn3.ffn_gate_inp	4	mirrored	-/-/-/-/-/-/-/-/-	21.02	21.02	1.00
+q36.attn3.ffn_gate_inp	256	mirrored	-/-/-/-/-/-/-/-/-	186.93	186.93	1.00
+q36.attn3.ffn_gate_inp_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	3.25	3.25	1.00
+q36.attn3.ffn_gate_inp_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	4.78	4.78	1.00
+q36.attn3.ffn_gate_inp_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	15.97	15.97	1.00
+q36.attn3.ffn_gate_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	13.41	13.41	1.00
+q36.attn3.ffn_gate_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	37.98	37.98	1.00
+q36.attn3.ffn_gate_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	187.80	187.80	1.00
+q36.attn3.ffn_up_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	13.41	13.41	1.00
+q36.attn3.ffn_up_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	37.98	37.98	1.00
+q36.attn3.ffn_up_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	187.80	187.80	1.00
+q36.attn3.ffn_down_shexp	1	mirrored	-/-/-/-/-/-/-/-/-	13.47	13.47	1.00
+q36.attn3.ffn_down_shexp	4	mirrored	-/-/-/-/-/-/-/-/-	30.07	30.07	1.00
+q36.attn3.ffn_down_shexp	256	mirrored	-/-/-/-/-/-/-/-/-	157.04	157.04	1.00
+q36.attn3.ffn_gate_exps	1	axis 1 (rows)	0/0/0/0/256/0/0/0/256	42.60	25.15	1.69
+q36.attn3.ffn_gate_exps	4	axis 1 (rows)	0/0/0/0/256/0/0/0/256	633.91	318.67	1.99
+q36.attn3.ffn_gate_exps	256	axis 1 (rows)	0/0/0/0/256/0/0/0/256	5290.31	2655.28	1.99
+q36.attn3.ffn_up_exps	1	axis 1 (rows)	0/0/0/0/256/0/0/0/256	42.60	25.15	1.69
+q36.attn3.ffn_up_exps	4	axis 1 (rows)	0/0/0/0/256/0/0/0/256	633.91	318.67	1.99
+q36.attn3.ffn_up_exps	256	axis 1 (rows)	0/0/0/0/256/0/0/0/256	5290.31	2655.28	1.99
+q36.attn3.ffn_down_exps	1	axis 0 (K)	0/0/0/0/256/0/0/0/256	43.67	25.85	1.69
+q36.attn3.ffn_down_exps	4	axis 0 (K)	0/0/0/0/256/0/0/0/256	638.82	319.11	2.00
+q36.attn3.ffn_down_exps	256	axis 0 (K)	0/0/0/0/256/0/0/0/256	5663.74	3212.38	1.76
