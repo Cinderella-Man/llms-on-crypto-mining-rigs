@@ -1,0 +1,12 @@
+run	build	GGML_CUDA_MMQ_IQ2_PRMT	GGML_CUDA_MMQ_J64_I64	ops	cases	MUL_MAT OK	MUL_MAT_ID OK	MUL_MAT_VEC_FUSION OK	not supported	FAIL	seconds	PRMT log lines	note
+a_mm	A (sm_70 machine code)	unset	unset	MUL_MAT	every type	5488			683	0	448	0	
+a_off	A	unset	unset	MUL_MAT_ID, MUL_MAT_VEC_FUSION	IQ2_XXS, IQ2_XS, IQ2_S		480	327	16	0	961	0	
+a_on	A	2	unset	MUL_MAT, MUL_MAT_ID, MUL_MAT_VEC_FUSION	IQ2_XXS, IQ2_XS, IQ2_S	617	480	327	68	0	1016	3	one first-product line per type
+b_mm	B (compute-6.1 PTX, JIT; MMQ forced)	unset	unset	MUL_MAT	every type	5488			683	0	580	0	
+b_off	B	unset	unset	MUL_MAT_ID, MUL_MAT_VEC_FUSION	IQ2_XXS, IQ2_XS, IQ2_S		480	327	16	0	994	0	
+b_on	B	2	unset	MUL_MAT, MUL_MAT_ID, MUL_MAT_VEC_FUSION	IQ2_XXS, IQ2_XS, IQ2_S	617	480	327	68	0	1017	3	one first-product line per type
+b_j64_off	B	unset	2	MUL_MAT, MUL_MAT_ID, MUL_MAT_VEC_FUSION	IQ2_XXS	243	195	183	44	0	274	0	upstream's 64-row J=64 copy logged its first launch without and with the row check
+b_j64_on	B	2	2	MUL_MAT, MUL_MAT_ID, MUL_MAT_VEC_FUSION	IQ2_XXS	243	195	183	44	0	274	3	the PRMT twin of the 64-row copy logged its first launch without and with the row check; upstream's copy did not run
+fault_unset	B with the test fault	unset	unset	MUL_MAT_ID	the three types' 9-, 64- and 512-token expert products (Flash-Next's gate/up)		9		0	0		0	the fault is only in the PRMT kernels
+fault_on	B with the test fault	2	unset	MUL_MAT_ID	the same 9 cases		0		0	9		3	reorder selector 0x3210 instead of 0x3120: every case fails, ERR 1.003 to 1.013 against the bound 0.0005
+restored	B rebuilt without the fault	2	unset	MUL_MAT_ID	the same 9 cases		9		0	0			run by hand, log not kept
