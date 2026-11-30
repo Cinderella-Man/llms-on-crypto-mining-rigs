@@ -166,8 +166,8 @@ the threads variable as set in its arm.
 - **Prompt reading, tok/s:** 8,192 tokens at 214.9 and 213.2 with the defaults; `t128` 212.1 and 214.4 (−0.4 %),
   `t512` 215.2 and 214.6 (+0.4 %). The 24,836 new tokens at depth 32,768 at 187.3 and 184.7; `t128` 184.0 and 183.0
   (−1.3 %), `t512` 184.1 and 184.9 (−0.8 %). The 64-token prompt at depth 0 at 53.2 and 50.8; `t128` 50.3 and 52.4
-  (−1.3 %), `t512` 50.5 and 51.9 (−1.6 %). All negligible: a prompt's hops are larger than 64 KiB and go through the
-  staged ring in every arm.
+  (−1.3 %), `t512` 50.5 and 51.9 (−1.6 %). All negligible: the hops of a prompt's micro-batches of 64 and 256 tokens
+  (696,320 and 2,785,280 B) are larger than 64 KiB and go through the staged ring in every arm.
 - **Generation over all depths, tok/s:** the defaults 25.88 and 26.12 (`mbda`'s slow requests); `t128` 26.10 and
   26.11 (+0.4 %), `t512` 26.05 and 26.11 (+0.3 %), both negligible.
 - **Slow requests, in every arm the control included:** `mbda`'s first request at 8,192 took 120.27 ms a step against
