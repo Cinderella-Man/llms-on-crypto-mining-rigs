@@ -1,0 +1,4 @@
+run	requests	tokens_sampled	while_grammar_applied	requests_without_grammar	rejected
+mbd	68	25846	25846	0	0
+mbd2	62	18600	18600	0	1
+mbdnew	65	25674	25674	0	0

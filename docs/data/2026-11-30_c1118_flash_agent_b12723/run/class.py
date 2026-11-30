@@ -9,7 +9,9 @@ only difference in the started command. The control's value is the mean of its t
   - the control's own gap: |BASE1 - BASE2|, two runs of one command on this rig and boot;
   - FLOOR (default 1 %) of the control's mean.
 A measure is a gain or a loss only where ARM differs from the control's mean by more than the band, else negligible.
-ARM's difference from each control run is printed too. The rule was fixed and pushed before ARM's tasks ended.
+ARM's difference from each control run is printed too. The rule was fixed and pushed before ARM's tasks ended;
+the comparison's tolerance (1e-9) was added after: without it a difference equal to the band at the inputs'
+precision (two decimals) could print as a loss through floating-point rounding.
 Measures: C912's ten. agent_tables.py's time columns (AGENT_TSV), the work counts of report.py work (WORK_TSV: prompt
 tokens read and reply tokens re-read a task, the longest first-token wait) and the ms a decode step over all requests
 of flash_steps.py (STEPS_MD, its `all` rows). Minutes, seconds, ms and work counts are better lower, tokens a second
@@ -53,7 +55,7 @@ for i, (label, _, better) in enumerate(value[arm]):
     vb = (x1 + x2) / 2
     d, own = va - vb, abs(x1 - x2)
     band = max(r227[label], own, floor * abs(vb))
-    if abs(d) <= band:
+    if abs(d) <= band + 1e-9 * max(1.0, abs(vb)):  # a tie at the inputs' precision is not more than the band
         cls = "negligible"
     else:
         cls = "gain" if (d < 0) == (better == "lower") else "loss"

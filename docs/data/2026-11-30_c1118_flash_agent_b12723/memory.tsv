@@ -1,0 +1,6 @@
+run	seconds	swap_start_mib	swap_highest_mib	lowest_memavailable_mib	highest_swapout_10s_mib
+pre	2457	0	833	315	67
+mbd	1494	0	442	335	63
+pre2	1346	5	8	277	0
+mbd2	1239	8	9	252	0
+mbdnew	1479	21	1109	291	52

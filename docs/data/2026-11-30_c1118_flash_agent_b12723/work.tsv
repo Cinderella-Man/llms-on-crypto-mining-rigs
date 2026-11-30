@@ -1,0 +1,4 @@
+arm	tasks	turns	prompt_read	generated	reread_turns	older_checkpoint_turns	reread_n	reread_s	prompt_s	ttft_max_s	ttft_max_task	ttft_max_turn	ttft_max_reread
+mbd	12	68	39994	25828	0	0	0	0.000	255.461	19.5510	bugfix-python-affine-cipher	1	0
+mbd2	12	62	35235	18584	0	0	0	0.000	232.024	19.4637	bugfix-python-affine-cipher	1	0
+mbdnew	12	65	39762	25659	0	0	0	0.000	252.459	19.4497	bugfix-python-affine-cipher	1	0
