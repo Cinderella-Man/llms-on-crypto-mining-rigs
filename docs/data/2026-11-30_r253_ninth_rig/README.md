@@ -93,7 +93,7 @@ token), Flash-Next's 1.6 times (est. 61.46 against 38.81). The two kernels behin
 read; Flash-Next's Q2_0 experts 195.76 against 53.34, 3.7 times), and the Q8_0 dense products (2,048 × 8,192) 450.54
 against 122.68 µs (3.7 times; Flash-Next's Q3_K `attn_qkv` with its Pascal multi-token kernel 158.77 against 184.81).
 The bench ran the v5 Flash-Next preset's kernel switches, whose multi-token switches name Q3_K, Q5_K and Q6_K, not Q8_0
-or Q4_K; which kernel Qwen3.6's two types took is not known yet. New registry row Q1971 (C1224).
+or Q4_K; which kernel Qwen3.6's two types took is not known yet. New registry row Q1973 (C1226).
 
 ## Part (b): the host's part of Qwen3.6's tensor-split token (rig 1, 16:00–16:28)
 
