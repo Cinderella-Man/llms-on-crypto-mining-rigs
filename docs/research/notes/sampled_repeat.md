@@ -173,7 +173,7 @@ Rig 1 at stock clocks, 20:08–20:36, four loads `ca ta sa cb`
 - **A fourth candidate.** R245 ran on the other rig with its tuned clock profile; this replay ran at stock. A rare wrong
   result from an overclocked card would differ between loads and within one, at random, and would show in a dump as
   one step whose numbers differ. At that request the parting is rare (1 of R245's 6 loads, none of these 4), so a
-  replay under R245's conditions needs more loads: R260 (rig row, Q1937) repeats this run's control on R245's rig with
+  replay under R245's conditions needs more loads: R261 (rig row, Q1937) repeats this run's control on R245's rig with
   its clock profile, about eight loads with the dump on.
 
 **For checks now:** in four loads of one setting every sampled reply, draft and probability repeated, so a lane's

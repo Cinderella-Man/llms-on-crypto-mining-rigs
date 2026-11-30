@@ -29,7 +29,7 @@ apart. Two things it does show:
 
 The parting is rare: at that request 1 of R245's 6 loads parted and none of these 4. The replay ran at stock clocks on
 rig 1; R245 ran on the other rig with its clock profile. Whether the parting needs that profile (a rare wrong result
-from an overclocked card, a fourth cause) is the next rig row, R260 (Q1937): this run's control on R245's rig with
+from an overclocked card, a fourth cause) is the next rig row, R261 (Q1937): this run's control on R245's rig with
 its clock profile, about eight loads with the dump on.
 
 The four extra rounds at 3,328 tokens did not run: the deep lane's client keeps each depth once
