@@ -100,6 +100,11 @@ do. It is the preset's `PRESET_MODEL`, not a tagged line.
   set back, both scored against the reference logits on agent text at depth (KLD, same top token, perplexity). If the
   full line is no further from the reference than the plain one, the stack costs nothing measurable. If it is, the
   difference is what the stack costs, and the lines are taken back one at a time to find it.
+- **Flash-Next's result (C1180, 2026-12-07): no measurable cost.** With every line on, the file is no further from
+  Swift-1.5's Q8_0 than with every `[lossy]` and `[order]` line off, read in long, short and four-token calls (per
+  stretch −0.000280 ± 0.002003, +0.002130 ± 0.001974 and +0.000210 ± 0.001674 KLD); together the lines move the numbers
+  by 0.005160, 0.004584 and 0.006228, one reordering's size, and by 0.021679 over 65,536 tokens, where no reference
+  says which way (Q1981) ([data](data/2026-12-07_c1180_flash_stack/README.md)). Ornith's half waits.
 
 ## The task that runs long
 

@@ -1,0 +1,23 @@
+pass	arm	hop_cast	taper	flash_attn	n_batch	n_ubatch	sparse_lines	call_plans
+L	b	none	none	auto -> enabled	2048	512	0	none logged
+L	a	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 256)	enabled	4096	256	0	4096 tokens head 0 tail 1: 256x16 x12; 4096 tokens head 1 tail 1: 256x16 x12
+L	b2	none	none	auto -> enabled	2048	512	0	none logged
+L	a2	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 256)	enabled	4096	256	0	4096 tokens head 0 tail 1: 256x16 x12; 4096 tokens head 1 tail 1: 256x16 x12
+S	b	none	none	auto -> enabled	1024	512	0	none logged
+S	a	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 256)	enabled	1024	256	0	1024 tokens head 0 tail 1: 256x4 x48; 1024 tokens head 1 tail 1: 64x16 x48
+S	b2	none	none	auto -> enabled	1024	512	0	none logged
+S	a2	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 256)	enabled	1024	256	0	1024 tokens head 0 tail 1: 256x4 x48; 1024 tokens head 1 tail 1: 64x16 x48
+V	b	none	none	auto -> enabled	4	4	0	none logged
+V	a	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 4)	enabled	4	4	0	none logged
+V	b2	none	none	auto -> enabled	4	4	0	none logged
+V	a2	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 4)	enabled	4	4	0	none logged
+Ld	b	none	none	auto -> enabled	2048	512	0	none logged
+Ld	a	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 256)	enabled	4096	256	0	4096 tokens head 0 tail 1: 256x16 x12; 4096 tokens head 1 tail 1: 256x16 x12
+Vd	b	none	none	auto -> enabled	4	4	0	none logged
+Vd	a	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 4)	enabled	4	4	0	none logged
+Sd	b	none	none	auto -> enabled	1024	512	0	none logged
+Sd	a	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 256)	enabled	1024	256	0	1024 tokens head 0 tail 1: 256x4 x48; 1024 tokens head 1 tail 1: 64x16 x48
+W	b	none	none	auto -> enabled	2048	512	0	none logged
+W	a	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 256)	enabled	4096	256	0	4096 tokens head 0 tail 1: 256x16 x8; 4096 tokens head 1 tail 1: 256x16 x8
+W	b2	none	none	auto -> enabled	2048	512	0	none logged
+W	a2	q8_0 before 6,12,18,24,29,35,40,46	short=1400:64,cuts=1 (n_ubatch 256)	enabled	4096	256	0	4096 tokens head 0 tail 1: 256x16 x8; 4096 tokens head 1 tail 1: 256x16 x8

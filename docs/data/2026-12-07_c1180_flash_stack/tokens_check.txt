@@ -1,0 +1,5 @@
+reference q8base/base.agent.kld: magic b'_logits_', n_ctx 8192, n_vocab 248320, n_chunk 12
+work/Ld/base.8192.kld: magic b'_logits_', n_ctx 8192, n_vocab 248320, n_chunk 12, 98304 tokens: the same tokens as the reference
+work/Sd/base.8192.kld: magic b'_logits_', n_ctx 8192, n_vocab 248320, n_chunk 12, 98304 tokens: the same tokens as the reference
+work/Vd/base.8192.kld: magic b'_logits_', n_ctx 8192, n_vocab 248320, n_chunk 12, 98304 tokens: the same tokens as the reference
+work/W/base.65536.kld: magic b'_logits_', n_ctx 65536, n_vocab 248320, n_chunk 1, 65536 tokens: the same tokens as the reference
