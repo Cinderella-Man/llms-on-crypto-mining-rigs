@@ -2,10 +2,17 @@
 # replay.py: replays recorded coding-agent sessions through Qwen3.8-Flash-Next's n-gram table hash (llama.cpp's
 # qwen4exp, `per_layer_token_embd`), so that ple_sim can count the table rows and 4 KiB pages each processed token reads
 # and run them through caches. Standard library plus jinja2.
-#   replay.py prepare --model SHARD1 --table TABLE_SHARD --out DIR (RUN_DIR... | --sessions SESSIONS.jsonl)
+#   replay.py prepare --model SHARD1 --table TABLE_SHARD --out DIR (RUN_DIR... | --sessions SESSIONS.jsonl...
+#                     | --texts LIST) [--last-only] [--dedupe] [--run-by-arm] [--since DATE] [--until DATE]
 #       renders every request of the agent-check traces in each RUN_DIR (proxy.jsonl + proxy.jsonl.bodies.gz), or of
 #       the sessions in a JSONL with messages and tools, with the model's own chat template, twice: the prompt, and
-#       the prompt followed by the recorded reply. Writes
+#       the prompt followed by the recorded reply. --texts takes plain text files instead (one path per line in LIST),
+#       each one session of one request whose prompt is the file and whose reply is empty. --last-only renders only
+#       each session's last request: when every request extends the one before (as in Flash-Next's template, which
+#       keeps earlier reasoning), its prompt and reply hold every token the session processes, once. For runs whose
+#       proxy logs grow across loads: --dedupe keeps a trace only the first time it is seen (by its tag and first
+#       request id), --run-by-arm makes each arm (the tag's first part, one server load) its own run, and
+#       --since/--until keep traces whose first request falls on those UTC dates (YYYY-MM-DD). Writes
 #       DIR/texts.bin (for ple_tok), DIR/requests.json, DIR/traces.tsv, DIR/params.txt (the hash constants and where
 #       the table and the token embeddings sit in their files) and DIR/render.tsv (render checks)
 #   ple_tok SHARD1 DIR/texts.bin DIR/tokens.bin
@@ -22,6 +29,9 @@
 #       the caches; see ple_sim.cpp
 #   replay.py report --out DIR --tables OUTDIR
 #       Markdown tables of the results (OUTDIR/tables.md)
+#   ple_sim --hot CONFIG OUTDIR, then replay.py hot-report --tables OUTDIR [--qd32 23792] [--qd1-us 152]
+#       hot sets (the most-used rows kept apart from the page cache): Markdown tables of ple_sim's hot_reads.tsv
+#       (OUTDIR/tables.md), with the disk time of the reads at queue depth 32 and 1
 import argparse, gzip, json, os, re, struct, sys
 from pathlib import Path
 
@@ -153,22 +163,55 @@ def load_run(run_dir):
     return [(k, sorted(traces[k], key=lambda x: (x[0], x[1]["id"]))) for k in order]
 
 
-def agent_check_sessions(run_dirs):
+def run_labels(run_dirs):
+    """Each run folder's label: its name, or its path below the folders' common parent when names repeat."""
+    names = [Path(r).name for r in run_dirs]
+    if len(set(names)) == len(names):
+        return names
+    common = os.path.commonpath([os.path.abspath(r) for r in run_dirs])
+    return [os.path.relpath(os.path.abspath(r), common).replace(os.sep, "_") for r in run_dirs]
+
+
+def agent_check_sessions(run_dirs, dedupe=False, by_arm=False, since=None, until=None):
     """(run, tag, task, [(turn, id, body, reply, proxy row)]) per agent-check trace, skipping failed requests."""
+    import datetime
+    seen, runs = set(), {}
+    labels = run_labels(run_dirs)
     for run_i, run_dir in enumerate(run_dirs):
         for tag, items in load_run(run_dir):
+            key = (tag, items[0][1]["id"])
+            if dedupe and key in seen:
+                continue
+            seen.add(key)
+            day = datetime.datetime.fromtimestamp(min(x[1]["t_wall"] for x in items), datetime.timezone.utc).date().isoformat()
+            if (since and day < since) or (until and day > until):
+                continue
+            if by_arm:
+                run_i = runs.setdefault((run_dir, tag.split("/")[0]), len(runs))
             reqs = []
             for turn, row, rec in items:
                 if rec is None or not rec.get("reply") or row.get("status") != 200 or row.get("error"):
                     continue
                 reqs.append((turn, row["id"], rec["body"], rec["reply"], row))
-            yield run_i, f"{Path(run_dir).name}/{tag}", tag.split("/")[1], reqs
+            yield run_i, f"{labels[run_dirs.index(run_dir)]}/{tag}", tag.split("/")[1], reqs
 
 
-def jsonl_sessions(path):
-    """The same from a sessions JSONL (one session per line, with messages and tools): every assistant message is the
+def text_sessions(list_path):
+    """Plain text files, one per line of LIST: each a session of one request, the file as its prompt, no reply."""
+    for line in open(list_path):
+        path = line.rstrip("\n")
+        if not path:
+            continue
+        text = open(path, encoding="utf-8", errors="replace").read()
+        if text.strip():
+            label = path.replace(" ", "_").replace("\t", "_")
+            yield 0, label, "text", [(1, label, None, text, {})]
+
+
+def jsonl_sessions(paths):
+    """The same from sessions JSONLs (one session per line, with messages and tools): every assistant message is the
     reply to a request holding the messages before it. All sessions form one run, in file order."""
-    for line in open(path):
+    for line in (l for p in ([paths] if isinstance(paths, str) else paths) for l in open(p)):
         s = json.loads(line)
         msgs, reqs = s["messages"], []
         for i, m in enumerate(msgs):
@@ -201,19 +244,29 @@ def cmd_prepare(a):
     tmpl = env.from_string(kv["tokenizer.chat_template"])
     texts = open(out / "texts.bin", "wb")
     reqs, n_text = [], 0
-    tr_rows = ["trace\trun\ttask\ttag\tn_requests"]
+    tr_rows = ["trace\trun\ttask\ttag\tn_requests\ttask_name"]
     checks = ["tag\tturn\tprompt_chars\tfull_chars\tprefix_ok"]
     tasks = {}
-    source = jsonl_sessions(a.sessions) if a.sessions else agent_check_sessions(a.runs)
+    if a.texts:
+        source = text_sessions(a.texts)
+    elif a.sessions:
+        source = jsonl_sessions(a.sessions[0] if len(a.sessions) == 1 else a.sessions)
+    else:
+        source = agent_check_sessions(a.runs, a.dedupe, a.run_by_arm, a.since, a.until)
     for run_i, tag, task, items in source:
+        if not items:
+            continue
         trace_i = len(tr_rows) - 1
         task_i = tasks.setdefault(task, len(tasks))
-        for turn, rid, body, reply, row in items:
+        for turn, rid, body, reply, row in (items[-1:] if a.last_only else items):
             bad = [0]
-            msgs = norm_messages(body["messages"], bad)
-            tools = body.get("tools")
-            prompt = tmpl.render(messages=msgs, tools=tools, add_generation_prompt=True)
-            full = tmpl.render(messages=msgs + [reply_message(reply, bad)], tools=tools, add_generation_prompt=False)
+            if body is None:  # a plain text (--texts): the prompt, and nothing generated
+                prompt = full = reply
+            else:
+                msgs = norm_messages(body["messages"], bad)
+                tools = body.get("tools")
+                prompt = tmpl.render(messages=msgs, tools=tools, add_generation_prompt=True)
+                full = tmpl.render(messages=msgs + [reply_message(reply, bad)], tools=tools, add_generation_prompt=False)
             ok = full.startswith(prompt)
             checks.append(f"{tag}\t{turn}\t{len(prompt)}\t{len(full)}\t{int(ok)}")
             for t in (prompt, full):
@@ -223,9 +276,9 @@ def cmd_prepare(a):
                          "prefix_ok": ok, "flint_prompt_n": row.get("prompt_n"), "flint_cache_n": row.get("cache_n"),
                          "flint_predicted_n": row.get("predicted_n")})
             n_text += 2
-        tr_rows.append(f"{trace_i}\t{run_i}\t{task_i}\t{tag}\t{len(items)}")
+        tr_rows.append(f"{trace_i}\t{run_i}\t{task_i}\t{tag}\t{len(items)}\t{task}")
     texts.close()
-    runs = [a.sessions] if a.sessions else [Path(r).name for r in a.runs]
+    runs = [a.texts] if a.texts else a.sessions if a.sessions else [Path(r).name for r in a.runs]
     (out / "requests.json").write_text(json.dumps({"runs": runs, "tasks": list(tasks), "requests": reqs}))
     (out / "traces.tsv").write_text("\n".join(tr_rows) + "\n")
     (out / "render.tsv").write_text("\n".join(checks) + "\n")
@@ -377,6 +430,71 @@ def cmd_report(a):
     print(text)
 
 
+def cmd_hot_report(a):
+    """Markdown tables from ple_sim --hot (hot_reads.tsv, hot_sets.tsv): disk reads per token by hot-set size, the
+    share each set removes, and the disk time per 1,000 prompt tokens."""
+    T = Path(a.tables)
+    rows = tsv(T / "hot_reads.tsv")
+    learn = tsv(T / "hot_sets.tsv")
+    R = {(r["set"], float(r["size_gb"]), r["cache"], r["kind"], r["class"]): r for r in rows}
+    sets = list(dict.fromkeys(r["set"] for r in rows))
+    sizes = sorted({float(r["size_gb"]) for r in rows})
+    caches = list(dict.fromkeys(r["cache"] for r in rows))
+    rpt = lambda s, g, c, k, cl="all": float(R[(s, g, c, k, cl)]["reads_per_token"])
+    pct = lambda s, g, c, k, cl="all": 100 * (1 - rpt(s, g, c, k, cl) / rpt(s, 0.0, c, k, cl)) if rpt(s, 0.0, c, k, cl) else 0.0
+    gb = lambda g: f"{g:g} GB"
+    out = []
+    srcs = {r["set"]: (r["rank"], r["sources"]) for r in rows}
+    out.append("\nlearning text per set (tokens and sessions used for each test half; rows read at least once)\n")
+    out.append("| set | rank | sources | half | tokens | sessions | rows read |")
+    out.append("|---|---|---|---|---:|---:|---:|")
+    for l in learn:
+        out.append(f"| {l['set']} | {l['rank']} | {srcs[l['set']][1]} | {l['half']} | {int(l['learning_tokens']):,} | "
+                   f"{int(l['learning_sessions']):,} | {int(l['rows_read']):,} |")
+    for c in caches:
+        for kind in ("prefill", "decode"):
+            out.append(f"\n{kind} tokens, page cache {c}: disk reads per token (share removed against no hot set)\n")
+            out.append("| set | " + " | ".join(gb(g) for g in sizes) + " |")
+            out.append("|---|" + "---:|" * len(sizes))
+            for s in sets:
+                cells = [f"{rpt(s, g, c, kind):.3f}" + ("" if g == 0 else f" ({pct(s, g, c, kind):.1f} %)") for g in sizes]
+                out.append(f"| {s} | " + " | ".join(cells) + " |")
+    shape = [x for x in a.shape if x in sets]
+    if shape:
+        out.append(f"\nthe curve's shape, page cache {caches[0]}: disk reads per token removed per added GB of hot rows, and what "
+                   "the same rows would remove if they were random (the reads still left times the added share of the rows "
+                   "not yet in the set)\n")
+        out.append("| set | kind | step | removed per GB | random rows per GB | ratio |")
+        out.append("|---|---|---|---:|---:|---:|")
+        for s in shape:
+            for kind in ("prefill", "decode"):
+                for g0, g1 in zip(sizes, sizes[1:]):
+                    r0, r1 = rpt(s, g0, caches[0], kind), rpt(s, g1, caches[0], kind)
+                    left = a.table_gb - g0
+                    rnd = r0 * (g1 - g0) / left
+                    out.append(f"| {s} | {kind} | {g0:g} → {g1:g} GB | {(r0 - r1) / (g1 - g0):.3f} | {rnd / (g1 - g0):.3f} | "
+                               f"{(r0 - r1) / rnd:.1f} |")
+    out.append("\nby request, page cache " + caches[0] + ": disk reads per token (share removed)\n")
+    out.append("| set | request | kind | tokens | " + " | ".join(gb(g) for g in sizes) + " |")
+    out.append("|---|---|---|---:|" + "---:|" * len(sizes))
+    for s in sets:
+        for cl in ("run_first", "session_first", "later"):
+            for kind in ("prefill", "decode"):
+                n = int(R[(s, 0.0, caches[0], kind, cl)]["tokens"])
+                cells = [f"{rpt(s, g, caches[0], kind, cl):.3f}" + ("" if g == 0 else f" ({pct(s, g, caches[0], kind, cl):.1f} %)") for g in sizes]
+                out.append(f"| {s} | {cl} | {kind} | {n:,} | " + " | ".join(cells) + " |")
+    out.append(f"\ndisk time of the reads per 1,000 prompt tokens, est. (queue depth 32: {a.qd32:,} reads/s; depth 1: {a.qd1_us:g} µs a read)\n")
+    out.append("| set | page cache | depth | " + " | ".join(gb(g) for g in sizes) + " |")
+    out.append("|---|---|---|" + "---:|" * len(sizes))
+    for s in sets:
+        for c in caches:
+            out.append(f"| {s} | {c} | 32 | " + " | ".join(f"{1000 * rpt(s, g, c, 'prefill') / a.qd32 * 1000:.0f} ms" for g in sizes) + " |")
+            out.append(f"| {s} | {c} | 1 | " + " | ".join(f"{1000 * rpt(s, g, c, 'prefill') * a.qd1_us / 1000:.0f} ms" for g in sizes) + " |")
+    text = "\n".join(out) + "\n"
+    (T / "tables.md").write_text(text)
+    print(text)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -384,7 +502,13 @@ def main():
     s.add_argument("--model", required=True, help="the GGUF shard with the tokenizer and token_embd (shard 1)")
     s.add_argument("--table", required=True, help="the GGUF shard holding per_layer_token_embd")
     s.add_argument("--out", required=True)
-    s.add_argument("--sessions", help="a sessions JSONL (messages and tools per line) instead of agent-check runs")
+    s.add_argument("--sessions", nargs="+", help="sessions JSONLs (messages and tools per line) instead of agent-check runs")
+    s.add_argument("--texts", help="a file listing plain text files, one path a line, instead of sessions")
+    s.add_argument("--last-only", action="store_true", help="render only each session's last request")
+    s.add_argument("--dedupe", action="store_true", help="skip traces already seen in an earlier run folder")
+    s.add_argument("--run-by-arm", action="store_true", help="each arm of a run folder is its own run (server load)")
+    s.add_argument("--since", help="keep traces whose first request is on or after this UTC date (YYYY-MM-DD)")
+    s.add_argument("--until", help="keep traces whose first request is on or before this UTC date (YYYY-MM-DD)")
     s.add_argument("runs", nargs="*", help="agent-check run folders")
     s = sub.add_parser("stream")
     s.add_argument("--out", required=True)
@@ -396,8 +520,15 @@ def main():
     s = sub.add_parser("report")
     s.add_argument("--out", required=True, help="the stream's folder")
     s.add_argument("--tables", required=True, help="ple_sim's output folder")
+    s = sub.add_parser("hot-report")
+    s.add_argument("--tables", required=True, help="ple_sim --hot's output folder")
+    s.add_argument("--qd32", type=int, default=23792, help="the disk's random 4 KiB reads per second at queue depth 32")
+    s.add_argument("--qd1-us", type=float, default=152, help="the disk's time for one random 4 KiB read at depth 1, µs")
+    s.add_argument("--shape", nargs="*", default=["all-df", "generic-df"], help="sets whose curve shape is tabulated")
+    s.add_argument("--table-gb", type=float, default=28.8001, help="the table's size in GB (10^9 bytes)")
     a = ap.parse_args()
-    {"prepare": cmd_prepare, "stream": cmd_stream, "check": cmd_check, "report": cmd_report}[a.cmd](a)
+    {"prepare": cmd_prepare, "stream": cmd_stream, "check": cmd_check, "report": cmd_report,
+     "hot-report": cmd_hot_report}[a.cmd](a)
 
 
 if __name__ == "__main__":

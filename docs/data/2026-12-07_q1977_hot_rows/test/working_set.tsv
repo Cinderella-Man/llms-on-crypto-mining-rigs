@@ -1,0 +1,4 @@
+scope	units	rows_median	rows_max	pages_median	pages_max	GiB_of_pages_median	GiB_of_pages_max	table_share_max
+session	612	49281	222553	50136	223627	0.191	0.853	0.0318
+run	51	315754	508883	314853	499974	1.201	1.907	0.0711
+all	1	2935306	2935306	2365776	2365776	9.025	9.025	0.3365

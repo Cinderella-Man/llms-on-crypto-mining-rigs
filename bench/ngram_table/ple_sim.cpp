@@ -12,7 +12,25 @@
 // session, at every run (a run's sessions in the order they ran), or once for all runs. Belady's optimal policy and
 // CLOCK give bounds at a few sizes, and a static hot-row sidecar is learned on half of the tasks and tested on the
 // other half (and learned on TRAIN_DIR and tested on all). Writes TSV tables to OUTDIR.
+//
+//   ple_sim --hot CONFIG OUTDIR
+// Hot sets kept apart from the page cache (Q1977: the table's most-used rows on a card): a static set of the K rows
+// ranked highest on learning text never reaches the page cache or the disk, and every other row goes through an LRU
+// page cache of a fixed size, cold at each run. Each test session uses a set learned without its exercise (the
+// test's exercises fall in two halves; a learning session of an exercise in the tested half is left out). CONFIG lines:
+//   test DIR                      the test sessions (replay.py stream output)
+//   source NAME DIR...            learning text: one or more stream folders; the DIR "test" is the test set itself
+//   set NAME RANK SOURCE[+...]    a hot set: RANK count (row reads) or df (sessions that read the row) on the sources;
+//                                 RANK random (no learning: a fixed shuffle of all rows), oracle-count or oracle-df
+//                                 (learned on all test sessions, both halves: the best any static set could do)
+//   sizes GB...                   hot-set sizes in GB of 90-byte rows (10^9 bytes); 0 is the baseline
+//   caches MiB...                 page-cache sizes
+//   threads N                     sets evaluated in parallel
+// Writes OUTDIR/hot_reads.tsv, hot_sets.tsv and halves.tsv.
 #include <algorithm>
+#include <atomic>
+#include <random>
+#include <thread>
 #include <cinttypes>
 #include <cstdint>
 #include <cstdio>
@@ -228,9 +246,391 @@ static std::string fmt_bytes(u64 b) {
     return buf;
 }
 
+// ---- hot sets (ple_sim --hot) ----
+
+static std::vector<Rec> read_stream_file(const std::string & d) {
+    std::vector<Rec> v;
+    FILE * f = fopen((d + "/stream.bin").c_str(), "rb");
+    if (!f) { fprintf(stderr, "no %s/stream.bin\n", d.c_str()); exit(1); }
+    Rec r;
+    while (fread(&r, sizeof r, 1, f) == 1) v.push_back(r);
+    fclose(f);
+    return v;
+}
+
+static std::vector<std::string> split_tabs(const std::string & s) {
+    std::vector<std::string> v;
+    size_t a = 0;
+    while (true) {
+        const size_t b = s.find('\t', a);
+        v.push_back(s.substr(a, b == std::string::npos ? std::string::npos : b - a));
+        if (b == std::string::npos) break;
+        a = b + 1;
+    }
+    return v;
+}
+
+struct TraceInfo { int run = 0, task = 0; std::string task_name; };
+
+// traces.tsv: trace, run, task, tag, n_requests[, task_name]
+static std::map<int, TraceInfo> read_traces(const std::string & dir) {
+    std::map<int, TraceInfo> m;
+    std::ifstream f(dir + "/traces.tsv");
+    if (!f) { fprintf(stderr, "no %s/traces.tsv\n", dir.c_str()); exit(1); }
+    std::string line;
+    std::getline(f, line);
+    while (std::getline(f, line)) {
+        const auto v = split_tabs(line);
+        if (v.size() < 3) continue;
+        TraceInfo t;
+        t.run = atoi(v[1].c_str());
+        t.task = atoi(v[2].c_str());
+        t.task_name = v.size() >= 6 ? v[5] : std::to_string(t.task);
+        m[atoi(v[0].c_str())] = t;
+    }
+    return m;
+}
+
+// an agent-check task's exercise ("bugfix-python-phone-number" -> "phone-number"): the same exercise in two languages
+// shares its description, so both land in one half
+static std::string exercise_of(const std::string & task) {
+    if (task.rfind("bugfix-", 0) == 0) {
+        const size_t p = task.find('-', 7);
+        if (p != std::string::npos) return task.substr(p + 1);
+    }
+    return task;
+}
+
+// a learning or test set: every token's rows, its global session id, and each session's half (-1: no test exercise)
+struct RowSet {
+    std::string name;
+    std::vector<u32> rows;      // H per token
+    std::vector<u32> trace;     // global session id per token
+    size_t tokens = 0, sessions = 0;
+};
+
+// the first K rows by score, highest first; ties (and rows never read) in the order of the fixed shuffle perm
+static std::vector<u32> top_rows(const std::vector<u32> & score, const std::vector<u32> & perm, u64 K) {
+    const u32 CAP = 1u << 20;
+    std::vector<u64> hist(CAP, 0);
+    for (u32 s : score) hist[std::min(s, CAP - 1)]++;
+    u64 acc = 0;
+    u32 thr = 0;
+    for (u32 b = CAP; b-- > 0;) {
+        if (acc + hist[b] >= K) { thr = b; break; }
+        acc += hist[b];
+    }
+    std::vector<u64> off(CAP, 0);
+    u64 pos = 0;
+    for (u32 b = CAP; b-- > thr + 1;) { off[b] = pos; pos += hist[b]; }
+    off[thr] = pos;
+    const u64 need = K - pos;
+    std::vector<u32> out(K);
+    u64 taken = 0;
+    for (u32 r : perm) {
+        const u32 b = std::min(score[r], CAP - 1);
+        if (b > thr) out[off[b]++] = r;
+        else if (b == thr && taken < need) { out[off[b]++] = r; ++taken; }
+    }
+    return out;
+}
+
+static int hot_main(int argc, char ** argv) {
+    if (argc < 4) {
+        fprintf(stderr, "usage: %s --hot CONFIG OUTDIR\n", argv[0]);
+        return 1;
+    }
+    const std::string out = argv[3];
+    std::string test_dir;
+    std::vector<std::pair<std::string, std::vector<std::string>>> src_cfg;
+    struct SetCfg { std::string name, rank; std::vector<std::string> sources; };
+    std::vector<SetCfg> sets;
+    std::vector<double> sizes_gb;
+    std::vector<u64> caches;
+    int n_threads = 4;
+    {
+        std::ifstream f(argv[2]);
+        if (!f) { fprintf(stderr, "no config %s\n", argv[2]); return 1; }
+        std::string line;
+        while (std::getline(f, line)) {
+            if (line.find('#') != std::string::npos) line = line.substr(0, line.find('#'));
+            std::istringstream is(line);
+            std::string k;
+            if (!(is >> k)) continue;
+            std::vector<std::string> v;
+            for (std::string x; is >> x;) v.push_back(x);
+            if (k == "test" && v.size() == 1) test_dir = v[0];
+            else if (k == "source" && v.size() >= 2) src_cfg.push_back({ v[0], std::vector<std::string>(v.begin() + 1, v.end()) });
+            else if (k == "set" && v.size() >= 2) {
+                SetCfg s{ v[0], v[1], {} };
+                if (v.size() > 2) {
+                    std::string x = v[2];
+                    for (size_t a = 0;;) {
+                        const size_t b = x.find('+', a);
+                        s.sources.push_back(x.substr(a, b == std::string::npos ? std::string::npos : b - a));
+                        if (b == std::string::npos) break;
+                        a = b + 1;
+                    }
+                }
+                sets.push_back(s);
+            } else if (k == "sizes") for (auto & x : v) sizes_gb.push_back(atof(x.c_str()));
+            else if (k == "caches") for (auto & x : v) caches.push_back((u64) atoll(x.c_str()) << 20);
+            else if (k == "threads" && v.size() == 1) n_threads = std::max(1, atoi(v[0].c_str()));
+            else { fprintf(stderr, "bad config line: %s\n", line.c_str()); return 1; }
+        }
+    }
+    if (test_dir.empty() || sets.empty() || sizes_gb.empty() || caches.empty()) {
+        fprintf(stderr, "the config needs test, set, sizes and caches\n");
+        return 1;
+    }
+    std::sort(sizes_gb.begin(), sizes_gb.end());
+    const Params P = read_params(test_dir + "/params.txt");
+    const int H = (int) P.offs.size();
+    const u64 N = P.table_rows, PG = P.page;
+    const u64 table_pages = (P.table_off + P.table_rows * P.table_rb + PG - 1) / PG;
+    std::vector<u64> Ks;
+    for (double g : sizes_gb) Ks.push_back(std::min<u64>(N, (u64) (g * 1e9 / (double) P.table_rb)));
+    const u64 Kmax = Ks.back();
+
+    // the test set
+    const std::vector<Rec> trec = read_stream_file(test_dir);
+    const auto ttr = read_traces(test_dir);
+    const size_t T = trec.size();
+    std::map<std::string, int> half_of_ex;  // the test's exercises, sorted, alternate between the halves
+    {
+        std::set<std::string> ex;
+        for (auto & kv : ttr) ex.insert(exercise_of(kv.second.task_name));
+        int i = 0;
+        for (auto & e : ex) half_of_ex[e] = i++ % 2;
+    }
+    std::vector<int8_t> half_of_trace;  // by global session id
+    auto half_of = [&](const std::string & task) {
+        auto it = half_of_ex.find(exercise_of(task));
+        return (int8_t) (it == half_of_ex.end() ? -1 : it->second);
+    };
+    RowSet test{ "test" };
+    {
+        std::map<int, u32> gid;
+        test.rows.resize(T * H);
+        test.trace.resize(T);
+        for (size_t i = 0; i < T; ++i) {
+            hash_rows(P, trec[i], &test.rows[i * H]);
+            auto it = gid.find(trec[i].trace);
+            if (it == gid.end()) {
+                it = gid.emplace(trec[i].trace, (u32) half_of_trace.size()).first;
+                half_of_trace.push_back(half_of(ttr.at(trec[i].trace).task_name));
+            }
+            test.trace[i] = it->second;
+        }
+        test.tokens = T;
+        test.sessions = gid.size();
+    }
+    for (u32 r : test.rows) if (r >= N) { fprintf(stderr, "row %u out of range\n", r); return 1; }
+    std::vector<int> run_of(T), kind_of(T), cls_of(T), thalf(T);
+    {
+        std::map<int, int> first_req_run, first_req_trace;
+        for (size_t i = 0; i < T; ++i) {
+            run_of[i] = ttr.at(trec[i].trace).run;
+            kind_of[i] = trec[i].kind;
+            thalf[i] = half_of_trace[test.trace[i]];
+            if (!first_req_run.count(run_of[i])) first_req_run[run_of[i]] = trec[i].req;
+            if (!first_req_trace.count(trec[i].trace)) first_req_trace[trec[i].trace] = trec[i].req;
+        }
+        for (size_t i = 0; i < T; ++i)
+            cls_of[i] = trec[i].req == first_req_run[run_of[i]] ? 0 : trec[i].req == first_req_trace[trec[i].trace] ? 1 : 2;
+    }
+
+    // learning sources
+    std::vector<RowSet> sources;
+    for (auto & sc : src_cfg) {
+        RowSet s{ sc.first };
+        for (auto & d : sc.second) {
+            if (d == "test") {
+                s.rows.insert(s.rows.end(), test.rows.begin(), test.rows.end());
+                s.trace.insert(s.trace.end(), test.trace.begin(), test.trace.end());
+                s.tokens += test.tokens;
+                s.sessions += test.sessions;
+                continue;
+            }
+            const std::vector<Rec> rec = read_stream_file(d);
+            const auto tr = read_traces(d);
+            std::map<int, u32> gid;
+            const size_t base = s.rows.size();
+            s.rows.resize(base + rec.size() * H);
+            for (size_t i = 0; i < rec.size(); ++i) {
+                hash_rows(P, rec[i], &s.rows[base + i * H]);
+                auto it = gid.find(rec[i].trace);
+                if (it == gid.end()) {
+                    it = gid.emplace(rec[i].trace, (u32) half_of_trace.size()).first;
+                    half_of_trace.push_back(half_of(tr.at(rec[i].trace).task_name));
+                }
+                s.trace.push_back(it->second);
+            }
+            s.tokens += rec.size();
+            s.sessions += gid.size();
+        }
+        printf("source %s: %zu tokens, %zu sessions\n", s.name.c_str(), s.tokens, s.sessions);
+        fflush(stdout);
+        sources.push_back(std::move(s));
+    }
+    auto source_index = [&](const std::string & n) {
+        for (size_t i = 0; i < sources.size(); ++i) if (sources[i].name == n) return (int) i;
+        fprintf(stderr, "no source %s\n", n.c_str());
+        exit(1);
+    };
+    for (auto & s : sets) {
+        for (auto & n : s.sources) source_index(n);
+        if ((s.rank == "count" || s.rank == "df") && s.sources.empty()) { fprintf(stderr, "set %s has no sources\n", s.name.c_str()); return 1; }
+    }
+
+    // a fixed shuffle of all rows: the order of ties, and the random set
+    std::vector<u32> perm(N);
+    std::iota(perm.begin(), perm.end(), 0u);
+    {
+        std::mt19937_64 rng(1977);
+        for (u64 i = N - 1; i > 0; --i) std::swap(perm[i], perm[rng() % (i + 1)]);
+    }
+
+    {
+        FILE * f = fopen((out + "/halves.tsv").c_str(), "w");
+        fprintf(f, "exercise\thalf\ttest_sessions\ttest_tokens\n");
+        std::map<std::string, std::pair<std::set<int>, size_t>> per;  // exercise -> (sessions, tokens)
+        for (size_t i = 0; i < T; ++i) {
+            if (i && trec[i].trace == trec[i - 1].trace) { per[exercise_of(ttr.at(trec[i].trace).task_name)].second++; continue; }
+            auto & e = per[exercise_of(ttr.at(trec[i].trace).task_name)];
+            e.first.insert(trec[i].trace);
+            e.second++;
+        }
+        for (auto & kv : half_of_ex)
+            fprintf(f, "%s\t%s\t%zu\t%zu\n", kv.first.c_str(), kv.second ? "B" : "A", per[kv.first].first.size(), per[kv.first].second);
+        fclose(f);
+    }
+
+    const char * cls_name[4] = { "all", "run_first", "session_first", "later" };
+    std::vector<std::string> reads_out(sets.size()), sets_out(sets.size());
+    std::atomic<size_t> next{ 0 };
+    auto work = [&]() {
+        for (size_t si; (si = next++) < sets.size();) {
+            const SetCfg & sc = sets[si];
+            std::string so;
+            // the ranking for each half (0, 1), or one for both
+            std::vector<u32> ord[2];
+            const bool oracle = sc.rank.rfind("oracle-", 0) == 0;
+            const std::string rank = oracle ? sc.rank.substr(7) : sc.rank;
+            if (rank == "random") {
+                ord[0].assign(perm.begin(), perm.begin() + Kmax);
+            } else if (rank == "count" || rank == "df") {
+                for (int h = 0; h < (oracle ? 1 : 2); ++h) {
+                    std::vector<u32> score(N, 0), last;
+                    if (rank == "df") last.assign(N, INF);
+                    std::vector<const RowSet *> use;
+                    if (oracle) use.push_back(&test);
+                    else for (auto & n : sc.sources) use.push_back(&sources[source_index(n)]);
+                    u64 ltok = 0, nsess = 0;
+                    std::vector<uint8_t> seen(half_of_trace.size(), 0);
+                    for (const RowSet * s : use) {
+                        for (size_t t = 0; t < s->trace.size(); ++t) {
+                            const u32 tr = s->trace[t];
+                            if (!oracle && half_of_trace[tr] == h) continue;
+                            ++ltok;
+                            nsess += !seen[tr];
+                            seen[tr] = 1;
+                            const u32 * rr = &s->rows[t * H];
+                            for (int k = 0; k < H; ++k) {
+                                const u32 r = rr[k];
+                                if (rank == "count") score[r] += score[r] != UINT32_MAX;
+                                else if (last[r] != tr) { last[r] = tr; ++score[r]; }
+                            }
+                        }
+                    }
+                    u64 nz = 0;
+                    for (u32 x : score) nz += x != 0;
+                    char buf[256];
+                    snprintf(buf, sizeof buf, "%s\t%s\t%s\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\n", sc.name.c_str(), sc.rank.c_str(),
+                             oracle ? "both" : h ? "B" : "A", ltok, nsess, nz);
+                    so += buf;
+                    ord[h] = top_rows(score, perm, Kmax);
+                }
+            } else {
+                fprintf(stderr, "unknown rank %s\n", sc.rank.c_str());
+                exit(1);
+            }
+            if (ord[1].empty()) ord[1] = ord[0];
+            sets_out[si] = so;
+
+            std::string ro, src_join;
+            for (size_t q = 0; q < sc.sources.size(); ++q) src_join += (q ? "+" : "") + sc.sources[q];
+            if (src_join.empty()) src_join = "-";
+            std::vector<uint8_t> hot(N, 0);
+            u64 prevK = 0;
+            for (size_t ki = 0; ki < Ks.size(); ++ki) {
+                const u64 K = Ks[ki];
+                for (u64 i = prevK; i < K; ++i) { hot[ord[0][i]] |= 1; hot[ord[1][i]] |= 2; }
+                prevK = K;
+                Stream rest{ "rest" };
+                rest.space = table_pages;
+                u64 rows_n[4][2] = {}, hits[4][2] = {}, ntok[4][2] = {};
+                for (size_t i = 0; i < T; ++i) { ntok[0][kind_of[i]]++; ntok[1 + cls_of[i]][kind_of[i]]++; }
+                for (size_t i = 0; i < T; ++i) {
+                    const uint8_t hb = (uint8_t) (1u << (thalf[i] < 0 ? 0 : thalf[i]));
+                    const int kd = kind_of[i], c = 1 + cls_of[i];
+                    for (int k = 0; k < H; ++k) {
+                        const u32 r = test.rows[i * H + k];
+                        rows_n[0][kd]++; rows_n[c][kd]++;
+                        if (hot[r] & hb) { hits[0][kd]++; hits[c][kd]++; continue; }
+                        const u64 o = P.table_off + (u64) r * P.table_rb;
+                        for (u64 p = o / PG; p <= (o + P.table_rb - 1) / PG; ++p) { rest.ids.push_back((u32) p); rest.tok.push_back((u32) i); }
+                    }
+                }
+                const std::vector<u32> d = lru_distances(rest.ids, segments(rest, run_of), rest.space);
+                for (u64 C : caches) {
+                    const u64 items = C / PG;
+                    u64 rd[4][2] = {}, pa[4][2] = {};
+                    for (size_t a = 0; a < d.size(); ++a) {
+                        const size_t i = rest.tok[a];
+                        const int kd = kind_of[i], c = 1 + cls_of[i];
+                        const bool miss = d[a] >= items;
+                        pa[0][kd]++; pa[c][kd]++;
+                        rd[0][kd] += miss; rd[c][kd] += miss;
+                    }
+                    for (int c = 0; c < 4; ++c)
+                        for (int kd = 0; kd < 2; ++kd) {
+                            char buf[512];
+                            snprintf(buf, sizeof buf,
+                                     "%s\t%s\t%s\t%g\t%" PRIu64 "\t%" PRIu64 "\t%s\t%" PRIu64 "\t%s\t%s\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%" PRIu64 "\t%.4f\n",
+                                     sc.name.c_str(), sc.rank.c_str(), src_join.c_str(),
+                                     sizes_gb[ki], K, K * P.table_rb, fmt_bytes(C).c_str(), C, kd ? "decode" : "prefill", cls_name[c],
+                                     ntok[c][kd], rows_n[c][kd], hits[c][kd], pa[c][kd], rd[c][kd],
+                                     ntok[c][kd] ? (double) rd[c][kd] / ntok[c][kd] : 0.0);
+                            ro += buf;
+                        }
+                }
+            }
+            reads_out[si] = ro;
+            printf("set %s done\n", sc.name.c_str());
+            fflush(stdout);
+        }
+    };
+    std::vector<std::thread> pool;
+    for (int t = 0; t < n_threads; ++t) pool.emplace_back(work);
+    for (auto & th : pool) th.join();
+
+    FILE * f = fopen((out + "/hot_reads.tsv").c_str(), "w");
+    fprintf(f, "set\trank\tsources\tsize_gb\thot_rows\thot_bytes\tcache\tcache_bytes\tkind\tclass\ttokens\trow_reads\thot_row_hits\tpage_accesses\tpage_reads\treads_per_token\n");
+    for (auto & s : reads_out) fputs(s.c_str(), f);
+    fclose(f);
+    f = fopen((out + "/hot_sets.tsv").c_str(), "w");
+    fprintf(f, "set\trank\thalf\tlearning_tokens\tlearning_sessions\trows_read\n");
+    for (auto & s : sets_out) fputs(s.c_str(), f);
+    fclose(f);
+    printf("done: %zu test tokens, %zu sessions, %zu sets, %zu sizes\n", T, test.sessions, sets.size(), Ks.size());
+    return 0;
+}
+
 int main(int argc, char ** argv) {
+    if (argc > 1 && std::string(argv[1]) == "--hot") return hot_main(argc, argv);
     if (argc < 3) {
-        fprintf(stderr, "usage: %s DIR OUTDIR [TRAIN_DIR]\n", argv[0]);
+        fprintf(stderr, "usage: %s DIR OUTDIR [TRAIN_DIR]\n       %s --hot CONFIG OUTDIR\n", argv[0], argv[0]);
         return 1;
     }
     const std::string dir = argv[1], out = argv[2];

@@ -6,7 +6,8 @@ it on the CPU. On a host with little RAM most of those rows come from disk, so h
 fast the table's disk has to be. This folder counts them: it replays recorded coding-agent sessions through the
 model's own tokenizer, chat template and n-gram hash, and runs the rows each token reads through simulated caches.
 The first results are in [docs/data/2026-11-03_ngram_replay](../../docs/data/2026-11-03_ngram_replay/README.md)
-(registry row Q228 in [quants/experiments.md](../../quants/experiments.md)).
+(registry row Q228 in [quants/experiments.md](../../quants/experiments.md)); hot sets of the most-used rows, kept on a
+card, are in [docs/data/2026-12-07_q1977_hot_rows](../../docs/data/2026-12-07_q1977_hot_rows/README.md) (Q1977).
 
 ## What a token reads
 
@@ -34,8 +35,15 @@ from the GGUF header (`qwen4exp.ple.*`):
    recorded reply. Tool-call arguments become objects, as llama-server passes them. Two sources:
    - agent-check runs ([bench/agent_check](../agent_check/README.md)): `proxy.jsonl` and `proxy.jsonl.bodies.gz`, one
      session per `<arm>/<task>/<attempt>/<try>` tag, sessions in the order they ran;
-   - a sessions JSONL with `messages` and `tools` per line, as [bench/agentic_data](../agentic_data/README.md)
-     exports: every assistant message is the reply to the messages before it.
+   - sessions JSONLs with `messages` and `tools` per line, as [bench/agentic_data](../agentic_data/README.md)
+     exports: every assistant message is the reply to the messages before it;
+   - plain text files (`--texts LIST`, one path a line): each file is one session of one request, the file as its
+     prompt and nothing generated.
+
+   Options: `--last-only` renders only each session's last request, which holds every token the session processes
+   when each request extends the one before (cheap learning text); for proxy logs that grow across server loads,
+   `--dedupe` keeps each trace once, `--run-by-arm` makes each arm (one load) its own run, and `--since`/`--until`
+   keep traces by the UTC date of their first request. `traces.tsv` names each session's task.
 2. **`ple_tok`** tokenizes both texts with the model's tokenizer through libllama (vocabulary only), as llama-server
    tokenizes a prompt.
 3. **`replay.py stream`** writes the tokens the server processes, with its prompt cache modelled for a hybrid
@@ -71,6 +79,24 @@ from the GGUF header (`qwen4exp.ple.*`):
    would see them), or once for all the sessions given.
 6. **`replay.py report`** writes the main tables as Markdown (`tables.md`).
 
+### Hot sets: `ple_sim --hot CONFIG OUTDIR`
+
+A hot set is a fixed set of the K rows ranked highest on learning text, kept apart from the page cache (on a card):
+its rows never reach the page cache or the disk, and every other row goes through an exact LRU page cache of a fixed
+size, cold at each run. The configuration names the test sessions (`test DIR`), learning sources (`source NAME
+DIR...`, where `test` is the test set itself), the sets (`set NAME RANK SOURCE+SOURCE...` with RANK `count`, the rows'
+reads, `df`, the number of sessions that read them, `random`, or `oracle-count`/`oracle-df`, learned on the test
+itself as an upper bound), the sizes in GB of rows (`sizes`), the page caches in MiB (`caches`) and `threads`.
+
+No test session uses a set learned on its own exercise: the test's exercises, sorted, alternate between two halves (an
+agent-check task's exercise is its name without `bugfix-<language>-`, so both languages of an exercise share a half),
+and a learning session of an exercise in the tested half is left out. Ties, and rows the text never reads, follow one
+fixed shuffle of all rows. It writes `hot_reads.tsv` (per set, size, cache, token kind and request class: tokens, row
+reads, rows found in the hot set, page accesses and disk reads), `hot_sets.tsv` (the learning tokens, sessions and
+rows read per set and half) and `halves.tsv`. **`replay.py hot-report --tables OUTDIR`** turns them into
+`tables.md`: reads per token and the share removed, by request, the curve's shape against random rows, and the disk
+time per 1,000 prompt tokens at queue depth 32 and 1 (`--qd32`, `--qd1-us`; the rig's SSD by default).
+
 ## Running it
 
 CPU only; the whole replay of ~5 million tokens takes about 5 minutes and 5 GB of RAM.
@@ -83,7 +109,8 @@ WORK=<scratch> OUT=<tables> bash docs/data/2026-11-03_ngram_replay/run/replay.sh
 ```
 
 `build.sh` builds a CPU-only libllama from `SRC` at `REF` and links `ple_tok` against it, in the
-`nvidia/cuda:12.9.2-devel-ubuntu24.04` image the fork's builds use (`IMAGE` overrides it). Only the GGUF headers are
+`nvidia/cuda:12.9.2-devel-ubuntu24.04` image the fork's builds use (`IMAGE` overrides it); `SIM_ONLY=1` builds only
+`ple_sim`, which needs no llama.cpp tree. Only the GGUF headers are
 read: the table shard gives the table's offset and row size, shard 1 the hash constants, the template, the tokenizer
 and the token embeddings' layout.
 
@@ -91,7 +118,7 @@ and the token embeddings' layout.
 
 | File | What |
 |---|---|
-| [replay.py](replay.py) | rendering, the prompt-cache model and token stream, the hash check, the Markdown report |
+| [replay.py](replay.py) | rendering, the prompt-cache model and token stream, the hash check, the Markdown reports |
 | [ple_tok.cpp](ple_tok.cpp) | the tokenizer, multithreaded, on libllama with `vocab_only` |
-| [ple_sim.cpp](ple_sim.cpp) | the hash and the caches (LRU stack distances, OPT, CLOCK, the sidecar); standard library only |
+| [ple_sim.cpp](ple_sim.cpp) | the hash and the caches (LRU stack distances, OPT, CLOCK, the sidecar, hot sets); standard library only |
 | [build.sh](build.sh) | the Docker build of both |
