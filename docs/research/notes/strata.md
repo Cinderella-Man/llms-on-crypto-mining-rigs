@@ -29,10 +29,11 @@ preset ([data](../../data/2026-12-15_strata_nine_stages/README.md), registry Q46
   converted to its format, and its two windows in flight run on nine stages, both with exact tokens.
 - **The all-cards engine is not an option.** It does not build for Pascal (tensor-core prompt kernels only) and allows
   2, 3, 4, 6 or 8 cards; and splitting every layer across the rig's nine cards loses over x1 links (Q996, Q1950).
-- **Cards: tight. Host: too much.** A six-layer stage needs ~5.3-5.4 GiB of card at 131,072 tokens before its CUDA
-  context (a P106-090 has 6,068 MiB). On the host the engine keeps est. ~5.6 GiB it cannot give back with nine cards
+- **Cards and host: tight.** A six-layer stage needs ~5.3-5.4 GiB of card at 131,072 tokens before its CUDA
+  context (a P106-090 has 6,068 MiB). On the host, with Strata's defaults, the engine keeps est. ~5.6 GiB with nine cards
   (2,271 MiB private and 440 MiB pinned with one card, ~285 MiB more private a CUDA context, ~82 MiB more pinned a
-  stage), on a 4 GB rig.
+  stage), on a 4 GB rig; most of the private part is CUDA loading every kernel into every context at start, and with
+  `CUDA_MODULE_LOADING=LAZY` nine stages ran in a 2,560 MiB memory cgroup (est. ~2.7-3.3 GiB with nine contexts).
 - **What it would bring and cost on the rig (est.).** It launches 1,576 kernels a decode window (Miner Llama ~2,900-3,200
   a token in the November census), never copies the recurrent state for a draft, and can read the hyper-connections in
   8 bits: est. 11-15 % of a 98 ms step together. Its hand-off between stages is 51,216 B a token in FP32 against Miner
@@ -40,7 +41,7 @@ preset ([data](../../data/2026-12-15_strata_nine_stages/README.md), registry Q46
   As it stands it would be est. 107-118 ms a step against Miner Llama's 98.
 
 The conclusion of this note stands: port the three designs into Miner Llama (Q686 with Q1159, Q439, Q868, Q683,
-Q218) rather than fork. A rig run of Strata's engine (Q1983) waits on cutting its host memory (Q1982).
+Q218) rather than fork. A rig run of Strata's engine (Q1983) can try lazy loading first (Q1982).
 
 ## Strata wins where VRAM runs short and host RAM runs deep
 

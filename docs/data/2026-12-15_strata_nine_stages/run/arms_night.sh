@@ -20,6 +20,9 @@
 #   arms_night.sh e5mtp as e5 (no-JIT build) with our Swift MTP head as Strata's drafter (run/mtp_swift_rt.py)
 #   arms_night.sh e5pw  as e5mtp with two windows in flight (--pipeline-windows 2)
 #   arms_night.sh e5s2  as e5x uncapped with windows of at most 2 tokens (fewer captured window graphs): host memory
+#   arms_night.sh e5pwt as e5pw with STRATA_DECODE_TIMING=1: how many guessed windows held (counts; its times are a 3090's)
+#   arms_night.sh e5lazy as e5x uncapped with CUDA's lazy module and data loading; e1lazy the same on one card
+#   arms_night.sh e5lazy3 as e5lazy in a 3 GiB cgroup; e5lazy2 in 2,560 MiB
 #   arms_night.sh e5b   as e5 at 131,072 tokens of context (the preset's)
 #   arms_night.sh e5b256 as e5b with prompt chunks of 256 (smaller prompt buffers on each stage)
 #   arms_night.sh e5bm  as e5b inside the 3 GiB cgroup
@@ -65,6 +68,16 @@ case ${1:?} in
           $COMMON --ple-io direct --max-context 16384 $NINE --mtp $B/mtp-swift-rt --pipeline-windows 2 ;;
   e5s2) CPUS=0,1 bash $B/run/arm.sh e5s2-9stage-spec2 $B/build-sm61x86-p9/strata "$E9 MALLOC_ARENA_MAX=2" "512:1,4096:1" 128 -- \
           ${COMMON/--spec 4/--spec 2} --ple-io direct --max-context 16384 $NINE ;;
+  e5pwt) bash $B/run/arm.sh e5pwt-9stage-mtp-pipe2-counts $B/build-sm61x86-p9/strata "$E9 STRATA_DECODE_TIMING=1" "512:1,4096:1" 128 -- \
+          $COMMON --ple-io direct --max-context 16384 $NINE --mtp $B/mtp-swift-rt --pipeline-windows 2 ;;
+  e5lazy) CPUS=0,1 bash $B/run/arm.sh e5lazy-9stage-lazy $B/build-sm61x86-p9/strata "$E9 MALLOC_ARENA_MAX=2 CUDA_MODULE_LOADING=LAZY CUDA_MODULE_DATA_LOADING=LAZY" "512:1,4096:1" 128 -- \
+          $COMMON --ple-io direct --max-context 16384 $NINE ;;
+  e1lazy) CPUS=0,1 bash $B/run/arm.sh e1lazy-1gpu-lazy $B/build-sm61x86-p9/strata "STRATA_EMULATE_CC=61 CUDA_VISIBLE_DEVICES=1 MALLOC_ARENA_MAX=2 CUDA_MODULE_LOADING=LAZY CUDA_MODULE_DATA_LOADING=LAZY" "512:1" 32 -- \
+          $COMMON --ple-io direct --max-context 16384 ;;
+  e5lazy3) CAP=3G CPUS=0,1 bash $B/run/arm.sh e5lazy3-9stage-lazy-3g $B/build-sm61x86-p9/strata "$E9 MALLOC_ARENA_MAX=2 CUDA_MODULE_LOADING=LAZY CUDA_MODULE_DATA_LOADING=LAZY" "512:1,4096:1" 128 -- \
+          $COMMON --ple-io direct --max-context 16384 $NINE ;;
+  e5lazy2) CAP=2560M CPUS=0,1 bash $B/run/arm.sh e5lazy2-9stage-lazy-2560m $B/build-sm61x86-p9/strata "$E9 MALLOC_ARENA_MAX=2 CUDA_MODULE_LOADING=LAZY CUDA_MODULE_DATA_LOADING=LAZY" "512:1,4096:1" 128 -- \
+          $COMMON --ple-io direct --max-context 16384 $NINE ;;
   e5b)  bash $B/run/arm.sh e5b-9stage-131k-sm61 $B/build-sm61-p9/strata "$E9" "512:1,4096:1" 128 -- \
           $COMMON --ple-io direct --max-context 131072 $NINE ;;
   e5b256) bash $B/run/arm.sh e5b256-9stage-131k-chunk256-sm61 $B/build-sm61-p9/strata "$E9" "512:1,4096:1" 128 -- \

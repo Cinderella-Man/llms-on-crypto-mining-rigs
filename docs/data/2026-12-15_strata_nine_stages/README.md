@@ -31,10 +31,14 @@ arch=compute_61,code=sm_86`, so no JIT). Both gave the same tokens.
   and at 131,072 tokens of context. A later stage may not share the primary card (the engine refuses it).
 - **On the card**, a stage holding six layers needs ~5.3-5.4 GiB at 131,072 tokens before its CUDA context (table
   below); a P106-090 has 6,068 MiB. The head card with a drafter does not fit as split here.
-- **On the host** the engine needs more than a 4 GB rig has: 2,271 MiB of private memory and 440 MiB pinned with one
-  card and one stage, ~285 MiB more private for each further CUDA context and ~82 MiB more pinned for each further
-  stage; est. ~5.6 GiB for nine cards and nine stages. Nine stages were killed by the out-of-memory killer in a 3 GiB
-  memory cgroup (three CUDA contexts) and ran at a 4 GiB cap.
+- **On the host**, with Strata's defaults, the engine needs more than a 4 GB rig has: 2,271 MiB of private memory and
+  440 MiB pinned with one card and one stage, ~285 MiB more private for each further CUDA context and ~82 MiB more
+  pinned for each further stage; est. ~5.6 GiB for nine cards and nine stages. Nine stages were killed by the
+  out-of-memory killer in a 3 GiB memory cgroup (three CUDA contexts). Most of the private part is CUDA loading every
+  kernel into every context at start, which Strata asks for (`CUDA_MODULE_LOADING=EAGER` unless the caller sets it):
+  with `CUDA_MODULE_LOADING=LAZY` a context costs ~17 MiB instead of ~285, every card holds ~260 MiB less, and nine
+  stages ran in a 3 GiB and a 2,560 MiB cgroup (peak 2,387 and 2,386 MiB) with the same tokens; est. ~2.7-3.3 GiB
+  with nine contexts.
 - **It launches 1,576 kernels a decode window** with its Pascal code (three stages, windows of up to four tokens).
 - Its hand-off between stages is 12,804 FP32 values a token, 51,216 B (`include/strata/core/verify.hpp:255`,
   `handoff_floats`).
@@ -60,6 +64,9 @@ no copy in RAM); the n-gram table read from the disk (`--ple-io direct`) except 
 | e2 | 2, one a card | 16,384 | runs | 2,522 / 656 |
 | e5s2 | 9, windows of up to 2 tokens | 16,384 | the same tokens | 2,815 / 1,231 |
 | e5mtp | 9, with the Swift MTP head as Strata's drafter (below) | 16,384 | **the same tokens as plain greedy**; drafts accepted 73 of 159 and 78 of 147 | 2,824 / 1,231 |
+| e5lazy | 9, as e5x with `CUDA_MODULE_LOADING=LAZY CUDA_MODULE_DATA_LOADING=LAZY` | 16,384 | the same tokens; ~260 MiB less on every card | 1,267 / 1,231 |
+| e5lazy3, e5lazy2 | as e5lazy in a 3 GiB and a 2,560 MiB cgroup | 16,384 | **run**; the same tokens; cgroup peak 2,387 and 2,386 MiB | 1,265 / 1,231 |
+| e1lazy | 1, as e1 with lazy loading | 16,384 | runs | 1,233 / 440 |
 | e5pw | 9, the drafter, **two windows in flight** (`--pipeline-windows 2`) | 16,384 | the same tokens; "9 stages overlap across windows" | 2,929 / 1,233 |
 | e5pwt | as e5pw with `STRATA_DECODE_TIMING=1` | 16,384 | a guessed window tried on 8 of 55 and 16 of 51 windows, 4 and 7 of them on the path ([pipeline_window_counts.txt](pipeline_window_counts.txt)) | — |
 
