@@ -1,0 +1,31 @@
+metric	depth	arm	control	loads	control_loads	spread	delta	percent	class
+generation	0	fu	pu	24.80 24.85	23.46 23.31	0.15	1.44	6.2	gain
+generation	0	pg	pu	17.89	23.46 23.31	—	-5.50	-23.5	no class (one load)
+generation	0	fg	pu	19.70	23.46 23.31	—	-3.69	-15.8	no class (one load)
+generation	0	fr	pu	20.35	23.46 23.31	—	-3.03	-13.0	no class (one load)
+generation	0	p1	pu	12.82	23.46 23.31	—	-10.56	-45.2	no class (one load)
+generation	0	f1	pu	13.73	23.46 23.31	—	-9.66	-41.3	no class (one load)
+generation_all	all	fu	pu	24.80 24.85	23.46 23.31	0.15	1.44	6.2	gain
+generation_all	all	pg	pu	17.89	23.46 23.31	—	-5.50	-23.5	no class (one load)
+generation_all	all	fg	pu	19.70	23.46 23.31	—	-3.69	-15.8	no class (one load)
+generation_all	all	fr	pu	20.35	23.46 23.31	—	-3.03	-13.0	no class (one load)
+generation_all	all	p1	pu	12.82	23.46 23.31	—	-10.56	-45.2	no class (one load)
+generation_all	all	f1	pu	13.73	23.46 23.31	—	-9.66	-41.3	no class (one load)
+step_pass1	0	fu	pu	108.56 108.23	102.34 103.55	1.21	5.44	5.3	loss
+step_pass1	0	pg	pu	132.89	102.34 103.55	—	29.94	29.1	no class (one load)
+step_pass1	0	fg	pu	140.30	102.34 103.55	—	37.35	36.3	no class (one load)
+step_pass1	0	fr	pu	131.05	102.34 103.55	—	28.10	27.3	no class (one load)
+step_pass1	0	p1	pu	78.18	102.34 103.55	—	-24.77	-24.1	no class (the draft differs)
+step_pass1	0	f1	pu	74.23	102.34 103.55	—	-28.71	-27.9	no class (the draft differs)
+step_pass2	0	fu	pu	104.28 104.19	98.80 98.90	0.10	5.38	5.4	loss
+step_pass2	0	pg	pu	130.94	98.80 98.90	—	32.09	32.5	no class (one load)
+step_pass2	0	fg	pu	127.68	98.80 98.90	—	28.83	29.2	no class (one load)
+step_pass2	0	fr	pu	128.35	98.80 98.90	—	29.50	29.8	no class (one load)
+step_pass2	0	p1	pu	77.80	98.80 98.90	—	-21.05	-21.3	no class (the draft differs)
+step_pass2	0	f1	pu	71.48	98.80 98.90	—	-27.37	-27.7	no class (the draft differs)
+prompt	0	fu	pu	53.1 50.0	50.1 52.5	3.1	0.2	0.5	negligible
+prompt	0	pg	pu	48.5	50.1 52.5	—	-2.8	-5.5	no class (one load)
+prompt	0	fg	pu	46.5	50.1 52.5	—	-4.8	-9.4	no class (one load)
+prompt	0	fr	pu	48.9	50.1 52.5	—	-2.4	-4.8	no class (one load)
+prompt	0	p1	pu	47.8	50.1 52.5	—	-3.5	-6.8	no class (one load)
+prompt	0	f1	pu	50.8	50.1 52.5	—	-0.5	-1.1	no class (one load)

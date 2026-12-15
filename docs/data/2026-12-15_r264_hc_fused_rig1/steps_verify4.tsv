@@ -1,0 +1,4 @@
+trace	devices	passes_min	groups_step	us_step	hc_groups_step	hc_us_step
+pg	9	226	2385.00	101413.02	480.00	16495.31
+fg	9	201	1723.00	101186.38	106.00	19421.04
+fr	9	201	1723.00	101157.04	106.00	19460.03

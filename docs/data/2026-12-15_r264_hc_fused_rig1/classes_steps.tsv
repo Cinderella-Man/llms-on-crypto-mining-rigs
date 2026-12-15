@@ -1,0 +1,5 @@
+measure	arm	base	arm_runs	base_runs	arm_requests	base_requests	arm_mean	base_mean	arm_spread	base_spread	diff	diff_pct	class
+ms a decode step, middle context all cells	hcf	pre	117.42 117.60	113.97 113.09	62 69	67 64	117.510	113.531	0.17	0.89	3.979	+3.5 %	loss
+ms a decode step, middle context 0 to 3,999 cells	hcf	pre	120.65 118.01	117.14 113.14	16 20	17 16	119.330	115.141	2.64	4.00	4.190	+3.6 %	loss
+ms a decode step, middle context 4,000 to 7,999 cells	hcf	pre	116.96 117.33	113.39 112.98	42 43	44 41	117.147	113.186	0.37	0.41	3.961	+3.5 %	loss
+ms a decode step, middle context 8,000 to 15,999 cells	hcf	pre	118.51 120.08	115.15 115.18	4 6	6 7	119.298	115.167	1.57	0.03	4.132	+3.6 %	loss

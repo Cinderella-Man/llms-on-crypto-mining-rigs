@@ -1,0 +1,14 @@
+measure	arm	base	arm_runs	base_runs	arm_mean	base_mean	arm_spread	base_spread	diff	diff_pct	class
+minutes a task at equal work	hcf	pre	1.52 1.54	1.48 1.48	1.53	1.48	0.02	0	+0.05	+3.4 %	loss
+generation tok/s	hcf	pre	27.87 27.95	28.88 29.14	27.91	29.01	0.08	0.26	-1.1	-3.8 %	loss
+prompt tok/s	hcf	pre	154 146.7	156 153.8	150.3	154.9	7.3	2.2	-4.55	-2.9 %	negligible
+first token median s	hcf	pre	2.39 2.4	2.49 2.67	2.395	2.58	0.01	0.18	-0.185	-7.2 %	gain
+first token p90 s	hcf	pre	8.34 8.42	8.61 8.38	8.38	8.495	0.08	0.23	-0.115	-1.4 %	negligible
+first token on a task's first turn, median s	hcf	pre	5.05 4.96	5.06 4.96	5.005	5.01	0.09	0.1	-0.005	-0.1 %	negligible
+prompt tokens read a task	hcf	pre	3041 3092	3358 3160	3066	3259	51	198	-192.5	-5.9 %	negligible
+reply tokens re-read a task	hcf	pre	0 0	0 0	0	0	0	0	+0	—	negligible
+prompt s of the turns that re-read a reply, a task	hcf	pre	0 0	0 0	0	0	0	0	+0	—	negligible
+longest first-token wait s	hcf	pre	20.11 19.86	19.75 19.67	19.98	19.71	0.25	0.08	+0.275	+1.4 %	loss
+card joules a task at equal work	hcf	pre	31930 32248	31078 30976	3.209e+04	3.103e+04	318	102	+1062	+3.4 %	loss
+card joules a task	hcf	pre	28564 34440	31326 32200	3.15e+04	3.176e+04	5876	874	-261	-0.8 %	negligible
+card joules a generated token	hcf	pre	17.48 16.47	16.75 16.09	16.98	16.42	1.01	0.66	+0.555	+3.4 %	negligible
