@@ -45,8 +45,9 @@ is changed through the environment:
 **An arm is a named setting.** `ARMS="dense sparse"` with `ARM_ENV_dense=GGML_CUDA_FATTN_SPARSE_PASCAL=0` and
 `ARM_ENV_sparse=GGML_CUDA_FATTN_SPARSE_PASCAL=1` compares the sparse Pascal attention off and on. Besides
 `ARM_ENV_<arm>` an arm can set `ARM_DRAFT_<arm>` (on or off), `ARM_CTX_<arm>` and `ARM_UB_<arm>` (131,072 tokens need
-`-ub 256` on nine 6 GB cards), `ARM_ARGS_<arm>` (flags, as `ARGS_SET`) and `ARM_BIN_<arm>` (its own llama-server, so that two
-builds alternate in one run; its `--version` goes to `build-<arm>.txt`). The first arm is the control.
+`-ub 256` on nine 6 GB cards), `ARM_ARGS_<arm>` (flags, as `ARGS_SET`), `ARM_BIN_<arm>` (its own llama-server, so that two
+builds alternate in one run; its `--version` goes to `build-<arm>.txt`) and `ARM_MODEL_<arm>` (its own model file, the
+first shard, so that two files alternate in one run; `loads.tsv` names each load's file). The first arm is the control.
 
 **Loads alternate.** One untimed warm-up load of the first arm comes first, because the first load on an idle rig
 runs slower than later ones (registry row Q1055). Then every arm loads once per repetition (`REPS`, default 2):

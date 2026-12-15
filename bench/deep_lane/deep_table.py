@@ -214,7 +214,14 @@ if first.get('model'):
     if os.path.exists(os.path.join(A.src, 'build.txt')):
         with open(os.path.join(A.src, 'build.txt'), errors='replace') as f:
             build = next((line.strip() for line in f if line.startswith('version')), '')
-    md += [f'Model file `{first["model"]}`' + (f', llama-server {build}' if build else '') + '.', '']
+    files = {}  # arm -> its model file (ARM_MODEL_<arm>), in the arms' order
+    for a in arms:
+        files.setdefault(loads[by_arm[a][0]].get('model', ''), []).append(a)
+    if len(files) > 1:
+        what = 'Model files ' + '; '.join(f'`{m}` ({", ".join(a)})' for m, a in files.items())
+    else:
+        what = f'Model file `{first["model"]}`'
+    md += [what + (f', llama-server {build}' if build else '') + '.', '']
 md += [f'{" or ".join(n_predict)} tokens per request at temperature 0, each request twice per load (pass 1 is the first '
        f'request at a new depth, pass 2 the same request again). Timed loads, in their order: {", ".join(timed)}.', '',
        '| Arm | Loads | Draft | Context | Its own variables and flags |', '|---|---|---|---:|---|']

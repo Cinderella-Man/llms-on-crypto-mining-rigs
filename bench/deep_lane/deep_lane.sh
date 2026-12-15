@@ -26,7 +26,8 @@
 #             STOP_CMD runs after every server stop (e.g. "docker rm -f NAME")
 # Env, the arms: ARMS (names of letters, digits and _; default "base", the preset as it is). Per arm:
 #   ARM_ENV_<arm> "NAME=value ..."; ARM_DRAFT_<arm> on|off; ARM_CTX_<arm>, ARM_UB_<arm>; ARM_ARGS_<arm> (as ARGS_SET);
-#   ARM_BIN_<arm> the arm's own llama-server in place of BIN (binary or folder: two builds in one run)
+#   ARM_BIN_<arm> the arm's own llama-server in place of BIN (binary or folder: two builds in one run);
+#   ARM_MODEL_<arm> the arm's own model file (its first shard) in place of MODEL (two files in one run)
 # Env, the run:
 #   REPS (2) loads per arm, alternated: warm, then every arm once per repetition. LOADS ("name:arm ...") sets
 #   another order. WARM (1): one untimed load of the first arm first, at WARM_DEPTHS (0). A load whose
@@ -132,7 +133,7 @@ drop_flags() {  # drop_flags REGEX: removes the flags that match from LINE, each
   LINE=("${out[@]}")
 }
 
-arm_config() {  # arm_config ARM: the arm's environment (ENVS), server line (LINE), A_BIN, A_ENV, A_ARGS, A_DRAFT, A_CTX, A_UB
+arm_config() {  # arm_config ARM: the arm's environment (ENVS), server line (LINE), A_BIN, A_MODEL, A_ENV, A_ARGS, A_DRAFT, A_CTX, A_UB
   local v w ub
   v=ARM_ENV_$1; A_ENV=${!v:-}
   v=ARM_DRAFT_$1; A_DRAFT=${!v:-$DRAFT}
@@ -141,6 +142,7 @@ arm_config() {  # arm_config ARM: the arm's environment (ENVS), server line (LIN
   v=ARM_ARGS_$1; A_ARGS=${!v:-}
   v=ARM_BIN_$1; A_BIN=${!v:-$BIN}
   [ -d "$A_BIN" ] && A_BIN=$A_BIN/llama-server
+  v=ARM_MODEL_$1; A_MODEL=${!v:-$MODEL}
   ENVS=()
   for w in $PRESET_ENV; do [[ " ${ENV_DROP:-} " == *" ${w%%=*} "* ]] || ENVS+=("$w"); done
   # shellcheck disable=SC2206
@@ -218,9 +220,9 @@ stop_server() {  # the server, then its watchdog; the watchdog's table goes to O
 start_server() {  # start_server LOAD: the server on ENVS and LINE; 0 when /health answers
   local log=$OUT/server-$1.log t0
   if curl -sf -m 5 "http://127.0.0.1:$PORT/health" > /dev/null; then say "a server already answers on port $PORT"; return 1; fi
-  echo "=== $(date -Is) $1: ${RUNNER:+$RUNNER }env ${ENVS[*]} $A_BIN -m $MODEL ${LINE[*]} --host 127.0.0.1 --port $PORT" >> "$log"
+  echo "=== $(date -Is) $1: ${RUNNER:+$RUNNER }env ${ENVS[*]} $A_BIN -m $A_MODEL ${LINE[*]} --host 127.0.0.1 --port $PORT" >> "$log"
   # shellcheck disable=SC2086
-  $RUNNER env "${ENVS[@]}" "$A_BIN" -m "$MODEL" "${LINE[@]}" --host 127.0.0.1 --port "$PORT" >> "$log" 2>&1 < /dev/null &
+  $RUNNER env "${ENVS[@]}" "$A_BIN" -m "$A_MODEL" "${LINE[@]}" --host 127.0.0.1 --port "$PORT" >> "$log" 2>&1 < /dev/null &
   SRV=$!
   wd_start "$1" || return 1
   t0=$(date +%s)
@@ -250,7 +252,7 @@ combine() {  # OUT/requests.csv: every finished or running load's requests, in t
 load_line() {  # load_line TIMED: the load's line in loads.tsv (1, 0 for the warm-up, "stopped" for a stop)
   local line="${ENVS[*]} ${LINE[*]}"  # as it ran, the draft named by its file alone
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$arm" "$1" "$VALID" "$A_DRAFT" "$A_CTX" \
-    "$A_UB" "$CACHE" "$N_PREDICT" "$started" "$LOAD_S" "$(basename "$MODEL")" "$A_ENV" "$A_ARGS" \
+    "$A_UB" "$CACHE" "$N_PREDICT" "$started" "$LOAD_S" "$(basename "$A_MODEL")" "$A_ENV" "$A_ARGS" \
     "${line//$MODEL_DRAFT/$(basename "$MODEL_DRAFT")}" "$A_BIN" >> "$OUT/loads.tsv"
 }
 
@@ -321,10 +323,12 @@ for arm in $ARMS; do
   arm_config "$arm"
   [ "$A_DRAFT" = on ] && drafts=1
   say "arm $arm: draft $A_DRAFT, context $A_CTX, -ub $A_UB${A_ENV:+, $A_ENV}${A_ARGS:+, $A_ARGS}"
-  say "  ${RUNNER:+$RUNNER }env ${ENVS[*]} $A_BIN -m $MODEL ${LINE[*]}"
+  say "  ${RUNNER:+$RUNNER }env ${ENVS[*]} $A_BIN -m $A_MODEL ${LINE[*]}"
   settings="$settings|$arm: ${ENVS[*]} ${LINE[*]}"
   [ "$A_BIN" = "$BIN" ] || settings="$settings bin $A_BIN"
+  [ "$A_MODEL" = "$MODEL" ] || settings="$settings model $A_MODEL"
   OWN_BINS="${OWN_BINS:-} $arm=$A_BIN"
+  [ "$A_MODEL" = "$MODEL" ] || OWN_MODELS="${OWN_MODELS:-} $arm=$A_MODEL"
   [ -n "$A_CTX" ] && [ $((max_depth + N_PREDICT)) -gt "$A_CTX" ] \
     && refuse "arm $arm: depth $max_depth + $N_PREDICT tokens does not fit its context of $A_CTX"
 done
@@ -340,6 +344,7 @@ for f in $TEXT; do [ -r "$f" ] || fail "no recorded text at $f"; done
 if [ -z "$RUNNER" ]; then  # with a RUNNER the paths are the runner's own
   [ -x "$BIN" ] || fail "no llama-server at $BIN"
   [ -r "$MODEL" ] || fail "no model file at $MODEL"
+  for am in ${OWN_MODELS:-}; do [ -r "${am#*=}" ] || fail "no model file at ${am#*=} (arm ${am%%=*})"; done
   [ "$drafts" = 0 ] || [ -r "$MODEL_DRAFT" ] || fail "no draft file at $MODEL_DRAFT"
   "$BIN" --version > "$OUT/build.txt" 2>&1 < /dev/null || true
   for ab in ${OWN_BINS:-}; do  # an arm with its own build: build-<arm>.txt
