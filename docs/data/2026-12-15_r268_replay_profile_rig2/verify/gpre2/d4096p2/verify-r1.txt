@@ -1,0 +1,85 @@
+756 device evals: 756 decode-sized (< 1000000000.0 ms), 0 larger; ~84 decode steps
+decode: 91.70 ms of GPU time per token summed over cards, 7.6 µs per span subtracted (≈ 10.91 tok/s if the cards ran back to back with no gaps)
+per card, ms per token: 0:11.24 1:11.31 2:10.73 3:11.51 4:8.55 5:10.42 6:9.69 7:10.22 8:8.03
+spans shorter than the event cost: 16443 of 200340 (8.2 %)
+
+by first op of the launch group (ms/token, share):
+    44.32  48.3 %  MUL_MAT
+    20.34  22.2 %  MUL_MAT_ID
+     8.93   9.7 %  GATED_DELTA_NET
+     8.04   8.8 %  FLASH_ATTN_EXT
+     1.68   1.8 %  SCALE
+     0.97   1.1 %  RMS_NORM
+     0.86   0.9 %  TOP_K
+     0.76   0.8 %  GDN_CONV
+     0.62   0.7 %  LIGHTNING_INDEXER
+     0.60   0.7 %  CPY
+     0.60   0.7 %  MUL
+     0.58   0.6 %  SOFT_MAX
+     0.55   0.6 %  DSV4_HC_PRE
+     0.54   0.6 %  ADD
+     0.52   0.6 %  CONT
+
+by weight type (ms/token, share):
+    27.04  29.5 %  (no weights)
+    21.85  23.8 %  q2_0
+    12.27  13.4 %  bf16
+    11.42  12.5 %  q3_K
+     4.93   5.4 %  iq4_xs
+     4.48   4.9 %  q5_K
+     2.93   3.2 %  q4_K
+     2.74   3.0 %  f32
+     1.62   1.8 %  q6_K
+     0.45   0.5 %  q2_0+q3_K
+     0.38   0.4 %  q4_0
+     0.29   0.3 %  iq4_xs+q3_K
+     0.26   0.3 %  iq4_nl
+     0.26   0.3 %  q5_0
+     0.23   0.2 %  iq4_xs+q2_0
+
+top launch groups (ms/token, share, label):
+    11.28  12.3 %  MUL_MAT_ID+MUL_MAT_ID+SWIGLU ffn_gate_exps:q2_0:2560x640 ffn_up_exps:q2_0:2560x640
+     7.28   7.9 %  MUL_MAT_ID ffn_down_exps:q2_0:640x2560
+     4.63   5.0 %  MUL_MAT attn_qkv:q3_K:2560x10240
+     3.96   4.3 %  MUL_MAT attn_gate:q3_K:2560x6144
+     3.13   3.4 %  MUL_MAT output:q5_K:2560x248320
+     2.60   2.8 %  MUL_MAT hc_ffn_up:bf16:320x10240
+     2.58   2.8 %  MUL_MAT hc_attn_up:bf16:320x10240
+     2.55   2.8 %  MUL_MAT hc_attn_down:bf16:10240x320
+     2.53   2.8 %  MUL_MAT hc_ffn_down:bf16:10240x320
+     2.45   2.7 %  MUL_MAT ffn_gate_inp:f32:2560x512
+     1.90   2.1 %  MUL_MAT ssm_out:iq4_xs:6144x2560
+     1.85   2.0 %  MUL_MAT attn_qkv:iq4_xs:2560x10240
+     1.84   2.0 %  MUL_MAT attn_q:q3_K:2560x12288
+     1.78   1.9 %  MUL_MAT_ID+MUL_MAT_ID+SWIGLU+MUL_MAT+MUL_MAT+SWIGLU ffn_gate_exps:q2_0:2560x640 ffn_up_exps:q2_0:2560x640 ffn_gate_shexp:q2_0:2560x640 ffn_up_shexp:q2
+     1.54   1.7 %  MUL_MAT ssm_out:q4_K:6144x2560
+     1.28   1.4 %  SCALE+SIGMOID+SCALE+DSV4_HC_POST hc_inject
+     0.88   1.0 %  MUL_MAT attn_output:q6_K:6144x2560
+     0.76   0.8 %  GDN_CONV+CPY gdn_conv
+     0.71   0.8 %  MUL_MAT attn_output:q5_K:6144x2560
+     0.68   0.7 %  FLASH_ATTN_EXT node_2111
+     0.68   0.7 %  FLASH_ATTN_EXT node_4201
+     0.68   0.7 %  FLASH_ATTN_EXT node_549
+     0.68   0.7 %  FLASH_ATTN_EXT node_4729
+     0.67   0.7 %  FLASH_ATTN_EXT node_2639
+     0.67   0.7 %  FLASH_ATTN_EXT node_5235
+     0.67   0.7 %  FLASH_ATTN_EXT node_1583
+     0.67   0.7 %  FLASH_ATTN_EXT node_3145
+     0.67   0.7 %  FLASH_ATTN_EXT node_3673
+     0.67   0.7 %  FLASH_ATTN_EXT node_1077
+     0.66   0.7 %  FLASH_ATTN_EXT node_5763
+     0.65   0.7 %  MUL_MAT attn_q:iq4_xs:2560x12288
+     0.65   0.7 %  FLASH_ATTN_EXT node_6291
+     0.62   0.7 %  LIGHTNING_INDEXER indexer_score
+     0.57   0.6 %  MUL_MAT attn_output:q4_K:6144x2560
+     0.56   0.6 %  SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs
+     0.55   0.6 %  DSV4_HC_PRE hc_mixed
+     0.54   0.6 %  TOP_K indexer_top_k
+     0.54   0.6 %  MUL_MAT ssm_out:q3_K:6144x2560
+     0.53   0.6 %  MUL_MAT ssm_out:q5_K:6144x2560
+     0.44   0.5 %  MUL_MAT attn_qkv:q4_K:2560x10240
+
+per token (one decode step):
+  timed spans, summed over cards       91.70 ms, 7.6 µs per span subtracted
+  wall, this run (host clock)         141.38 ms median, 141.48 ms mean (83 intervals of card 0's graph 0)
+summary: mode=group steps=84 devices=9 decode_evals=756 used_evals=756 skipped=0 sum_ms=91.701 evals_ms=109.827 evals_corr_ms=91.701 wall_run_ms=141.376 event_us=7.600

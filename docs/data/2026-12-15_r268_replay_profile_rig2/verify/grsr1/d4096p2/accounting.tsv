@@ -1,0 +1,19 @@
+trace	cards	passes	where	ms_per_pass
+verify-r1	cards 0 to 7	84	the head's product	0.000
+verify-r1	cards 0 to 7	84	the sampling chain after the product	0.000
+verify-r1	cards 0 to 7	84	the output's hyper-connection products	0.000
+verify-r1	cards 0 to 7	84	GATED_DELTA_NET	5.777
+verify-r1	cards 0 to 7	84	GDN_CONV	0.000
+verify-r1	cards 0 to 7	84	copies of the PLE conv history (cache_ple_r)	0.006
+verify-r1	cards 0 to 7	84	routed experts	19.431
+verify-r1	cards 0 to 7	84	shared expert, router, hyper-connections	17.978
+verify-r1	cards 0 to 7	84	everything else	40.288
+verify-r1	card 8	84	the head's product	3.125
+verify-r1	card 8	84	the sampling chain after the product	0.818
+verify-r1	card 8	84	the output's hyper-connection products	0.108
+verify-r1	card 8	84	GATED_DELTA_NET	0.163
+verify-r1	card 8	84	GDN_CONV	0.000
+verify-r1	card 8	84	copies of the PLE conv history (cache_ple_r)	0.000
+verify-r1	card 8	84	routed experts	0.871
+verify-r1	card 8	84	shared expert, router, hyper-connections	0.787
+verify-r1	card 8	84	everything else	2.105

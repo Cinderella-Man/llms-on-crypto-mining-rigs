@@ -1,0 +1,40 @@
+trace	cards	passes	part	ms_per_pass
+verify-r1	cards 0 to 7	104	routed experts	19.149
+verify-r1	cards 0 to 7	104	shared expert	3.430
+verify-r1	cards 0 to 7	104	hyper-connections (BF16)	12.315
+verify-r1	cards 0 to 7	104	router	2.321
+verify-r1	cards 0 to 7	104	attention and recurrent projections	22.232
+verify-r1	cards 0 to 7	104	Gated DeltaNet state and conv	8.642
+verify-r1	cards 0 to 7	104	attention (FLASH_ATTN_EXT)	0.898
+verify-r1	cards 0 to 7	104	output layer	0.000
+verify-r1	cards 0 to 7	104	token embeddings	0.000
+verify-r1	cards 0 to 7	104	other ops without weights	5.928
+verify-r1	cards 0 to 7	104	other weights	0.760
+verify-r1	cards 0 to 7	104	sum of the parts	75.675
+verify-r1	card 8	104	routed experts	0.829
+verify-r1	card 8	104	shared expert	0.169
+verify-r1	card 8	104	hyper-connections (BF16)	0.530
+verify-r1	card 8	104	router	0.099
+verify-r1	card 8	104	attention and recurrent projections	0.834
+verify-r1	card 8	104	Gated DeltaNet state and conv	0.246
+verify-r1	card 8	104	attention (FLASH_ATTN_EXT)	0.081
+verify-r1	card 8	104	output layer	3.129
+verify-r1	card 8	104	token embeddings	0.000
+verify-r1	card 8	104	other ops without weights	1.278
+verify-r1	card 8	104	other weights	0.147
+verify-r1	card 8	104	sum of the parts	7.342
+verify-r1	all cards	104	routed experts	19.978
+verify-r1	all cards	104	shared expert	3.599
+verify-r1	all cards	104	hyper-connections (BF16)	12.844
+verify-r1	all cards	104	router	2.420
+verify-r1	all cards	104	attention and recurrent projections	23.066
+verify-r1	all cards	104	Gated DeltaNet state and conv	8.889
+verify-r1	all cards	104	attention (FLASH_ATTN_EXT)	0.979
+verify-r1	all cards	104	output layer	3.129
+verify-r1	all cards	104	token embeddings	0.000
+verify-r1	all cards	104	other ops without weights	7.206
+verify-r1	all cards	104	other weights	0.907
+verify-r1	all cards	104	sum of the parts	83.017
+verify-r1	card 8	104	by position: before the head's product	3.330
+verify-r1	card 8	104	by position: the head's product	3.129
+verify-r1	card 8	104	by position: after the head's product	0.883

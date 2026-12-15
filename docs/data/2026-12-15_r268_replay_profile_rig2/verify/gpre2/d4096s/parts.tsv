@@ -1,0 +1,40 @@
+trace	cards	passes	part	ms_per_pass
+verify-r1	cards 0 to 7	73	routed experts	19.175
+verify-r1	cards 0 to 7	73	shared expert	3.437
+verify-r1	cards 0 to 7	73	hyper-connections (BF16)	12.407
+verify-r1	cards 0 to 7	73	router	2.371
+verify-r1	cards 0 to 7	73	attention and recurrent projections	22.411
+verify-r1	cards 0 to 7	73	Gated DeltaNet state and conv	8.688
+verify-r1	cards 0 to 7	73	attention (FLASH_ATTN_EXT)	7.468
+verify-r1	cards 0 to 7	73	output layer	0.000
+verify-r1	cards 0 to 7	73	token embeddings	0.000
+verify-r1	cards 0 to 7	73	other ops without weights	6.867
+verify-r1	cards 0 to 7	73	other weights	0.754
+verify-r1	cards 0 to 7	73	sum of the parts	83.576
+verify-r1	card 8	73	routed experts	0.835
+verify-r1	card 8	73	shared expert	0.170
+verify-r1	card 8	73	hyper-connections (BF16)	0.527
+verify-r1	card 8	73	router	0.099
+verify-r1	card 8	73	attention and recurrent projections	0.826
+verify-r1	card 8	73	Gated DeltaNet state and conv	0.246
+verify-r1	card 8	73	attention (FLASH_ATTN_EXT)	0.661
+verify-r1	card 8	73	output layer	3.128
+verify-r1	card 8	73	token embeddings	0.000
+verify-r1	card 8	73	other ops without weights	1.454
+verify-r1	card 8	73	other weights	0.149
+verify-r1	card 8	73	sum of the parts	8.096
+verify-r1	all cards	73	routed experts	20.010
+verify-r1	all cards	73	shared expert	3.607
+verify-r1	all cards	73	hyper-connections (BF16)	12.935
+verify-r1	all cards	73	router	2.470
+verify-r1	all cards	73	attention and recurrent projections	23.237
+verify-r1	all cards	73	Gated DeltaNet state and conv	8.934
+verify-r1	all cards	73	attention (FLASH_ATTN_EXT)	8.129
+verify-r1	all cards	73	output layer	3.128
+verify-r1	all cards	73	token embeddings	0.000
+verify-r1	all cards	73	other ops without weights	8.321
+verify-r1	all cards	73	other weights	0.902
+verify-r1	all cards	73	sum of the parts	91.672
+verify-r1	card 8	73	by position: before the head's product	3.996
+verify-r1	card 8	73	by position: the head's product	3.128
+verify-r1	card 8	73	by position: after the head's product	0.972

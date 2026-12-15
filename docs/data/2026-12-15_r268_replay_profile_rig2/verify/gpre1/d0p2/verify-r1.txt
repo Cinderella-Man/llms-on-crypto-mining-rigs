@@ -1,0 +1,85 @@
+927 device evals: 927 decode-sized (< 1000000000.0 ms), 0 larger; ~103 decode steps
+decode: 83.21 ms of GPU time per token summed over cards, 7.6 µs per span subtracted (≈ 12.02 tok/s if the cards ran back to back with no gaps)
+per card, ms per token: 0:10.42 1:9.85 2:10.06 3:10.10 4:7.88 5:9.78 6:8.29 7:9.49 8:7.34
+spans shorter than the event cost: 20708 of 245655 (8.4 %)
+
+by first op of the launch group (ms/token, share):
+    44.22  53.1 %  MUL_MAT
+    19.99  24.0 %  MUL_MAT_ID
+     8.91  10.7 %  GATED_DELTA_NET
+     1.65   2.0 %  SCALE
+     1.04   1.2 %  RMS_NORM
+     0.98   1.2 %  FLASH_ATTN_EXT
+     0.76   0.9 %  GDN_CONV
+     0.58   0.7 %  CPY
+     0.58   0.7 %  MUL
+     0.54   0.7 %  SOFT_MAX
+     0.54   0.6 %  ADD
+     0.53   0.6 %  CONT
+     0.52   0.6 %  DSV4_HC_PRE
+     0.45   0.5 %  TOP_K
+     0.24   0.3 %  SET_ROWS
+
+by weight type (ms/token, share):
+    21.51  25.9 %  q2_0
+    19.00  22.8 %  (no weights)
+    12.25  14.7 %  bf16
+    11.37  13.7 %  q3_K
+     4.92   5.9 %  iq4_xs
+     4.49   5.4 %  q5_K
+     2.93   3.5 %  q4_K
+     2.72   3.3 %  f32
+     1.62   1.9 %  q6_K
+     0.45   0.5 %  q2_0+q3_K
+     0.38   0.5 %  q4_0
+     0.28   0.3 %  iq4_xs+q3_K
+     0.26   0.3 %  iq4_nl
+     0.25   0.3 %  q5_0
+     0.22   0.3 %  iq4_xs+q2_0
+
+top launch groups (ms/token, share, label):
+    11.09  13.3 %  MUL_MAT_ID+MUL_MAT_ID+SWIGLU ffn_gate_exps:q2_0:2560x640 ffn_up_exps:q2_0:2560x640
+     7.16   8.6 %  MUL_MAT_ID ffn_down_exps:q2_0:640x2560
+     4.62   5.5 %  MUL_MAT attn_qkv:q3_K:2560x10240
+     3.95   4.8 %  MUL_MAT attn_gate:q3_K:2560x6144
+     3.14   3.8 %  MUL_MAT output:q5_K:2560x248320
+     2.60   3.1 %  MUL_MAT hc_ffn_up:bf16:320x10240
+     2.60   3.1 %  MUL_MAT hc_attn_up:bf16:320x10240
+     2.55   3.1 %  MUL_MAT hc_attn_down:bf16:10240x320
+     2.52   3.0 %  MUL_MAT hc_ffn_down:bf16:10240x320
+     2.42   2.9 %  MUL_MAT ffn_gate_inp:f32:2560x512
+     1.90   2.3 %  MUL_MAT ssm_out:iq4_xs:6144x2560
+     1.84   2.2 %  MUL_MAT attn_qkv:iq4_xs:2560x10240
+     1.82   2.2 %  MUL_MAT attn_q:q3_K:2560x12288
+     1.74   2.1 %  MUL_MAT_ID+MUL_MAT_ID+SWIGLU+MUL_MAT+MUL_MAT+SWIGLU ffn_gate_exps:q2_0:2560x640 ffn_up_exps:q2_0:2560x640 ffn_gate_shexp:q2_0:2560x640 ffn_up_shexp:q2
+     1.54   1.9 %  MUL_MAT ssm_out:q4_K:6144x2560
+     1.32   1.6 %  SCALE+SIGMOID+SCALE+DSV4_HC_POST hc_inject
+     0.88   1.1 %  MUL_MAT attn_output:q6_K:6144x2560
+     0.76   0.9 %  GDN_CONV+CPY gdn_conv
+     0.71   0.9 %  MUL_MAT attn_output:q5_K:6144x2560
+     0.66   0.8 %  MUL_MAT attn_q:iq4_xs:2560x12288
+     0.56   0.7 %  MUL_MAT attn_output:q4_K:6144x2560
+     0.54   0.6 %  MUL_MAT ssm_out:q3_K:6144x2560
+     0.53   0.6 %  SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs
+     0.52   0.6 %  MUL_MAT ssm_out:q5_K:6144x2560
+     0.52   0.6 %  DSV4_HC_PRE hc_mixed
+     0.44   0.5 %  MUL_MAT attn_qkv:q4_K:2560x10240
+     0.44   0.5 %  MUL_MAT ssm_out:q6_K:6144x2560
+     0.43   0.5 %  MUL_MAT attn_gate:q2_0:2560x6144
+     0.39   0.5 %  MUL_MAT attn_q:q2_0:2560x12288
+     0.38   0.5 %  MUL_MAT hc_attn_inject:bf16:10240x4
+     0.38   0.5 %  MUL_MAT ffn_down_shexp:q4_0:640x2560
+     0.37   0.4 %  MUL_MAT attn_gate:iq4_xs:2560x6144
+     0.37   0.4 %  MUL_MAT hc_ffn_inject:bf16:10240x4
+     0.34   0.4 %  MUL_MAT ffn_down_shexp:q2_0:640x2560
+     0.34   0.4 %  MUL_MAT indexer.q_proj:bf16:2560x512
+     0.33   0.4 %  MUL_MAT+MUL_MAT+SWIGLU ffn_gate_shexp:q2_0:2560x640 ffn_up_shexp:q3_K:2560x640
+     0.32   0.4 %  MUL_MAT ssm_alpha:bf16:2560x48
+     0.31   0.4 %  CPY hop_wide
+     0.31   0.4 %  TOP_K top_k
+     0.31   0.4 %  MUL_MAT+MUL_MAT+SWIGLU ffn_gate_shexp:q3_K:2560x640 ffn_up_shexp:q3_K:2560x640
+
+per token (one decode step):
+  timed spans, summed over cards       83.21 ms, 7.6 µs per span subtracted
+  wall, this run (host clock)         131.37 ms median, 131.74 ms mean (102 intervals of card 0's graph 0)
+summary: mode=group steps=103 devices=9 decode_evals=927 used_evals=927 skipped=0 sum_ms=83.206 evals_ms=101.332 evals_corr_ms=83.206 wall_run_ms=131.366 event_us=7.600

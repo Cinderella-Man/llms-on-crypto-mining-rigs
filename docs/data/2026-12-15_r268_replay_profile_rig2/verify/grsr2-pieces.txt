@@ -1,0 +1,11 @@
+piece 0: 2859 rows, 1 main passes, 397.7 to 1205.0 ms -> (not a generation request)
+piece 1: 85 rows, 0 main passes, 17207.4 to 17207.4 ms -> (not a generation request)
+piece 2: 54017 rows, 18 main passes, 23015.8 to 29416.8 ms -> (not a generation request)
+piece 3: 334872 rows, 110 main passes, 33679.3 to 49610.3 ms -> d0p1
+piece 4: 328750 rows, 108 main passes, 53862.6 to 68567.5 ms -> d0p2
+piece 5: 296632 rows, 97 main passes, 73071.6 to 86464.6 ms -> d0s
+piece 6: 50795 rows, 17 main passes, 91581.4 to 152213.9 ms -> (not a generation request)
+piece 7: 276617 rows, 91 main passes, 156468.0 to 171020.2 ms -> d4096p1
+piece 8: 273822 rows, 90 main passes, 175290.2 to 188476.1 ms -> d4096p2
+piece 9: 235683 rows, 77 main passes, 192815.4 to 204110.0 ms -> d4096s
+6 generation requests of 6 names

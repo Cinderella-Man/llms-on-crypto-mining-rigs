@@ -1,0 +1,1311 @@
+table	depth	request	load	name	value
+step	d0p1	d0p1	pre1	ms_a_step	103.390
+step	d0p1	d0p1	pre2	ms_a_step	103.360
+step	d0p1	d0p1	rsr1	ms_a_step	103.656
+step	d0p1	d0p1	rsr2	ms_a_step	103.527
+step	d0p1	d0p1	hpre1	ms_a_step	104.101
+step	d0p1	d0p1	hpre2	ms_a_step	103.870
+step	d0p1	d0p1	hrsr1	ms_a_step	103.823
+step	d0p1	d0p1	hrsr2	ms_a_step	103.418
+step	d0p2	d0p2	pre1	ms_a_step	98.697
+step	d0p2	d0p2	pre2	ms_a_step	98.651
+step	d0p2	d0p2	rsr1	ms_a_step	98.887
+step	d0p2	d0p2	rsr2	ms_a_step	98.816
+step	d0p2	d0p2	hpre1	ms_a_step	99.149
+step	d0p2	d0p2	hpre2	ms_a_step	99.197
+step	d0p2	d0p2	hrsr1	ms_a_step	99.290
+step	d0p2	d0p2	hrsr2	ms_a_step	99.288
+step	d0s	d0s	pre1	ms_a_step	101.548
+step	d0s	d0s	pre2	ms_a_step	107.166
+step	d0s	d0s	rsr1	ms_a_step	101.653
+step	d0s	d0s	rsr2	ms_a_step	101.371
+step	d0s	d0s	hpre1	ms_a_step	102.681
+step	d0s	d0s	hpre2	ms_a_step	101.915
+step	d0s	d0s	hrsr1	ms_a_step	102.369
+step	d0s	d0s	hrsr2	ms_a_step	101.406
+step	d4096p1	d4096p1	pre1	ms_a_step	115.694
+step	d4096p1	d4096p1	pre2	ms_a_step	126.957
+step	d4096p1	d4096p1	rsr1	ms_a_step	116.605
+step	d4096p1	d4096p1	rsr2	ms_a_step	116.769
+step	d4096p1	d4096p1	hpre1	ms_a_step	118.054
+step	d4096p1	d4096p1	hpre2	ms_a_step	116.767
+step	d4096p1	d4096p1	hrsr1	ms_a_step	117.241
+step	d4096p1	d4096p1	hrsr2	ms_a_step	117.122
+step	d4096p2	d4096p2	pre1	ms_a_step	107.680
+step	d4096p2	d4096p2	pre2	ms_a_step	108.907
+step	d4096p2	d4096p2	rsr1	ms_a_step	109.019
+step	d4096p2	d4096p2	rsr2	ms_a_step	109.498
+step	d4096p2	d4096p2	hpre1	ms_a_step	109.946
+step	d4096p2	d4096p2	hpre2	ms_a_step	111.379
+step	d4096p2	d4096p2	hrsr1	ms_a_step	109.245
+step	d4096p2	d4096p2	hrsr2	ms_a_step	109.494
+step	d4096s	d4096s	pre1	ms_a_step	110.329
+step	d4096s	d4096s	pre2	ms_a_step	121.208
+step	d4096s	d4096s	rsr1	ms_a_step	110.705
+step	d4096s	d4096s	rsr2	ms_a_step	110.828
+step	d4096s	d4096s	hpre1	ms_a_step	110.365
+step	d4096s	d4096s	hpre2	ms_a_step	110.800
+step	d4096s	d4096s	hrsr1	ms_a_step	110.907
+step	d4096s	d4096s	hrsr2	ms_a_step	111.033
+split	d0p1	d0p1	hpre1	step	103.951
+split	d0p1	d0p1	hpre1	verify pass: span	88.682
+split	d0p1	d0p1	hpre1	verify pass: GPU time, nine cards	85.142
+split	d0p1	d0p1	hpre1	verify pass: the rest of its span	3.541
+split	d0p1	d0p1	hpre1	the draft's part (step − verify span)	15.269
+split	d0p1	d0p1	hpre1	steps	105.000
+split	d0p1	d0p1	hpre2	step	103.853
+split	d0p1	d0p1	hpre2	verify pass: span	88.852
+split	d0p1	d0p1	hpre2	verify pass: GPU time, nine cards	85.292
+split	d0p1	d0p1	hpre2	verify pass: the rest of its span	3.560
+split	d0p1	d0p1	hpre2	the draft's part (step − verify span)	15.001
+split	d0p1	d0p1	hpre2	steps	105.000
+split	d0p1	d0p1	hrsr1	step	103.715
+split	d0p1	d0p1	hrsr1	verify pass: span	88.918
+split	d0p1	d0p1	hrsr1	verify pass: GPU time, nine cards	85.378
+split	d0p1	d0p1	hrsr1	verify pass: the rest of its span	3.540
+split	d0p1	d0p1	hrsr1	the draft's part (step − verify span)	14.797
+split	d0p1	d0p1	hrsr1	steps	105.000
+split	d0p1	d0p1	hrsr2	step	103.267
+split	d0p1	d0p1	hrsr2	verify pass: span	88.973
+split	d0p1	d0p1	hrsr2	verify pass: GPU time, nine cards	85.431
+split	d0p1	d0p1	hrsr2	verify pass: the rest of its span	3.543
+split	d0p1	d0p1	hrsr2	the draft's part (step − verify span)	14.293
+split	d0p1	d0p1	hrsr2	steps	105.000
+split	d0p2	d0p2	hpre1	step	100.026
+split	d0p2	d0p2	hpre1	verify pass: span	87.535
+split	d0p2	d0p2	hpre1	verify pass: GPU time, nine cards	84.010
+split	d0p2	d0p2	hpre1	verify pass: the rest of its span	3.526
+split	d0p2	d0p2	hpre1	the draft's part (step − verify span)	12.491
+split	d0p2	d0p2	hpre1	steps	104.000
+split	d0p2	d0p2	hpre2	step	100.078
+split	d0p2	d0p2	hpre2	verify pass: span	87.528
+split	d0p2	d0p2	hpre2	verify pass: GPU time, nine cards	84.020
+split	d0p2	d0p2	hpre2	verify pass: the rest of its span	3.507
+split	d0p2	d0p2	hpre2	the draft's part (step − verify span)	12.551
+split	d0p2	d0p2	hpre2	steps	104.000
+split	d0p2	d0p2	hrsr1	step	100.095
+split	d0p2	d0p2	hrsr1	verify pass: span	87.570
+split	d0p2	d0p2	hrsr1	verify pass: GPU time, nine cards	84.057
+split	d0p2	d0p2	hrsr1	verify pass: the rest of its span	3.513
+split	d0p2	d0p2	hrsr1	the draft's part (step − verify span)	12.525
+split	d0p2	d0p2	hrsr1	steps	104.000
+split	d0p2	d0p2	hrsr2	step	100.105
+split	d0p2	d0p2	hrsr2	verify pass: span	87.599
+split	d0p2	d0p2	hrsr2	verify pass: GPU time, nine cards	84.081
+split	d0p2	d0p2	hrsr2	verify pass: the rest of its span	3.518
+split	d0p2	d0p2	hrsr2	the draft's part (step − verify span)	12.506
+split	d0p2	d0p2	hrsr2	steps	104.000
+split	d0s	d0s	hpre1	step	103.473
+split	d0s	d0s	hpre1	verify pass: span	87.657
+split	d0s	d0s	hpre1	verify pass: GPU time, nine cards	84.106
+split	d0s	d0s	hpre1	verify pass: the rest of its span	3.551
+split	d0s	d0s	hpre1	the draft's part (step − verify span)	15.816
+split	d0s	d0s	hpre1	steps	93.000
+split	d0s	d0s	hpre2	step	102.854
+split	d0s	d0s	hpre2	verify pass: span	87.553
+split	d0s	d0s	hpre2	verify pass: GPU time, nine cards	84.006
+split	d0s	d0s	hpre2	verify pass: the rest of its span	3.547
+split	d0s	d0s	hpre2	the draft's part (step − verify span)	15.301
+split	d0s	d0s	hpre2	steps	93.000
+split	d0s	d0s	hrsr1	step	103.167
+split	d0s	d0s	hrsr1	verify pass: span	87.804
+split	d0s	d0s	hrsr1	verify pass: GPU time, nine cards	84.258
+split	d0s	d0s	hrsr1	verify pass: the rest of its span	3.546
+split	d0s	d0s	hrsr1	the draft's part (step − verify span)	15.363
+split	d0s	d0s	hrsr1	steps	93.000
+split	d0s	d0s	hrsr2	step	102.223
+split	d0s	d0s	hrsr2	verify pass: span	87.770
+split	d0s	d0s	hrsr2	verify pass: GPU time, nine cards	84.223
+split	d0s	d0s	hrsr2	verify pass: the rest of its span	3.546
+split	d0s	d0s	hrsr2	the draft's part (step − verify span)	14.453
+split	d0s	d0s	hrsr2	steps	93.000
+split	d4096p1	d4096p1	hpre1	step	116.518
+split	d4096p1	d4096p1	hpre1	verify pass: span	97.320
+split	d4096p1	d4096p1	hpre1	verify pass: GPU time, nine cards	93.712
+split	d4096p1	d4096p1	hpre1	verify pass: the rest of its span	3.609
+split	d4096p1	d4096p1	hpre1	the draft's part (step − verify span)	19.197
+split	d4096p1	d4096p1	hpre1	steps	84.000
+split	d4096p1	d4096p1	hpre2	step	115.153
+split	d4096p1	d4096p1	hpre2	verify pass: span	97.367
+split	d4096p1	d4096p1	hpre2	verify pass: GPU time, nine cards	93.768
+split	d4096p1	d4096p1	hpre2	verify pass: the rest of its span	3.599
+split	d4096p1	d4096p1	hpre2	the draft's part (step − verify span)	17.786
+split	d4096p1	d4096p1	hpre2	steps	84.000
+split	d4096p1	d4096p1	hrsr1	step	115.449
+split	d4096p1	d4096p1	hrsr1	verify pass: span	97.525
+split	d4096p1	d4096p1	hrsr1	verify pass: GPU time, nine cards	93.923
+split	d4096p1	d4096p1	hrsr1	verify pass: the rest of its span	3.602
+split	d4096p1	d4096p1	hrsr1	the draft's part (step − verify span)	17.924
+split	d4096p1	d4096p1	hrsr1	steps	84.000
+split	d4096p1	d4096p1	hrsr2	step	115.314
+split	d4096p1	d4096p1	hrsr2	verify pass: span	97.562
+split	d4096p1	d4096p1	hrsr2	verify pass: GPU time, nine cards	93.963
+split	d4096p1	d4096p1	hrsr2	verify pass: the rest of its span	3.599
+split	d4096p1	d4096p1	hrsr2	the draft's part (step − verify span)	17.753
+split	d4096p1	d4096p1	hrsr2	steps	84.000
+split	d4096p2	d4096p2	hpre1	step	110.897
+split	d4096p2	d4096p2	hpre1	verify pass: span	96.019
+split	d4096p2	d4096p2	hpre1	verify pass: GPU time, nine cards	92.464
+split	d4096p2	d4096p2	hpre1	verify pass: the rest of its span	3.555
+split	d4096p2	d4096p2	hpre1	the draft's part (step − verify span)	14.878
+split	d4096p2	d4096p2	hpre1	steps	86.000
+split	d4096p2	d4096p2	hpre2	step	112.357
+split	d4096p2	d4096p2	hpre2	verify pass: span	95.979
+split	d4096p2	d4096p2	hpre2	verify pass: GPU time, nine cards	92.417
+split	d4096p2	d4096p2	hpre2	verify pass: the rest of its span	3.562
+split	d4096p2	d4096p2	hpre2	the draft's part (step − verify span)	16.378
+split	d4096p2	d4096p2	hpre2	steps	86.000
+split	d4096p2	d4096p2	hrsr1	step	110.173
+split	d4096p2	d4096p2	hrsr1	verify pass: span	96.027
+split	d4096p2	d4096p2	hrsr1	verify pass: GPU time, nine cards	92.464
+split	d4096p2	d4096p2	hrsr1	verify pass: the rest of its span	3.563
+split	d4096p2	d4096p2	hrsr1	the draft's part (step − verify span)	14.147
+split	d4096p2	d4096p2	hrsr1	steps	86.000
+split	d4096p2	d4096p2	hrsr2	step	110.418
+split	d4096p2	d4096p2	hrsr2	verify pass: span	96.199
+split	d4096p2	d4096p2	hrsr2	verify pass: GPU time, nine cards	92.628
+split	d4096p2	d4096p2	hrsr2	verify pass: the rest of its span	3.570
+split	d4096p2	d4096p2	hrsr2	the draft's part (step − verify span)	14.219
+split	d4096p2	d4096p2	hrsr2	steps	86.000
+split	d4096s	d4096s	hpre1	step	111.169
+split	d4096s	d4096s	hpre1	verify pass: span	95.868
+split	d4096s	d4096s	hpre1	verify pass: GPU time, nine cards	92.288
+split	d4096s	d4096s	hpre1	verify pass: the rest of its span	3.579
+split	d4096s	d4096s	hpre1	the draft's part (step − verify span)	15.301
+split	d4096s	d4096s	hpre1	steps	73.000
+split	d4096s	d4096s	hpre2	step	111.725
+split	d4096s	d4096s	hpre2	verify pass: span	95.892
+split	d4096s	d4096s	hpre2	verify pass: GPU time, nine cards	92.270
+split	d4096s	d4096s	hpre2	verify pass: the rest of its span	3.623
+split	d4096s	d4096s	hpre2	the draft's part (step − verify span)	15.833
+split	d4096s	d4096s	hpre2	steps	73.000
+split	d4096s	d4096s	hrsr1	step	111.775
+split	d4096s	d4096s	hrsr1	verify pass: span	96.108
+split	d4096s	d4096s	hrsr1	verify pass: GPU time, nine cards	92.521
+split	d4096s	d4096s	hrsr1	verify pass: the rest of its span	3.587
+split	d4096s	d4096s	hrsr1	the draft's part (step − verify span)	15.667
+split	d4096s	d4096s	hrsr1	steps	73.000
+split	d4096s	d4096s	hrsr2	step	111.872
+split	d4096s	d4096s	hrsr2	verify pass: span	96.162
+split	d4096s	d4096s	hrsr2	verify pass: GPU time, nine cards	92.580
+split	d4096s	d4096s	hrsr2	verify pass: the rest of its span	3.583
+split	d4096s	d4096s	hrsr2	the draft's part (step − verify span)	15.710
+split	d4096s	d4096s	hrsr2	steps	73.000
+buckets	d0p1	d0p1	gpre1	the head's product	3.127
+buckets	d0p1	d0p1	gpre2	the head's product	3.129
+buckets	d0p1	d0p1	grsr1	the head's product	3.121
+buckets	d0p1	d0p1	grsr2	the head's product	3.122
+buckets	d0p1	d0p1	gpre1	the sampling chain after the product	0.880
+buckets	d0p1	d0p1	gpre2	the sampling chain after the product	0.883
+buckets	d0p1	d0p1	grsr1	the sampling chain after the product	0.843
+buckets	d0p1	d0p1	grsr2	the sampling chain after the product	0.839
+buckets	d0p1	d0p1	gpre1	the output's hyper-connection products	0.106
+buckets	d0p1	d0p1	gpre2	the output's hyper-connection products	0.104
+buckets	d0p1	d0p1	grsr1	the output's hyper-connection products	0.107
+buckets	d0p1	d0p1	grsr2	the output's hyper-connection products	0.108
+buckets	d0p1	d0p1	gpre1	GATED_DELTA_NET	8.893
+buckets	d0p1	d0p1	gpre2	GATED_DELTA_NET	8.888
+buckets	d0p1	d0p1	grsr1	GATED_DELTA_NET	5.767
+buckets	d0p1	d0p1	grsr2	GATED_DELTA_NET	5.758
+buckets	d0p1	d0p1	gpre1	GDN_CONV	0.754
+buckets	d0p1	d0p1	gpre2	GDN_CONV	0.768
+buckets	d0p1	d0p1	grsr1	GDN_CONV	0.000
+buckets	d0p1	d0p1	grsr2	GDN_CONV	0.000
+buckets	d0p1	d0p1	gpre1	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d0p1	d0p1	gpre2	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d0p1	d0p1	grsr1	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d0p1	d0p1	grsr2	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d0p1	d0p1	gpre1	routed experts	19.984
+buckets	d0p1	d0p1	gpre2	routed experts	19.978
+buckets	d0p1	d0p1	grsr1	routed experts	19.958
+buckets	d0p1	d0p1	grsr2	routed experts	19.951
+buckets	d0p1	d0p1	gpre1	shared expert, router, hyper-connections	18.907
+buckets	d0p1	d0p1	gpre2	shared expert, router, hyper-connections	18.864
+buckets	d0p1	d0p1	grsr1	shared expert, router, hyper-connections	18.760
+buckets	d0p1	d0p1	grsr2	shared expert, router, hyper-connections	18.751
+buckets	d0p1	d0p1	gpre1	everything else	30.383
+buckets	d0p1	d0p1	gpre2	everything else	30.335
+buckets	d0p1	d0p1	grsr1	everything else	34.199
+buckets	d0p1	d0p1	grsr2	everything else	34.200
+buckets	d0p1	d0p1	gpre1	the pass	83.102
+buckets	d0p1	d0p1	gpre2	the pass	83.017
+buckets	d0p1	d0p1	grsr1	the pass	82.761
+buckets	d0p1	d0p1	grsr2	the pass	82.735
+buckets	d0p2	d0p2	gpre1	the head's product	3.135
+buckets	d0p2	d0p2	gpre2	the head's product	3.138
+buckets	d0p2	d0p2	grsr1	the head's product	3.122
+buckets	d0p2	d0p2	grsr2	the head's product	3.122
+buckets	d0p2	d0p2	gpre1	the sampling chain after the product	0.864
+buckets	d0p2	d0p2	gpre2	the sampling chain after the product	0.870
+buckets	d0p2	d0p2	grsr1	the sampling chain after the product	0.825
+buckets	d0p2	d0p2	grsr2	the sampling chain after the product	0.843
+buckets	d0p2	d0p2	gpre1	the output's hyper-connection products	0.109
+buckets	d0p2	d0p2	gpre2	the output's hyper-connection products	0.108
+buckets	d0p2	d0p2	grsr1	the output's hyper-connection products	0.107
+buckets	d0p2	d0p2	grsr2	the output's hyper-connection products	0.106
+buckets	d0p2	d0p2	gpre1	GATED_DELTA_NET	8.910
+buckets	d0p2	d0p2	gpre2	GATED_DELTA_NET	8.906
+buckets	d0p2	d0p2	grsr1	GATED_DELTA_NET	5.781
+buckets	d0p2	d0p2	grsr2	GATED_DELTA_NET	5.782
+buckets	d0p2	d0p2	gpre1	GDN_CONV	0.758
+buckets	d0p2	d0p2	gpre2	GDN_CONV	0.748
+buckets	d0p2	d0p2	grsr1	GDN_CONV	0.000
+buckets	d0p2	d0p2	grsr2	GDN_CONV	0.000
+buckets	d0p2	d0p2	gpre1	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d0p2	d0p2	gpre2	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d0p2	d0p2	grsr1	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d0p2	d0p2	grsr2	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d0p2	d0p2	gpre1	routed experts	19.990
+buckets	d0p2	d0p2	gpre2	routed experts	19.999
+buckets	d0p2	d0p2	grsr1	routed experts	19.991
+buckets	d0p2	d0p2	grsr2	routed experts	19.977
+buckets	d0p2	d0p2	gpre1	shared expert, router, hyper-connections	18.883
+buckets	d0p2	d0p2	gpre2	shared expert, router, hyper-connections	18.927
+buckets	d0p2	d0p2	grsr1	shared expert, router, hyper-connections	18.764
+buckets	d0p2	d0p2	grsr2	shared expert, router, hyper-connections	18.796
+buckets	d0p2	d0p2	gpre1	everything else	30.489
+buckets	d0p2	d0p2	gpre2	everything else	30.428
+buckets	d0p2	d0p2	grsr1	everything else	34.324
+buckets	d0p2	d0p2	grsr2	everything else	34.301
+buckets	d0p2	d0p2	gpre1	the pass	83.206
+buckets	d0p2	d0p2	gpre2	the pass	83.192
+buckets	d0p2	d0p2	grsr1	the pass	82.920
+buckets	d0p2	d0p2	grsr2	the pass	82.933
+buckets	d0s	d0s	gpre1	the head's product	3.127
+buckets	d0s	d0s	gpre2	the head's product	3.125
+buckets	d0s	d0s	grsr1	the head's product	3.120
+buckets	d0s	d0s	grsr2	the head's product	3.120
+buckets	d0s	d0s	gpre1	the sampling chain after the product	0.962
+buckets	d0s	d0s	gpre2	the sampling chain after the product	0.988
+buckets	d0s	d0s	grsr1	the sampling chain after the product	0.917
+buckets	d0s	d0s	grsr2	the sampling chain after the product	0.902
+buckets	d0s	d0s	gpre1	the output's hyper-connection products	0.106
+buckets	d0s	d0s	gpre2	the output's hyper-connection products	0.104
+buckets	d0s	d0s	grsr1	the output's hyper-connection products	0.106
+buckets	d0s	d0s	grsr2	the output's hyper-connection products	0.108
+buckets	d0s	d0s	gpre1	GATED_DELTA_NET	8.924
+buckets	d0s	d0s	gpre2	GATED_DELTA_NET	8.927
+buckets	d0s	d0s	grsr1	GATED_DELTA_NET	5.877
+buckets	d0s	d0s	grsr2	GATED_DELTA_NET	5.877
+buckets	d0s	d0s	gpre1	GDN_CONV	0.747
+buckets	d0s	d0s	gpre2	GDN_CONV	0.752
+buckets	d0s	d0s	grsr1	GDN_CONV	0.000
+buckets	d0s	d0s	grsr2	GDN_CONV	0.000
+buckets	d0s	d0s	gpre1	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d0s	d0s	gpre2	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d0s	d0s	grsr1	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d0s	d0s	grsr2	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d0s	d0s	gpre1	routed experts	19.774
+buckets	d0s	d0s	gpre2	routed experts	19.786
+buckets	d0s	d0s	grsr1	routed experts	19.757
+buckets	d0s	d0s	grsr2	routed experts	19.757
+buckets	d0s	d0s	gpre1	shared expert, router, hyper-connections	18.955
+buckets	d0s	d0s	gpre2	shared expert, router, hyper-connections	18.923
+buckets	d0s	d0s	grsr1	shared expert, router, hyper-connections	18.771
+buckets	d0s	d0s	grsr2	shared expert, router, hyper-connections	18.790
+buckets	d0s	d0s	gpre1	everything else	30.638
+buckets	d0s	d0s	gpre2	everything else	30.648
+buckets	d0s	d0s	grsr1	everything else	34.459
+buckets	d0s	d0s	grsr2	everything else	34.447
+buckets	d0s	d0s	gpre1	the pass	83.301
+buckets	d0s	d0s	gpre2	the pass	83.321
+buckets	d0s	d0s	grsr1	the pass	83.013
+buckets	d0s	d0s	grsr2	the pass	83.007
+buckets	d4096p1	d4096p1	gpre1	the head's product	3.134
+buckets	d4096p1	d4096p1	gpre2	the head's product	3.126
+buckets	d4096p1	d4096p1	grsr1	the head's product	3.124
+buckets	d4096p1	d4096p1	grsr2	the head's product	3.126
+buckets	d4096p1	d4096p1	gpre1	the sampling chain after the product	0.856
+buckets	d4096p1	d4096p1	gpre2	the sampling chain after the product	0.878
+buckets	d4096p1	d4096p1	grsr1	the sampling chain after the product	0.810
+buckets	d4096p1	d4096p1	grsr2	the sampling chain after the product	0.816
+buckets	d4096p1	d4096p1	gpre1	the output's hyper-connection products	0.109
+buckets	d4096p1	d4096p1	gpre2	the output's hyper-connection products	0.104
+buckets	d4096p1	d4096p1	grsr1	the output's hyper-connection products	0.109
+buckets	d4096p1	d4096p1	grsr2	the output's hyper-connection products	0.107
+buckets	d4096p1	d4096p1	gpre1	GATED_DELTA_NET	8.928
+buckets	d4096p1	d4096p1	gpre2	GATED_DELTA_NET	8.930
+buckets	d4096p1	d4096p1	grsr1	GATED_DELTA_NET	5.931
+buckets	d4096p1	d4096p1	grsr2	GATED_DELTA_NET	5.932
+buckets	d4096p1	d4096p1	gpre1	GDN_CONV	0.775
+buckets	d4096p1	d4096p1	gpre2	GDN_CONV	0.777
+buckets	d4096p1	d4096p1	grsr1	GDN_CONV	0.000
+buckets	d4096p1	d4096p1	grsr2	GDN_CONV	0.000
+buckets	d4096p1	d4096p1	gpre1	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d4096p1	d4096p1	gpre2	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d4096p1	d4096p1	grsr1	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d4096p1	d4096p1	grsr2	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d4096p1	d4096p1	gpre1	routed experts	20.289
+buckets	d4096p1	d4096p1	gpre2	routed experts	20.294
+buckets	d4096p1	d4096p1	grsr1	routed experts	20.272
+buckets	d4096p1	d4096p1	grsr2	routed experts	20.279
+buckets	d4096p1	d4096p1	gpre1	shared expert, router, hyper-connections	18.917
+buckets	d4096p1	d4096p1	gpre2	shared expert, router, hyper-connections	18.900
+buckets	d4096p1	d4096p1	grsr1	shared expert, router, hyper-connections	18.760
+buckets	d4096p1	d4096p1	grsr2	shared expert, router, hyper-connections	18.759
+buckets	d4096p1	d4096p1	gpre1	everything else	38.551
+buckets	d4096p1	d4096p1	gpre2	everything else	38.586
+buckets	d4096p1	d4096p1	grsr1	everything else	42.395
+buckets	d4096p1	d4096p1	grsr2	everything else	42.382
+buckets	d4096p1	d4096p1	gpre1	the pass	91.627
+buckets	d4096p1	d4096p1	gpre2	the pass	91.663
+buckets	d4096p1	d4096p1	grsr1	the pass	91.407
+buckets	d4096p1	d4096p1	grsr2	the pass	91.407
+buckets	d4096p2	d4096p2	gpre1	the head's product	3.139
+buckets	d4096p2	d4096p2	gpre2	the head's product	3.128
+buckets	d4096p2	d4096p2	grsr1	the head's product	3.125
+buckets	d4096p2	d4096p2	grsr2	the head's product	3.124
+buckets	d4096p2	d4096p2	gpre1	the sampling chain after the product	0.866
+buckets	d4096p2	d4096p2	gpre2	the sampling chain after the product	0.891
+buckets	d4096p2	d4096p2	grsr1	the sampling chain after the product	0.818
+buckets	d4096p2	d4096p2	grsr2	the sampling chain after the product	0.817
+buckets	d4096p2	d4096p2	gpre1	the output's hyper-connection products	0.106
+buckets	d4096p2	d4096p2	gpre2	the output's hyper-connection products	0.105
+buckets	d4096p2	d4096p2	grsr1	the output's hyper-connection products	0.108
+buckets	d4096p2	d4096p2	grsr2	the output's hyper-connection products	0.107
+buckets	d4096p2	d4096p2	gpre1	GATED_DELTA_NET	8.935
+buckets	d4096p2	d4096p2	gpre2	GATED_DELTA_NET	8.927
+buckets	d4096p2	d4096p2	grsr1	GATED_DELTA_NET	5.940
+buckets	d4096p2	d4096p2	grsr2	GATED_DELTA_NET	5.938
+buckets	d4096p2	d4096p2	gpre1	GDN_CONV	0.746
+buckets	d4096p2	d4096p2	gpre2	GDN_CONV	0.759
+buckets	d4096p2	d4096p2	grsr1	GDN_CONV	0.000
+buckets	d4096p2	d4096p2	grsr2	GDN_CONV	0.000
+buckets	d4096p2	d4096p2	gpre1	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d4096p2	d4096p2	gpre2	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d4096p2	d4096p2	grsr1	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d4096p2	d4096p2	grsr2	copies of the PLE conv history (cache_ple_r)	0.006
+buckets	d4096p2	d4096p2	gpre1	routed experts	20.303
+buckets	d4096p2	d4096p2	gpre2	routed experts	20.338
+buckets	d4096p2	d4096p2	grsr1	routed experts	20.302
+buckets	d4096p2	d4096p2	grsr2	routed experts	20.318
+buckets	d4096p2	d4096p2	gpre1	shared expert, router, hyper-connections	18.915
+buckets	d4096p2	d4096p2	gpre2	shared expert, router, hyper-connections	18.905
+buckets	d4096p2	d4096p2	grsr1	shared expert, router, hyper-connections	18.765
+buckets	d4096p2	d4096p2	grsr2	shared expert, router, hyper-connections	18.771
+buckets	d4096p2	d4096p2	gpre1	everything else	38.580
+buckets	d4096p2	d4096p2	gpre2	everything else	38.578
+buckets	d4096p2	d4096p2	grsr1	everything else	42.393
+buckets	d4096p2	d4096p2	grsr2	everything else	42.383
+buckets	d4096p2	d4096p2	gpre1	the pass	91.658
+buckets	d4096p2	d4096p2	gpre2	the pass	91.699
+buckets	d4096p2	d4096p2	grsr1	the pass	91.457
+buckets	d4096p2	d4096p2	grsr2	the pass	91.464
+buckets	d4096s	d4096s	gpre1	the head's product	3.131
+buckets	d4096s	d4096s	gpre2	the head's product	3.128
+buckets	d4096s	d4096s	grsr1	the head's product	3.124
+buckets	d4096s	d4096s	grsr2	the head's product	3.122
+buckets	d4096s	d4096s	gpre1	the sampling chain after the product	0.971
+buckets	d4096s	d4096s	gpre2	the sampling chain after the product	0.972
+buckets	d4096s	d4096s	grsr1	the sampling chain after the product	0.893
+buckets	d4096s	d4096s	grsr2	the sampling chain after the product	0.907
+buckets	d4096s	d4096s	gpre1	the output's hyper-connection products	0.104
+buckets	d4096s	d4096s	gpre2	the output's hyper-connection products	0.105
+buckets	d4096s	d4096s	grsr1	the output's hyper-connection products	0.111
+buckets	d4096s	d4096s	grsr2	the output's hyper-connection products	0.106
+buckets	d4096s	d4096s	gpre1	GATED_DELTA_NET	8.936
+buckets	d4096s	d4096s	gpre2	GATED_DELTA_NET	8.934
+buckets	d4096s	d4096s	grsr1	GATED_DELTA_NET	6.077
+buckets	d4096s	d4096s	grsr2	GATED_DELTA_NET	6.083
+buckets	d4096s	d4096s	gpre1	GDN_CONV	0.752
+buckets	d4096s	d4096s	gpre2	GDN_CONV	0.754
+buckets	d4096s	d4096s	grsr1	GDN_CONV	0.000
+buckets	d4096s	d4096s	grsr2	GDN_CONV	0.000
+buckets	d4096s	d4096s	gpre1	copies of the PLE conv history (cache_ple_r)	0.069
+buckets	d4096s	d4096s	gpre2	copies of the PLE conv history (cache_ple_r)	0.068
+buckets	d4096s	d4096s	grsr1	copies of the PLE conv history (cache_ple_r)	0.007
+buckets	d4096s	d4096s	grsr2	copies of the PLE conv history (cache_ple_r)	0.007
+buckets	d4096s	d4096s	gpre1	routed experts	19.996
+buckets	d4096s	d4096s	gpre2	routed experts	20.010
+buckets	d4096s	d4096s	grsr1	routed experts	20.003
+buckets	d4096s	d4096s	grsr2	routed experts	19.998
+buckets	d4096s	d4096s	gpre1	shared expert, router, hyper-connections	18.977
+buckets	d4096s	d4096s	gpre2	shared expert, router, hyper-connections	19.011
+buckets	d4096s	d4096s	grsr1	shared expert, router, hyper-connections	18.755
+buckets	d4096s	d4096s	grsr2	shared expert, router, hyper-connections	18.750
+buckets	d4096s	d4096s	gpre1	everything else	38.617
+buckets	d4096s	d4096s	gpre2	everything else	38.689
+buckets	d4096s	d4096s	grsr1	everything else	42.551
+buckets	d4096s	d4096s	grsr2	everything else	42.474
+buckets	d4096s	d4096s	gpre1	the pass	91.553
+buckets	d4096s	d4096s	gpre2	the pass	91.671
+buckets	d4096s	d4096s	grsr1	the pass	91.521
+buckets	d4096s	d4096s	grsr2	the pass	91.447
+labels	d0p1	d0p1	pre	GATED_DELTA_NET+CPY node	8.8909
+labels	d0p1	d0p1	rsr	GATED_DELTA_NET+CPY node	0.0000
+labels	d0p1	d0p1	pre	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	0.0000
+labels	d0p1	d0p1	rsr	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	5.7622
+labels	d0p1	d0p1	pre	GET_ROWS node	0.0987
+labels	d0p1	d0p1	rsr	GET_ROWS node	2.0814
+labels	d0p1	d0p1	pre	CONCAT node	0.1396
+labels	d0p1	d0p1	rsr	CONCAT node	0.9138
+labels	d0p1	d0p1	pre	CONT conv_input	0.0000
+labels	d0p1	d0p1	rsr	CONT conv_input	0.7697
+labels	d0p1	d0p1	pre	GDN_CONV+CPY gdn_conv	0.7611
+labels	d0p1	d0p1	rsr	GDN_CONV+CPY gdn_conv	0.0000
+labels	d0p1	d0p1	pre	SSM_CONV+SILU conv_output_raw	0.0000
+labels	d0p1	d0p1	rsr	SSM_CONV+SILU conv_output_raw	0.1986
+labels	d0p1	d0p1	pre	RMS_NORM+SCALE node	0.0000
+labels	d0p1	d0p1	rsr	RMS_NORM+SCALE node	0.1567
+labels	d0p1	d0p1	pre	MUL_MAT ssm_alpha:bf16:2560x48	0.3352
+labels	d0p1	d0p1	rsr	MUL_MAT ssm_alpha:bf16:2560x48	0.2249
+labels	d0p1	d0p1	pre	ADD node	0.4147
+labels	d0p1	d0p1	rsr	ADD node	0.3066
+labels	d0p1	d0p1	pre	CPY hop_wide	0.2994
+labels	d0p1	d0p1	rsr	CPY hop_wide	0.1966
+labels	d0p1	d0p1	pre	MUL_MAT attn_qkv:q3_K:2560x10240	4.5907
+labels	d0p1	d0p1	rsr	MUL_MAT attn_qkv:q3_K:2560x10240	4.6804
+labels	d0p1	d0p1	pre	CONT conv_input-1_(view)_(transposed)_(cont)	0.0000
+labels	d0p1	d0p1	rsr	CONT conv_input-1_(view)_(transposed)_(cont)	0.0881
+labels	d0p1	d0p1	pre	CONT node_(view)_(transposed)_(cont)	0.0878
+labels	d0p1	d0p1	rsr	CONT node_(view)_(transposed)_(cont)	0.0000
+labels	d0p1	d0p1	pre	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0678
+labels	d0p1	d0p1	rsr	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0000
+labels	d0p1	d0p1	pre	MUL gate	0.1484
+labels	d0p1	d0p1	rsr	MUL gate	0.0885
+labels	d0p1	d0p1	pre	SILU node	0.2401
+labels	d0p1	d0p1	rsr	SILU node	0.1888
+labels	d0p1	d0p1	pre	DSV4_HC_PRE hc_mixed	0.5553
+labels	d0p1	d0p1	rsr	DSV4_HC_PRE hc_mixed	0.5070
+labels	d0p1	d0p1	pre	RMS_NORM+MUL norm	0.1246
+labels	d0p1	d0p1	rsr	RMS_NORM+MUL norm	0.1691
+labels	d0p1	d0p1	pre	MUL_MAT hc_ffn_down:bf16:10240x320	2.5207
+labels	d0p1	d0p1	rsr	MUL_MAT hc_ffn_down:bf16:10240x320	2.4764
+labels	d0p1	d0p1	pre	SOFTPLUS a_softplus	0.1169
+labels	d0p1	d0p1	rsr	SOFTPLUS a_softplus	0.0762
+labels	d0p1	d0p1	pre	SCALE+SIGMOID+SCALE+DSV4_HC_POST hc_inject	1.2810
+labels	d0p1	d0p1	rsr	SCALE+SIGMOID+SCALE+DSV4_HC_POST hc_inject	1.3200
+labels	d0p1	d0p1	pre	SCALE node	0.3162
+labels	d0p1	d0p1	rsr	SCALE node	0.2816
+labels	d0p1	d0p1	pre	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8374
+labels	d0p1	d0p1	rsr	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8704
+labels	d0p1	d0p1	pre	SET_ROWS kpool_dev_idxs	0.0373
+labels	d0p1	d0p1	rsr	SET_ROWS kpool_dev_idxs	0.0685
+labels	d0p1	d0p1	pre	MUL_MAT hc_attn_inject:bf16:10240x4	0.3831
+labels	d0p1	d0p1	rsr	MUL_MAT hc_attn_inject:bf16:10240x4	0.4115
+labels	d0p1	d0p1	pre	MUL_MAT hc_attn_up:bf16:320x10240	2.5961
+labels	d0p1	d0p1	rsr	MUL_MAT hc_attn_up:bf16:320x10240	2.5684
+labels	d0p1	d0p1	pre	MUL_MAT hc_ffn_up:bf16:320x10240	2.5997
+labels	d0p1	d0p1	rsr	MUL_MAT hc_ffn_up:bf16:320x10240	2.5749
+labels	d0p1	d0p1	pre	MUL_MAT ssm_beta:bf16:2560x48	0.1725
+labels	d0p1	d0p1	rsr	MUL_MAT ssm_beta:bf16:2560x48	0.1498
+labels	d0p1	d0p1	pre	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p1	d0p1	rsr	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0193
+labels	d0p1	d0p1	pre	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p1	d0p1	rsr	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0139
+labels	d0p1	d0p1	pre	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p1	d0p1	rsr	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0122
+labels	d0p1	d0p1	pre	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p1	d0p1	rsr	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0093
+labels	d0p1	d0p1	pre	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p1	d0p1	rsr	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0066
+labels	d0p1	d0p1	pre	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p1	d0p1	rsr	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0065
+labels	d0p1	d0p1	pre	CPY cache_r_l6_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p1	d0p1	rsr	CPY cache_r_l6_(reshaped)_(view)_(copy_of__(view))	0.0055
+labels	d0p2	d0p2	pre	GATED_DELTA_NET+CPY node	8.9081
+labels	d0p2	d0p2	rsr	GATED_DELTA_NET+CPY node	0.0000
+labels	d0p2	d0p2	pre	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	0.0000
+labels	d0p2	d0p2	rsr	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	5.7807
+labels	d0p2	d0p2	pre	GET_ROWS node	0.1043
+labels	d0p2	d0p2	rsr	GET_ROWS node	2.0909
+labels	d0p2	d0p2	pre	CONT conv_input	0.0000
+labels	d0p2	d0p2	rsr	CONT conv_input	0.7742
+labels	d0p2	d0p2	pre	GDN_CONV+CPY gdn_conv	0.7529
+labels	d0p2	d0p2	rsr	GDN_CONV+CPY gdn_conv	0.0000
+labels	d0p2	d0p2	pre	CONCAT node	0.1371
+labels	d0p2	d0p2	rsr	CONCAT node	0.8773
+labels	d0p2	d0p2	pre	SSM_CONV+SILU conv_output_raw	0.0000
+labels	d0p2	d0p2	rsr	SSM_CONV+SILU conv_output_raw	0.2032
+labels	d0p2	d0p2	pre	RMS_NORM+SCALE node	0.0000
+labels	d0p2	d0p2	rsr	RMS_NORM+SCALE node	0.1598
+labels	d0p2	d0p2	pre	CPY hop_wide	0.3136
+labels	d0p2	d0p2	rsr	CPY hop_wide	0.1953
+labels	d0p2	d0p2	pre	MUL_MAT ssm_alpha:bf16:2560x48	0.3252
+labels	d0p2	d0p2	rsr	MUL_MAT ssm_alpha:bf16:2560x48	0.2275
+labels	d0p2	d0p2	pre	ADD node	0.4075
+labels	d0p2	d0p2	rsr	ADD node	0.3132
+labels	d0p2	d0p2	pre	MUL_MAT attn_qkv:q3_K:2560x10240	4.6133
+labels	d0p2	d0p2	rsr	MUL_MAT attn_qkv:q3_K:2560x10240	4.7054
+labels	d0p2	d0p2	pre	CONT conv_input-1_(view)_(transposed)_(cont)	0.0000
+labels	d0p2	d0p2	rsr	CONT conv_input-1_(view)_(transposed)_(cont)	0.0881
+labels	d0p2	d0p2	pre	CONT node_(view)_(transposed)_(cont)	0.0881
+labels	d0p2	d0p2	rsr	CONT node_(view)_(transposed)_(cont)	0.0000
+labels	d0p2	d0p2	pre	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0678
+labels	d0p2	d0p2	rsr	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0000
+labels	d0p2	d0p2	pre	SOFTPLUS a_softplus	0.1298
+labels	d0p2	d0p2	rsr	SOFTPLUS a_softplus	0.0751
+labels	d0p2	d0p2	pre	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8413
+labels	d0p2	d0p2	rsr	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8941
+labels	d0p2	d0p2	pre	MUL gate	0.1325
+labels	d0p2	d0p2	rsr	MUL gate	0.0857
+labels	d0p2	d0p2	pre	MUL_MAT hc_ffn_down:bf16:10240x320	2.5279
+labels	d0p2	d0p2	rsr	MUL_MAT hc_ffn_down:bf16:10240x320	2.4832
+labels	d0p2	d0p2	pre	SILU node	0.2314
+labels	d0p2	d0p2	rsr	SILU node	0.1910
+labels	d0p2	d0p2	pre	RMS_NORM+MUL node	0.6488
+labels	d0p2	d0p2	rsr	RMS_NORM+MUL node	0.6098
+labels	d0p2	d0p2	pre	MUL_MAT hc_ffn_up:bf16:320x10240	2.6036
+labels	d0p2	d0p2	rsr	MUL_MAT hc_ffn_up:bf16:320x10240	2.5690
+labels	d0p2	d0p2	pre	MUL_MAT hc_attn_up:bf16:320x10240	2.6060
+labels	d0p2	d0p2	rsr	MUL_MAT hc_attn_up:bf16:320x10240	2.5716
+labels	d0p2	d0p2	pre	SCALE node	0.3114
+labels	d0p2	d0p2	rsr	SCALE node	0.2787
+labels	d0p2	d0p2	pre	MUL_MAT hc_attn_inject:bf16:10240x4	0.3801
+labels	d0p2	d0p2	rsr	MUL_MAT hc_attn_inject:bf16:10240x4	0.4068
+labels	d0p2	d0p2	pre	RMS_NORM+MUL norm	0.1317
+labels	d0p2	d0p2	rsr	RMS_NORM+MUL norm	0.1551
+labels	d0p2	d0p2	pre	ROPE Qcur	0.0477
+labels	d0p2	d0p2	rsr	ROPE Qcur	0.0694
+labels	d0p2	d0p2	pre	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0178
+labels	d0p2	d0p2	pre	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0173
+labels	d0p2	d0p2	pre	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0167
+labels	d0p2	d0p2	pre	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0113
+labels	d0p2	d0p2	pre	CPY cache_r_l12_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l12_(reshaped)_(view)_(copy_of__(view))	0.0067
+labels	d0p2	d0p2	pre	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0065
+labels	d0p2	d0p2	pre	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0064
+labels	d0p2	d0p2	pre	CPY cache_r_l6_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l6_(reshaped)_(view)_(copy_of__(view))	0.0059
+labels	d0p2	d0p2	pre	CPY cache_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0056
+labels	d0p2	d0p2	pre	CPY cache_r_l8_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l8_(reshaped)_(view)_(copy_of__(view))	0.0053
+labels	d0p2	d0p2	pre	CPY cache_r_l32_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0p2	d0p2	rsr	CPY cache_r_l32_(reshaped)_(view)_(copy_of__(view))	0.0051
+labels	d0s	d0s	pre	GATED_DELTA_NET+CPY node	8.9259
+labels	d0s	d0s	rsr	GATED_DELTA_NET+CPY node	0.0000
+labels	d0s	d0s	pre	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	0.0000
+labels	d0s	d0s	rsr	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	5.8772
+labels	d0s	d0s	pre	GET_ROWS node	0.0816
+labels	d0s	d0s	rsr	GET_ROWS node	2.0880
+labels	d0s	d0s	pre	CONCAT node	0.1476
+labels	d0s	d0s	rsr	CONCAT node	0.9644
+labels	d0s	d0s	pre	CONT conv_input	0.0000
+labels	d0s	d0s	rsr	CONT conv_input	0.7866
+labels	d0s	d0s	pre	GDN_CONV+CPY gdn_conv	0.7492
+labels	d0s	d0s	rsr	GDN_CONV+CPY gdn_conv	0.0000
+labels	d0s	d0s	pre	SSM_CONV+SILU conv_output_raw	0.0000
+labels	d0s	d0s	rsr	SSM_CONV+SILU conv_output_raw	0.2001
+labels	d0s	d0s	pre	RMS_NORM+SCALE node	0.0000
+labels	d0s	d0s	rsr	RMS_NORM+SCALE node	0.1789
+labels	d0s	d0s	pre	CPY hop_wide	0.2991
+labels	d0s	d0s	rsr	CPY hop_wide	0.1936
+labels	d0s	d0s	pre	CONT node_(view)_(transposed)_(cont)	0.0897
+labels	d0s	d0s	rsr	CONT node_(view)_(transposed)_(cont)	0.0000
+labels	d0s	d0s	pre	CONT conv_input-1_(view)_(transposed)_(cont)	0.0000
+labels	d0s	d0s	rsr	CONT conv_input-1_(view)_(transposed)_(cont)	0.0881
+labels	d0s	d0s	pre	MUL_MAT ssm_alpha:bf16:2560x48	0.3165
+labels	d0s	d0s	rsr	MUL_MAT ssm_alpha:bf16:2560x48	0.2354
+labels	d0s	d0s	pre	SILU node	0.2639
+labels	d0s	d0s	rsr	SILU node	0.1847
+labels	d0s	d0s	pre	MUL gate	0.1602
+labels	d0s	d0s	rsr	MUL gate	0.0900
+labels	d0s	d0s	pre	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0680
+labels	d0s	d0s	rsr	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0000
+labels	d0s	d0s	pre	ADD node	0.4010
+labels	d0s	d0s	rsr	ADD node	0.3374
+labels	d0s	d0s	pre	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	0.5827
+labels	d0s	d0s	rsr	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	0.5278
+labels	d0s	d0s	pre	MUL_MAT attn_qkv:q3_K:2560x10240	4.6242
+labels	d0s	d0s	rsr	MUL_MAT attn_qkv:q3_K:2560x10240	4.6766
+labels	d0s	d0s	pre	SCALE node	0.3332
+labels	d0s	d0s	rsr	SCALE node	0.2856
+labels	d0s	d0s	pre	DSV4_HC_PRE hc_mixed	0.5392
+labels	d0s	d0s	rsr	DSV4_HC_PRE hc_mixed	0.4939
+labels	d0s	d0s	pre	SOFTPLUS a_softplus	0.1217
+labels	d0s	d0s	rsr	SOFTPLUS a_softplus	0.0804
+labels	d0s	d0s	pre	MUL_MAT ffn_gate_inp:f32:2560x512	2.4472
+labels	d0s	d0s	rsr	MUL_MAT ffn_gate_inp:f32:2560x512	2.4122
+labels	d0s	d0s	pre	RMS_NORM+MUL node	0.6237
+labels	d0s	d0s	rsr	RMS_NORM+MUL node	0.5899
+labels	d0s	d0s	pre	MUL_MAT hc_attn_inject:bf16:10240x4	0.3767
+labels	d0s	d0s	rsr	MUL_MAT hc_attn_inject:bf16:10240x4	0.4102
+labels	d0s	d0s	pre	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8478
+labels	d0s	d0s	rsr	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8798
+labels	d0s	d0s	pre	FILL node	0.1229
+labels	d0s	d0s	rsr	FILL node	0.1548
+labels	d0s	d0s	pre	MUL_MAT hc_ffn_down:bf16:10240x320	2.5135
+labels	d0s	d0s	rsr	MUL_MAT hc_ffn_down:bf16:10240x320	2.4826
+labels	d0s	d0s	pre	MUL_MAT hc_ffn_up:bf16:320x10240	2.6025
+labels	d0s	d0s	rsr	MUL_MAT hc_ffn_up:bf16:320x10240	2.5740
+labels	d0s	d0s	pre	MUL_MAT hc_attn_up:bf16:320x10240	2.5941
+labels	d0s	d0s	rsr	MUL_MAT hc_attn_up:bf16:320x10240	2.5678
+labels	d0s	d0s	pre	RMS_NORM+MUL norm	0.1356
+labels	d0s	d0s	rsr	RMS_NORM+MUL norm	0.1563
+labels	d0s	d0s	pre	MUL_MAT ssm_beta:bf16:2560x48	0.1875
+labels	d0s	d0s	rsr	MUL_MAT ssm_beta:bf16:2560x48	0.1673
+labels	d0s	d0s	pre	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0s	d0s	rsr	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0184
+labels	d0s	d0s	pre	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0s	d0s	rsr	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0152
+labels	d0s	d0s	pre	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0s	d0s	rsr	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0085
+labels	d0s	d0s	pre	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0s	d0s	rsr	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0084
+labels	d0s	d0s	pre	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0s	d0s	rsr	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0070
+labels	d0s	d0s	pre	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0s	d0s	rsr	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0063
+labels	d0s	d0s	pre	CPY cache_r_l9_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0s	d0s	rsr	CPY cache_r_l9_(reshaped)_(view)_(copy_of__(view))	0.0060
+labels	d0s	d0s	pre	CPY cache_r_l32_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d0s	d0s	rsr	CPY cache_r_l32_(reshaped)_(view)_(copy_of__(view))	0.0058
+labels	d4096p1	d4096p1	pre	GATED_DELTA_NET+CPY node	8.9290
+labels	d4096p1	d4096p1	rsr	GATED_DELTA_NET+CPY node	0.0000
+labels	d4096p1	d4096p1	pre	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	0.0000
+labels	d4096p1	d4096p1	rsr	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	5.9319
+labels	d4096p1	d4096p1	pre	GET_ROWS node	0.0932
+labels	d4096p1	d4096p1	rsr	GET_ROWS node	2.0615
+labels	d4096p1	d4096p1	pre	CONCAT node	0.1461
+labels	d4096p1	d4096p1	rsr	CONCAT node	0.9649
+labels	d4096p1	d4096p1	pre	CONT conv_input	0.0000
+labels	d4096p1	d4096p1	rsr	CONT conv_input	0.7845
+labels	d4096p1	d4096p1	pre	GDN_CONV+CPY gdn_conv	0.7755
+labels	d4096p1	d4096p1	rsr	GDN_CONV+CPY gdn_conv	0.0000
+labels	d4096p1	d4096p1	pre	SSM_CONV+SILU conv_output_raw	0.0000
+labels	d4096p1	d4096p1	rsr	SSM_CONV+SILU conv_output_raw	0.1941
+labels	d4096p1	d4096p1	pre	RMS_NORM+SCALE node	0.0000
+labels	d4096p1	d4096p1	rsr	RMS_NORM+SCALE node	0.1589
+labels	d4096p1	d4096p1	pre	ADD node	0.4534
+labels	d4096p1	d4096p1	rsr	ADD node	0.3116
+labels	d4096p1	d4096p1	pre	CPY hop_wide	0.3115
+labels	d4096p1	d4096p1	rsr	CPY hop_wide	0.1910
+labels	d4096p1	d4096p1	pre	MUL_MAT ssm_alpha:bf16:2560x48	0.3498
+labels	d4096p1	d4096p1	rsr	MUL_MAT ssm_alpha:bf16:2560x48	0.2314
+labels	d4096p1	d4096p1	pre	CONT conv_input-1_(view)_(transposed)_(cont)	0.0000
+labels	d4096p1	d4096p1	rsr	CONT conv_input-1_(view)_(transposed)_(cont)	0.0888
+labels	d4096p1	d4096p1	pre	CONT node_(view)_(transposed)_(cont)	0.0875
+labels	d4096p1	d4096p1	rsr	CONT node_(view)_(transposed)_(cont)	0.0000
+labels	d4096p1	d4096p1	pre	SCALE node	0.3482
+labels	d4096p1	d4096p1	rsr	SCALE node	0.2730
+labels	d4096p1	d4096p1	pre	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0683
+labels	d4096p1	d4096p1	rsr	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0000
+labels	d4096p1	d4096p1	pre	MUL_MAT attn_qkv:q3_K:2560x10240	4.6348
+labels	d4096p1	d4096p1	rsr	MUL_MAT attn_qkv:q3_K:2560x10240	4.6974
+labels	d4096p1	d4096p1	pre	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8388
+labels	d4096p1	d4096p1	rsr	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.9014
+labels	d4096p1	d4096p1	pre	DSV4_HC_PRE hc_mixed	0.5546
+labels	d4096p1	d4096p1	rsr	DSV4_HC_PRE hc_mixed	0.5000
+labels	d4096p1	d4096p1	pre	MUL_MAT hc_ffn_down:bf16:10240x320	2.5209
+labels	d4096p1	d4096p1	rsr	MUL_MAT hc_ffn_down:bf16:10240x320	2.4710
+labels	d4096p1	d4096p1	pre	MUL gate	0.1417
+labels	d4096p1	d4096p1	rsr	MUL gate	0.0940
+labels	d4096p1	d4096p1	pre	SILU node	0.2308
+labels	d4096p1	d4096p1	rsr	SILU node	0.1845
+labels	d4096p1	d4096p1	pre	SOFTPLUS a_softplus	0.1207
+labels	d4096p1	d4096p1	rsr	SOFTPLUS a_softplus	0.0789
+labels	d4096p1	d4096p1	pre	MUL_MAT ssm_out:q5_K:6144x2560	0.5249
+labels	d4096p1	d4096p1	rsr	MUL_MAT ssm_out:q5_K:6144x2560	0.5619
+labels	d4096p1	d4096p1	pre	MUL_MAT hc_ffn_up:bf16:320x10240	2.6132
+labels	d4096p1	d4096p1	rsr	MUL_MAT hc_ffn_up:bf16:320x10240	2.5764
+labels	d4096p1	d4096p1	pre	RMS_NORM+MUL norm	0.1458
+labels	d4096p1	d4096p1	rsr	RMS_NORM+MUL norm	0.1757
+labels	d4096p1	d4096p1	pre	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	0.5557
+labels	d4096p1	d4096p1	rsr	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	0.5260
+labels	d4096p1	d4096p1	pre	MUL_MAT ffn_gate_inp:f32:2560x512	2.4424
+labels	d4096p1	d4096p1	rsr	MUL_MAT ffn_gate_inp:f32:2560x512	2.4213
+labels	d4096p1	d4096p1	pre	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p1	d4096p1	rsr	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0096
+labels	d4096p1	d4096p1	pre	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p1	d4096p1	rsr	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0090
+labels	d4096p1	d4096p1	pre	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p1	d4096p1	rsr	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0066
+labels	d4096p1	d4096p1	pre	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p1	d4096p1	rsr	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0062
+labels	d4096p1	d4096p1	pre	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p1	d4096p1	rsr	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0060
+labels	d4096p1	d4096p1	pre	CPY cache_r_l6_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p1	d4096p1	rsr	CPY cache_r_l6_(reshaped)_(view)_(copy_of__(view))	0.0060
+labels	d4096p1	d4096p1	pre	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p1	d4096p1	rsr	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0055
+labels	d4096p1	d4096p1	pre	CPY cache_r_l32_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p1	d4096p1	rsr	CPY cache_r_l32_(reshaped)_(view)_(copy_of__(view))	0.0050
+labels	d4096p2	d4096p2	pre	GATED_DELTA_NET+CPY node	8.9310
+labels	d4096p2	d4096p2	rsr	GATED_DELTA_NET+CPY node	0.0000
+labels	d4096p2	d4096p2	pre	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	0.0000
+labels	d4096p2	d4096p2	rsr	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	5.9396
+labels	d4096p2	d4096p2	pre	GET_ROWS node	0.0967
+labels	d4096p2	d4096p2	rsr	GET_ROWS node	2.0690
+labels	d4096p2	d4096p2	pre	CONCAT node	0.1408
+labels	d4096p2	d4096p2	rsr	CONCAT node	0.9618
+labels	d4096p2	d4096p2	pre	CONT conv_input	0.0000
+labels	d4096p2	d4096p2	rsr	CONT conv_input	0.7826
+labels	d4096p2	d4096p2	pre	GDN_CONV+CPY gdn_conv	0.7526
+labels	d4096p2	d4096p2	rsr	GDN_CONV+CPY gdn_conv	0.0000
+labels	d4096p2	d4096p2	pre	SSM_CONV+SILU conv_output_raw	0.0000
+labels	d4096p2	d4096p2	rsr	SSM_CONV+SILU conv_output_raw	0.1972
+labels	d4096p2	d4096p2	pre	RMS_NORM+SCALE node	0.0000
+labels	d4096p2	d4096p2	rsr	RMS_NORM+SCALE node	0.1512
+labels	d4096p2	d4096p2	pre	CPY hop_wide	0.3221
+labels	d4096p2	d4096p2	rsr	CPY hop_wide	0.1924
+labels	d4096p2	d4096p2	pre	ADD node	0.4368
+labels	d4096p2	d4096p2	rsr	ADD node	0.3125
+labels	d4096p2	d4096p2	pre	MUL_MAT ssm_alpha:bf16:2560x48	0.3484
+labels	d4096p2	d4096p2	rsr	MUL_MAT ssm_alpha:bf16:2560x48	0.2308
+labels	d4096p2	d4096p2	pre	CONT conv_input-1_(view)_(transposed)_(cont)	0.0000
+labels	d4096p2	d4096p2	rsr	CONT conv_input-1_(view)_(transposed)_(cont)	0.0895
+labels	d4096p2	d4096p2	pre	CONT node_(view)_(transposed)_(cont)	0.0882
+labels	d4096p2	d4096p2	rsr	CONT node_(view)_(transposed)_(cont)	0.0000
+labels	d4096p2	d4096p2	pre	MUL_MAT attn_qkv:q3_K:2560x10240	4.6322
+labels	d4096p2	d4096p2	rsr	MUL_MAT attn_qkv:q3_K:2560x10240	4.7007
+labels	d4096p2	d4096p2	pre	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0683
+labels	d4096p2	d4096p2	rsr	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0000
+labels	d4096p2	d4096p2	pre	SILU node	0.2472
+labels	d4096p2	d4096p2	rsr	SILU node	0.1791
+labels	d4096p2	d4096p2	pre	MUL_MAT hc_ffn_down:bf16:10240x320	2.5335
+labels	d4096p2	d4096p2	rsr	MUL_MAT hc_ffn_down:bf16:10240x320	2.4727
+labels	d4096p2	d4096p2	pre	SCALE node	0.3353
+labels	d4096p2	d4096p2	rsr	SCALE node	0.2814
+labels	d4096p2	d4096p2	pre	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8449
+labels	d4096p2	d4096p2	rsr	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8973
+labels	d4096p2	d4096p2	pre	SOFTPLUS a_softplus	0.1243
+labels	d4096p2	d4096p2	rsr	SOFTPLUS a_softplus	0.0750
+labels	d4096p2	d4096p2	pre	DSV4_HC_PRE hc_mixed	0.5448
+labels	d4096p2	d4096p2	rsr	DSV4_HC_PRE hc_mixed	0.4983
+labels	d4096p2	d4096p2	pre	MUL gate	0.1375
+labels	d4096p2	d4096p2	rsr	MUL gate	0.0931
+labels	d4096p2	d4096p2	pre	MUL_MAT ssm_out:q5_K:6144x2560	0.5260
+labels	d4096p2	d4096p2	rsr	MUL_MAT ssm_out:q5_K:6144x2560	0.5676
+labels	d4096p2	d4096p2	pre	ROPE+SET_ROWS Kcur	0.0298
+labels	d4096p2	d4096p2	rsr	ROPE+SET_ROWS Kcur	0.0590
+labels	d4096p2	d4096p2	pre	MUL_MAT hc_ffn_up:bf16:320x10240	2.6051
+labels	d4096p2	d4096p2	rsr	MUL_MAT hc_ffn_up:bf16:320x10240	2.5762
+labels	d4096p2	d4096p2	pre	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	0.5504
+labels	d4096p2	d4096p2	rsr	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	0.5222
+labels	d4096p2	d4096p2	pre	MUL_MAT hc_attn_up:bf16:320x10240	2.5969
+labels	d4096p2	d4096p2	rsr	MUL_MAT hc_attn_up:bf16:320x10240	2.5690
+labels	d4096p2	d4096p2	pre	RMS_NORM+MUL norm	0.1426
+labels	d4096p2	d4096p2	rsr	RMS_NORM+MUL norm	0.1699
+labels	d4096p2	d4096p2	pre	MUL+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD ffn_moe_weighted	0.3066
+labels	d4096p2	d4096p2	rsr	MUL+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD ffn_moe_weighted	0.2818
+labels	d4096p2	d4096p2	pre	RMS_NORM+MUL+SIGMOID+MUL norm	0.2403
+labels	d4096p2	d4096p2	rsr	RMS_NORM+MUL+SIGMOID+MUL norm	0.2645
+labels	d4096p2	d4096p2	pre	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p2	d4096p2	rsr	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0118
+labels	d4096p2	d4096p2	pre	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p2	d4096p2	rsr	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0083
+labels	d4096p2	d4096p2	pre	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p2	d4096p2	rsr	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0078
+labels	d4096p2	d4096p2	pre	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p2	d4096p2	rsr	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0063
+labels	d4096p2	d4096p2	pre	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p2	d4096p2	rsr	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0062
+labels	d4096p2	d4096p2	pre	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p2	d4096p2	rsr	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0057
+labels	d4096p2	d4096p2	pre	CPY cache_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096p2	d4096p2	rsr	CPY cache_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0051
+labels	d4096s	d4096s	pre	GATED_DELTA_NET+CPY node	8.9350
+labels	d4096s	d4096s	rsr	GATED_DELTA_NET+CPY node	0.0000
+labels	d4096s	d4096s	pre	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	0.0000
+labels	d4096s	d4096s	rsr	GATED_DELTA_NET+CPY+CPY+CPY+CPY+CPY node	6.0800
+labels	d4096s	d4096s	pre	GET_ROWS node	0.0816
+labels	d4096s	d4096s	rsr	GET_ROWS node	2.0819
+labels	d4096s	d4096s	pre	CONCAT node	0.1411
+labels	d4096s	d4096s	rsr	CONCAT node	0.9394
+labels	d4096s	d4096s	pre	CONT conv_input	0.0000
+labels	d4096s	d4096s	rsr	CONT conv_input	0.7763
+labels	d4096s	d4096s	pre	GDN_CONV+CPY gdn_conv	0.7532
+labels	d4096s	d4096s	rsr	GDN_CONV+CPY gdn_conv	0.0000
+labels	d4096s	d4096s	pre	SSM_CONV+SILU conv_output_raw	0.0000
+labels	d4096s	d4096s	rsr	SSM_CONV+SILU conv_output_raw	0.1980
+labels	d4096s	d4096s	pre	RMS_NORM+SCALE node	0.0000
+labels	d4096s	d4096s	rsr	RMS_NORM+SCALE node	0.1550
+labels	d4096s	d4096s	pre	ADD node	0.4598
+labels	d4096s	d4096s	rsr	ADD node	0.3298
+labels	d4096s	d4096s	pre	CPY hop_wide	0.3070
+labels	d4096s	d4096s	rsr	CPY hop_wide	0.1932
+labels	d4096s	d4096s	pre	MUL_MAT ssm_alpha:bf16:2560x48	0.3463
+labels	d4096s	d4096s	rsr	MUL_MAT ssm_alpha:bf16:2560x48	0.2339
+labels	d4096s	d4096s	pre	CONT conv_input-1_(view)_(transposed)_(cont)	0.0000
+labels	d4096s	d4096s	rsr	CONT conv_input-1_(view)_(transposed)_(cont)	0.0886
+labels	d4096s	d4096s	pre	CONT node_(view)_(transposed)_(cont)	0.0874
+labels	d4096s	d4096s	rsr	CONT node_(view)_(transposed)_(cont)	0.0000
+labels	d4096s	d4096s	pre	SILU node	0.2466
+labels	d4096s	d4096s	rsr	SILU node	0.1781
+labels	d4096s	d4096s	pre	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0684
+labels	d4096s	d4096s	rsr	SET_ROWS cache_ple_r_l1_(view)_(view)	0.0000
+labels	d4096s	d4096s	pre	MUL_MAT attn_qkv:q3_K:2560x10240	4.6353
+labels	d4096s	d4096s	rsr	MUL_MAT attn_qkv:q3_K:2560x10240	4.7023
+labels	d4096s	d4096s	pre	MUL_MAT hc_attn_down:bf16:10240x320	2.5867
+labels	d4096s	d4096s	rsr	MUL_MAT hc_attn_down:bf16:10240x320	2.5359
+labels	d4096s	d4096s	pre	MUL_MAT ffn_gate_inp:f32:2560x512	2.4604
+labels	d4096s	d4096s	rsr	MUL_MAT ffn_gate_inp:f32:2560x512	2.4133
+labels	d4096s	d4096s	pre	MUL gate	0.1386
+labels	d4096s	d4096s	rsr	MUL gate	0.0915
+labels	d4096s	d4096s	pre	MUL_MAT hc_ffn_up:bf16:320x10240	2.6220
+labels	d4096s	d4096s	rsr	MUL_MAT hc_ffn_up:bf16:320x10240	2.5768
+labels	d4096s	d4096s	pre	RMS_NORM+MUL+SIGMOID+MUL norm	0.2447
+labels	d4096s	d4096s	rsr	RMS_NORM+MUL+SIGMOID+MUL norm	0.2894
+labels	d4096s	d4096s	pre	RMS_NORM+MUL norm	0.1347
+labels	d4096s	d4096s	rsr	RMS_NORM+MUL norm	0.1721
+labels	d4096s	d4096s	pre	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8488
+labels	d4096s	d4096s	rsr	MUL_MAT attn_qkv:iq4_xs:2560x10240	1.8847
+labels	d4096s	d4096s	pre	SOFTPLUS a_softplus	0.1115
+labels	d4096s	d4096s	rsr	SOFTPLUS a_softplus	0.0780
+labels	d4096s	d4096s	pre	SCALE node	0.3247
+labels	d4096s	d4096s	rsr	SCALE node	0.2934
+labels	d4096s	d4096s	pre	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	0.5529
+labels	d4096s	d4096s	rsr	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	0.5222
+labels	d4096s	d4096s	pre	RMS_NORM+MUL node	0.6329
+labels	d4096s	d4096s	rsr	RMS_NORM+MUL node	0.6022
+labels	d4096s	d4096s	pre	MUL_MAT ssm_beta:bf16:2560x48	0.1794
+labels	d4096s	d4096s	rsr	MUL_MAT ssm_beta:bf16:2560x48	0.1491
+labels	d4096s	d4096s	pre	MUL+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD ffn_moe_weighted	0.3071
+labels	d4096s	d4096s	rsr	MUL+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD ffn_moe_weighted	0.2789
+labels	d4096s	d4096s	pre	MUL_MAT hc_ffn_down:bf16:10240x320	2.5125
+labels	d4096s	d4096s	rsr	MUL_MAT hc_ffn_down:bf16:10240x320	2.4847
+labels	d4096s	d4096s	pre	ROPE+SET_ROWS Kcur	0.0275
+labels	d4096s	d4096s	rsr	ROPE+SET_ROWS Kcur	0.0547
+labels	d4096s	d4096s	pre	DSV4_HC_PRE hc_mixed	0.5479
+labels	d4096s	d4096s	rsr	DSV4_HC_PRE hc_mixed	0.5232
+labels	d4096s	d4096s	pre	MUL_MAT hc_attn_up:bf16:320x10240	2.5926
+labels	d4096s	d4096s	rsr	MUL_MAT hc_attn_up:bf16:320x10240	2.5680
+labels	d4096s	d4096s	pre	MUL_MAT ssm_out:q5_K:6144x2560	0.5252
+labels	d4096s	d4096s	rsr	MUL_MAT ssm_out:q5_K:6144x2560	0.5497
+labels	d4096s	d4096s	pre	ROPE Qcur	0.0465
+labels	d4096s	d4096s	rsr	ROPE Qcur	0.0686
+labels	d4096s	d4096s	pre	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096s	d4096s	rsr	CPY cache_r_l25_(reshaped)_(view)_(copy_of__(view))	0.0187
+labels	d4096s	d4096s	pre	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096s	d4096s	rsr	CPY cache_r_l29_(reshaped)_(view)_(copy_of__(view))	0.0151
+labels	d4096s	d4096s	pre	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096s	d4096s	rsr	CPY cache_r_l46_(reshaped)_(view)_(copy_of__(view))	0.0142
+labels	d4096s	d4096s	pre	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096s	d4096s	rsr	CPY cache_ple_r_l1_(reshaped)_(view)_(copy_of__(view))	0.0066
+labels	d4096s	d4096s	pre	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096s	d4096s	rsr	CPY cache_r_l40_(reshaped)_(view)_(copy_of__(view))	0.0066
+labels	d4096s	d4096s	pre	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096s	d4096s	rsr	CPY cache_r_l18_(reshaped)_(view)_(copy_of__(view))	0.0056
+labels	d4096s	d4096s	pre	CPY cache_r_l12_(reshaped)_(view)_(copy_of__(view))	0.0000
+labels	d4096s	d4096s	rsr	CPY cache_r_l12_(reshaped)_(view)_(copy_of__(view))	0.0055
+fit	d0p1	d0p1	hpre1	verify_gpu_ms_per_replayed_token	1.2518
+fit	d0p1	d0p1	gpre1	gdn_ms_per_replayed_token	0.0081
+fit	d0p1	d0p1	gpre1	pass_ms_per_replayed_token	0.0543
+fit	d0p1	d0p1	hpre2	verify_gpu_ms_per_replayed_token	1.2626
+fit	d0p1	d0p1	gpre2	gdn_ms_per_replayed_token	0.0060
+fit	d0p1	d0p1	gpre2	pass_ms_per_replayed_token	0.0694
+fit	d0p1	d0p1	hrsr1	verify_gpu_ms_per_replayed_token	1.6093
+fit	d0p1	d0p1	grsr1	gdn_ms_per_replayed_token	0.2812
+fit	d0p1	d0p1	grsr1	pass_ms_per_replayed_token	0.3189
+fit	d0p1	d0p1	hrsr2	verify_gpu_ms_per_replayed_token	1.6087
+fit	d0p1	d0p1	grsr2	gdn_ms_per_replayed_token	0.2831
+fit	d0p1	d0p1	grsr2	pass_ms_per_replayed_token	0.3543
+by_replay	d0p1	d0p1	pre	host:1	84.0143
+by_replay	d0p1	d0p1	pre	gdn:1	8.8793
+by_replay	d0p1	d0p1	pre	conv+rs:1	0.8350
+by_replay	d0p1	d0p1	pre	pass:1	83.0771
+by_replay	d0p1	d0p1	rsr	host:1	83.7721
+by_replay	d0p1	d0p1	rsr	gdn:1	5.3957
+by_replay	d0p1	d0p1	rsr	conv+rs:1	1.3932
+by_replay	d0p1	d0p1	rsr	pass:1	82.4544
+by_replay	d0p1	d0p1	pre	host:2	84.0778
+by_replay	d0p1	d0p1	pre	gdn:2	8.8944
+by_replay	d0p1	d0p1	pre	conv+rs:2	0.8361
+by_replay	d0p1	d0p1	pre	pass:2	83.4131
+by_replay	d0p1	d0p1	rsr	host:2	84.0354
+by_replay	d0p1	d0p1	rsr	gdn:2	5.6223
+by_replay	d0p1	d0p1	rsr	conv+rs:2	1.3956
+by_replay	d0p1	d0p1	rsr	pass:2	82.9345
+by_replay	d0p1	d0p1	pre	host:3	83.4149
+by_replay	d0p1	d0p1	pre	gdn:3	8.8898
+by_replay	d0p1	d0p1	pre	conv+rs:3	0.8199
+by_replay	d0p1	d0p1	pre	pass:3	82.7363
+by_replay	d0p1	d0p1	rsr	host:3	83.6893
+by_replay	d0p1	d0p1	rsr	gdn:3	5.9509
+by_replay	d0p1	d0p1	rsr	conv+rs:3	1.4133
+by_replay	d0p1	d0p1	rsr	pass:3	82.5749
+by_replay	d0p1	d0p1	pre	host:4	87.9967
+by_replay	d0p1	d0p1	pre	gdn:4	8.9022
+by_replay	d0p1	d0p1	pre	conv+rs:4	0.8343
+by_replay	d0p1	d0p1	pre	pass:4	83.3661
+by_replay	d0p1	d0p1	rsr	host:4	88.8098
+by_replay	d0p1	d0p1	rsr	gdn:4	6.2344
+by_replay	d0p1	d0p1	rsr	conv+rs:4	1.4136
+by_replay	d0p1	d0p1	rsr	pass:4	83.5580
+fit	d0p2	d0p2	hpre1	verify_gpu_ms_per_replayed_token	0.1016
+fit	d0p2	d0p2	gpre1	gdn_ms_per_replayed_token	0.0111
+fit	d0p2	d0p2	gpre1	pass_ms_per_replayed_token	0.1625
+fit	d0p2	d0p2	hpre2	verify_gpu_ms_per_replayed_token	0.0764
+fit	d0p2	d0p2	gpre2	gdn_ms_per_replayed_token	0.0063
+fit	d0p2	d0p2	gpre2	pass_ms_per_replayed_token	0.1724
+fit	d0p2	d0p2	hrsr1	verify_gpu_ms_per_replayed_token	0.3764
+fit	d0p2	d0p2	grsr1	gdn_ms_per_replayed_token	0.2869
+fit	d0p2	d0p2	grsr1	pass_ms_per_replayed_token	0.4203
+fit	d0p2	d0p2	hrsr2	verify_gpu_ms_per_replayed_token	0.3796
+fit	d0p2	d0p2	grsr2	gdn_ms_per_replayed_token	0.2836
+fit	d0p2	d0p2	grsr2	pass_ms_per_replayed_token	0.4377
+by_replay	d0p2	d0p2	pre	host:1	83.9356
+by_replay	d0p2	d0p2	pre	gdn:1	8.8936
+by_replay	d0p2	d0p2	pre	conv+rs:1	0.8264
+by_replay	d0p2	d0p2	pre	pass:1	83.1020
+by_replay	d0p2	d0p2	rsr	host:1	83.6119
+by_replay	d0p2	d0p2	rsr	gdn:1	5.4049
+by_replay	d0p2	d0p2	rsr	conv+rs:1	1.4153
+by_replay	d0p2	d0p2	rsr	pass:1	82.4966
+by_replay	d0p2	d0p2	pre	host:2	84.0230
+by_replay	d0p2	d0p2	pre	gdn:2	8.9103
+by_replay	d0p2	d0p2	pre	conv+rs:2	0.8429
+by_replay	d0p2	d0p2	pre	pass:2	83.4496
+by_replay	d0p2	d0p2	rsr	host:2	83.9056
+by_replay	d0p2	d0p2	rsr	gdn:2	5.6273
+by_replay	d0p2	d0p2	rsr	conv+rs:2	1.4201
+by_replay	d0p2	d0p2	rsr	pass:2	83.0647
+by_replay	d0p2	d0p2	pre	host:3	83.4957
+by_replay	d0p2	d0p2	pre	gdn:3	8.9205
+by_replay	d0p2	d0p2	pre	conv+rs:3	0.8354
+by_replay	d0p2	d0p2	pre	pass:3	82.9250
+by_replay	d0p2	d0p2	rsr	host:3	83.7000
+by_replay	d0p2	d0p2	rsr	gdn:3	5.9626
+by_replay	d0p2	d0p2	rsr	conv+rs:3	1.4529
+by_replay	d0p2	d0p2	rsr	pass:3	82.8495
+by_replay	d0p2	d0p2	pre	host:4	84.2872
+by_replay	d0p2	d0p2	pre	gdn:4	8.9197
+by_replay	d0p2	d0p2	pre	conv+rs:4	0.8090
+by_replay	d0p2	d0p2	pre	pass:4	83.7041
+by_replay	d0p2	d0p2	rsr	host:4	84.8238
+by_replay	d0p2	d0p2	rsr	gdn:4	6.2522
+by_replay	d0p2	d0p2	rsr	conv+rs:4	1.4202
+by_replay	d0p2	d0p2	rsr	pass:4	83.8757
+fit	d0s	d0s	hpre1	verify_gpu_ms_per_replayed_token	-0.0749
+fit	d0s	d0s	gpre1	gdn_ms_per_replayed_token	0.0063
+fit	d0s	d0s	gpre1	pass_ms_per_replayed_token	-0.0041
+fit	d0s	d0s	hpre2	verify_gpu_ms_per_replayed_token	-0.0607
+fit	d0s	d0s	gpre2	gdn_ms_per_replayed_token	0.0033
+fit	d0s	d0s	gpre2	pass_ms_per_replayed_token	-0.0046
+fit	d0s	d0s	hrsr1	verify_gpu_ms_per_replayed_token	0.2013
+fit	d0s	d0s	grsr1	gdn_ms_per_replayed_token	0.2837
+fit	d0s	d0s	grsr1	pass_ms_per_replayed_token	0.2909
+fit	d0s	d0s	hrsr2	verify_gpu_ms_per_replayed_token	0.2290
+fit	d0s	d0s	grsr2	gdn_ms_per_replayed_token	0.2829
+fit	d0s	d0s	grsr2	pass_ms_per_replayed_token	0.2875
+by_replay	d0s	d0s	pre	host:1	84.1497
+by_replay	d0s	d0s	pre	gdn:1	8.9078
+by_replay	d0s	d0s	pre	conv+rs:1	0.8248
+by_replay	d0s	d0s	pre	pass:1	83.3994
+by_replay	d0s	d0s	rsr	host:1	83.8529
+by_replay	d0s	d0s	rsr	gdn:1	5.4113
+by_replay	d0s	d0s	rsr	conv+rs:1	1.4235
+by_replay	d0s	d0s	rsr	pass:1	82.6609
+by_replay	d0s	d0s	pre	host:2	83.5359
+by_replay	d0s	d0s	pre	gdn:2	8.9404
+by_replay	d0s	d0s	pre	conv+rs:2	0.8026
+by_replay	d0s	d0s	pre	pass:2	83.2613
+by_replay	d0s	d0s	rsr	host:2	83.4703
+by_replay	d0s	d0s	rsr	gdn:2	5.6389
+by_replay	d0s	d0s	rsr	conv+rs:2	1.4399
+by_replay	d0s	d0s	rsr	pass:2	82.6600
+by_replay	d0s	d0s	pre	host:3	84.6233
+by_replay	d0s	d0s	pre	gdn:3	8.9484
+by_replay	d0s	d0s	pre	conv+rs:3	0.8267
+by_replay	d0s	d0s	pre	pass:3	83.7708
+by_replay	d0s	d0s	rsr	host:3	84.9784
+by_replay	d0s	d0s	rsr	gdn:3	5.9816
+by_replay	d0s	d0s	rsr	conv+rs:3	1.4492
+by_replay	d0s	d0s	rsr	pass:3	83.5344
+by_replay	d0s	d0s	pre	host:4	83.7678
+by_replay	d0s	d0s	pre	gdn:4	8.9214
+by_replay	d0s	d0s	pre	conv+rs:4	0.8268
+by_replay	d0s	d0s	pre	pass:4	83.3062
+by_replay	d0s	d0s	rsr	host:4	84.2985
+by_replay	d0s	d0s	rsr	gdn:4	6.2523
+by_replay	d0s	d0s	rsr	conv+rs:4	1.4205
+by_replay	d0s	d0s	rsr	pass:4	83.4383
+fit	d4096p1	d4096p1	hpre1	verify_gpu_ms_per_replayed_token	-1.9161
+fit	d4096p1	d4096p1	hpre2	verify_gpu_ms_per_replayed_token	-1.9395
+fit	d4096p1	d4096p1	hrsr1	verify_gpu_ms_per_replayed_token	-1.7650
+fit	d4096p1	d4096p1	hrsr2	verify_gpu_ms_per_replayed_token	-1.7595
+by_replay	d4096p1	d4096p1	pre	host:1	101.4665
+by_replay	d4096p1	d4096p1	rsr	host:1	101.6023
+by_replay	d4096p1	d4096p1	pre	host:2	92.0733
+by_replay	d4096p1	d4096p1	rsr	host:2	91.9428
+by_replay	d4096p1	d4096p1	pre	host:3	92.0249
+by_replay	d4096p1	d4096p1	rsr	host:3	92.1455
+by_replay	d4096p1	d4096p1	pre	host:4	92.5882
+by_replay	d4096p1	d4096p1	rsr	host:4	93.0428
+fit	d4096p2	d4096p2	hpre1	verify_gpu_ms_per_replayed_token	0.1922
+fit	d4096p2	d4096p2	gpre1	gdn_ms_per_replayed_token	0.0390
+fit	d4096p2	d4096p2	gpre1	pass_ms_per_replayed_token	0.2986
+fit	d4096p2	d4096p2	hpre2	verify_gpu_ms_per_replayed_token	0.3704
+fit	d4096p2	d4096p2	gpre2	gdn_ms_per_replayed_token	0.0373
+fit	d4096p2	d4096p2	gpre2	pass_ms_per_replayed_token	0.2571
+fit	d4096p2	d4096p2	hrsr1	verify_gpu_ms_per_replayed_token	0.5953
+fit	d4096p2	d4096p2	grsr1	gdn_ms_per_replayed_token	0.2992
+fit	d4096p2	d4096p2	grsr1	pass_ms_per_replayed_token	0.5108
+fit	d4096p2	d4096p2	hrsr2	verify_gpu_ms_per_replayed_token	0.6188
+fit	d4096p2	d4096p2	grsr2	gdn_ms_per_replayed_token	0.3024
+fit	d4096p2	d4096p2	grsr2	pass_ms_per_replayed_token	0.5734
+by_replay	d4096p2	d4096p2	pre	host:1	92.0745
+by_replay	d4096p2	d4096p2	pre	gdn:1	8.7771
+by_replay	d4096p2	d4096p2	pre	conv+rs:1	0.8330
+by_replay	d4096p2	d4096p2	pre	pass:1	91.1211
+by_replay	d4096p2	d4096p2	rsr	host:1	91.5428
+by_replay	d4096p2	d4096p2	rsr	gdn:1	5.3764
+by_replay	d4096p2	d4096p2	rsr	conv+rs:1	1.4032
+by_replay	d4096p2	d4096p2	rsr	pass:1	90.5620
+by_replay	d4096p2	d4096p2	pre	host:2	92.1444
+by_replay	d4096p2	d4096p2	pre	gdn:2	8.9273
+by_replay	d4096p2	d4096p2	pre	conv+rs:2	0.8351
+by_replay	d4096p2	d4096p2	pre	pass:2	91.5672
+by_replay	d4096p2	d4096p2	rsr	host:2	91.9710
+by_replay	d4096p2	d4096p2	rsr	gdn:2	5.6465
+by_replay	d4096p2	d4096p2	rsr	conv+rs:2	1.3814
+by_replay	d4096p2	d4096p2	rsr	pass:2	91.0496
+by_replay	d4096p2	d4096p2	pre	host:3	92.0677
+by_replay	d4096p2	d4096p2	pre	gdn:3	8.9299
+by_replay	d4096p2	d4096p2	pre	conv+rs:3	0.8372
+by_replay	d4096p2	d4096p2	pre	pass:3	91.5270
+by_replay	d4096p2	d4096p2	rsr	host:3	92.2617
+by_replay	d4096p2	d4096p2	rsr	gdn:3	5.9856
+by_replay	d4096p2	d4096p2	rsr	conv+rs:3	1.3966
+by_replay	d4096p2	d4096p2	rsr	pass:3	91.3935
+by_replay	d4096p2	d4096p2	pre	host:4	92.8466
+by_replay	d4096p2	d4096p2	pre	gdn:4	8.9369
+by_replay	d4096p2	d4096p2	pre	conv+rs:4	0.8161
+by_replay	d4096p2	d4096p2	pre	pass:4	92.0313
+by_replay	d4096p2	d4096p2	rsr	host:4	93.3036
+by_replay	d4096p2	d4096p2	rsr	gdn:4	6.2655
+by_replay	d4096p2	d4096p2	rsr	conv+rs:4	1.3707
+by_replay	d4096p2	d4096p2	rsr	pass:4	92.1732
+fit	d4096s	d4096s	hpre1	verify_gpu_ms_per_replayed_token	0.1086
+fit	d4096s	d4096s	gpre1	gdn_ms_per_replayed_token	-0.0025
+fit	d4096s	d4096s	gpre1	pass_ms_per_replayed_token	0.1140
+fit	d4096s	d4096s	hpre2	verify_gpu_ms_per_replayed_token	0.1571
+fit	d4096s	d4096s	gpre2	gdn_ms_per_replayed_token	0.0044
+fit	d4096s	d4096s	gpre2	pass_ms_per_replayed_token	0.0292
+fit	d4096s	d4096s	hrsr1	verify_gpu_ms_per_replayed_token	0.4226
+fit	d4096s	d4096s	grsr1	gdn_ms_per_replayed_token	0.2866
+fit	d4096s	d4096s	grsr1	pass_ms_per_replayed_token	0.3649
+fit	d4096s	d4096s	hrsr2	verify_gpu_ms_per_replayed_token	0.4387
+fit	d4096s	d4096s	grsr2	gdn_ms_per_replayed_token	0.2862
+fit	d4096s	d4096s	grsr2	pass_ms_per_replayed_token	0.4028
+by_replay	d4096s	d4096s	pre	host:1	92.2952
+by_replay	d4096s	d4096s	pre	gdn:1	8.9292
+by_replay	d4096s	d4096s	pre	conv+rs:1	0.8357
+by_replay	d4096s	d4096s	pre	pass:1	91.7275
+by_replay	d4096s	d4096s	rsr	host:1	91.9083
+by_replay	d4096s	d4096s	rsr	gdn:1	5.4126
+by_replay	d4096s	d4096s	rsr	conv+rs:1	1.4278
+by_replay	d4096s	d4096s	rsr	pass:1	91.0661
+by_replay	d4096s	d4096s	pre	host:2	91.8241
+by_replay	d4096s	d4096s	pre	gdn:2	8.9370
+by_replay	d4096s	d4096s	pre	conv+rs:2	0.8443
+by_replay	d4096s	d4096s	pre	pass:2	91.6350
+by_replay	d4096s	d4096s	rsr	host:2	91.6329
+by_replay	d4096s	d4096s	rsr	gdn:2	5.6681
+by_replay	d4096s	d4096s	rsr	conv+rs:2	1.3866
+by_replay	d4096s	d4096s	rsr	pass:2	90.8313
+by_replay	d4096s	d4096s	pre	host:3	91.9422
+by_replay	d4096s	d4096s	pre	gdn:3	8.9369
+by_replay	d4096s	d4096s	pre	conv+rs:3	0.8125
+by_replay	d4096s	d4096s	pre	pass:3	91.3515
+by_replay	d4096s	d4096s	rsr	host:3	92.0895
+by_replay	d4096s	d4096s	rsr	gdn:3	5.9826
+by_replay	d4096s	d4096s	rsr	conv+rs:3	1.3528
+by_replay	d4096s	d4096s	rsr	pass:3	91.1863
+by_replay	d4096s	d4096s	pre	host:4	92.4128
+by_replay	d4096s	d4096s	pre	gdn:4	8.9351
+by_replay	d4096s	d4096s	pre	conv+rs:4	0.8257
+by_replay	d4096s	d4096s	pre	pass:4	91.8281
+by_replay	d4096s	d4096s	rsr	host:4	92.8763
+by_replay	d4096s	d4096s	rsr	gdn:4	6.2606
+by_replay	d4096s	d4096s	rsr	conv+rs:4	1.3983
+by_replay	d4096s	d4096s	rsr	pass:4	91.9283
+kinds	d0p1	d0p1	gpre1	gdn_ms	8.8931
+kinds	d0p1	d0p1	gpre2	gdn_ms	8.8887
+kinds	d0p1	d0p1	grsr1	gdn_ms	5.7669
+kinds	d0p1	d0p1	grsr2	gdn_ms	5.7577
+kinds	d0p1	d0p1	gpre1	conv_ms	0.7543
+kinds	d0p1	d0p1	gpre2	conv_ms	0.7680
+kinds	d0p1	d0p1	grsr1	conv_ms	1.2219
+kinds	d0p1	d0p1	grsr2	conv_ms	1.2322
+kinds	d0p1	d0p1	gpre1	qknorm_ms	0.0000
+kinds	d0p1	d0p1	gpre2	qknorm_ms	0.0000
+kinds	d0p1	d0p1	grsr1	qknorm_ms	0.1646
+kinds	d0p1	d0p1	grsr2	qknorm_ms	0.1724
+kinds	d0p1	d0p1	gpre1	rs_ms	0.0728
+kinds	d0p1	d0p1	gpre2	rs_ms	0.0731
+kinds	d0p1	d0p1	grsr1	rs_ms	0.0065
+kinds	d0p1	d0p1	grsr2	rs_ms	0.0064
+kinds	d0p1	d0p1	gpre1	other_ms	73.5092
+kinds	d0p1	d0p1	gpre2	other_ms	73.4149
+kinds	d0p1	d0p1	grsr1	other_ms	75.7453
+kinds	d0p1	d0p1	grsr2	other_ms	75.7138
+kinds	d0p1	d0p1	gpre1	pass_ms	83.2295
+kinds	d0p1	d0p1	gpre2	pass_ms	83.1447
+kinds	d0p1	d0p1	grsr1	pass_ms	82.9050
+kinds	d0p1	d0p1	grsr2	pass_ms	82.8824
+kinds	d0p1	d0p1	gpre1	gdn_groups	36.0000
+kinds	d0p1	d0p1	gpre2	gdn_groups	36.0000
+kinds	d0p1	d0p1	grsr1	gdn_groups	36.0000
+kinds	d0p1	d0p1	grsr2	gdn_groups	36.0000
+kinds	d0p1	d0p1	gpre1	groups	2385.0000
+kinds	d0p1	d0p1	gpre2	groups	2385.0000
+kinds	d0p1	d0p1	grsr1	groups	2744.0000
+kinds	d0p1	d0p1	grsr2	groups	2744.0000
+kinds	d0p2	d0p2	gpre1	gdn_ms	8.9102
+kinds	d0p2	d0p2	gpre2	gdn_ms	8.9060
+kinds	d0p2	d0p2	grsr1	gdn_ms	5.7802
+kinds	d0p2	d0p2	grsr2	gdn_ms	5.7812
+kinds	d0p2	d0p2	gpre1	conv_ms	0.7580
+kinds	d0p2	d0p2	gpre2	conv_ms	0.7478
+kinds	d0p2	d0p2	grsr1	conv_ms	1.2285
+kinds	d0p2	d0p2	grsr2	conv_ms	1.2615
+kinds	d0p2	d0p2	gpre1	qknorm_ms	0.0000
+kinds	d0p2	d0p2	gpre2	qknorm_ms	0.0000
+kinds	d0p2	d0p2	grsr1	qknorm_ms	0.1697
+kinds	d0p2	d0p2	grsr2	qknorm_ms	0.1741
+kinds	d0p2	d0p2	gpre1	rs_ms	0.0732
+kinds	d0p2	d0p2	gpre2	rs_ms	0.0733
+kinds	d0p2	d0p2	grsr1	rs_ms	0.0064
+kinds	d0p2	d0p2	grsr2	rs_ms	0.0064
+kinds	d0p2	d0p2	gpre1	other_ms	73.5927
+kinds	d0p2	d0p2	gpre2	other_ms	73.5937
+kinds	d0p2	d0p2	grsr1	other_ms	75.8790
+kinds	d0p2	d0p2	grsr2	other_ms	75.8595
+kinds	d0p2	d0p2	gpre1	pass_ms	83.3341
+kinds	d0p2	d0p2	gpre2	pass_ms	83.3208
+kinds	d0p2	d0p2	grsr1	pass_ms	83.0638
+kinds	d0p2	d0p2	grsr2	pass_ms	83.0828
+kinds	d0p2	d0p2	gpre1	gdn_groups	36.0000
+kinds	d0p2	d0p2	gpre2	gdn_groups	36.0000
+kinds	d0p2	d0p2	grsr1	gdn_groups	36.0000
+kinds	d0p2	d0p2	grsr2	gdn_groups	36.0000
+kinds	d0p2	d0p2	gpre1	groups	2385.0000
+kinds	d0p2	d0p2	gpre2	groups	2385.0000
+kinds	d0p2	d0p2	grsr1	groups	2744.0000
+kinds	d0p2	d0p2	grsr2	groups	2744.0000
+kinds	d0s	d0s	gpre1	gdn_ms	8.9245
+kinds	d0s	d0s	gpre2	gdn_ms	8.9273
+kinds	d0s	d0s	grsr1	gdn_ms	5.8771
+kinds	d0s	d0s	grsr2	gdn_ms	5.8773
+kinds	d0s	d0s	gpre1	conv_ms	0.7473
+kinds	d0s	d0s	gpre2	conv_ms	0.7513
+kinds	d0s	d0s	grsr1	conv_ms	1.2317
+kinds	d0s	d0s	grsr2	conv_ms	1.2344
+kinds	d0s	d0s	gpre1	qknorm_ms	0.0000
+kinds	d0s	d0s	gpre2	qknorm_ms	0.0000
+kinds	d0s	d0s	grsr1	qknorm_ms	0.1870
+kinds	d0s	d0s	grsr2	qknorm_ms	0.1928
+kinds	d0s	d0s	gpre1	rs_ms	0.0739
+kinds	d0s	d0s	gpre2	rs_ms	0.0737
+kinds	d0s	d0s	grsr1	rs_ms	0.0061
+kinds	d0s	d0s	grsr2	rs_ms	0.0065
+kinds	d0s	d0s	gpre1	other_ms	73.6875
+kinds	d0s	d0s	gpre2	other_ms	73.6976
+kinds	d0s	d0s	grsr1	other_ms	75.8545
+kinds	d0s	d0s	grsr2	other_ms	75.8444
+kinds	d0s	d0s	gpre1	pass_ms	83.4331
+kinds	d0s	d0s	gpre2	pass_ms	83.4499
+kinds	d0s	d0s	grsr1	pass_ms	83.1564
+kinds	d0s	d0s	grsr2	pass_ms	83.1553
+kinds	d0s	d0s	gpre1	gdn_groups	36.0000
+kinds	d0s	d0s	gpre2	gdn_groups	36.0000
+kinds	d0s	d0s	grsr1	gdn_groups	36.0000
+kinds	d0s	d0s	grsr2	gdn_groups	36.0000
+kinds	d0s	d0s	gpre1	groups	2401.0000
+kinds	d0s	d0s	gpre2	groups	2401.0000
+kinds	d0s	d0s	grsr1	groups	2760.0000
+kinds	d0s	d0s	grsr2	groups	2760.0000
+kinds	d4096p1	d4096p1	gpre1	gdn_ms	8.9279
+kinds	d4096p1	d4096p1	gpre2	gdn_ms	8.9299
+kinds	d4096p1	d4096p1	grsr1	gdn_ms	5.9314
+kinds	d4096p1	d4096p1	grsr2	gdn_ms	5.9322
+kinds	d4096p1	d4096p1	gpre1	conv_ms	0.7748
+kinds	d4096p1	d4096p1	gpre2	conv_ms	0.7762
+kinds	d4096p1	d4096p1	grsr1	conv_ms	1.1772
+kinds	d4096p1	d4096p1	grsr2	conv_ms	1.2315
+kinds	d4096p1	d4096p1	gpre1	qknorm_ms	0.0000
+kinds	d4096p1	d4096p1	gpre2	qknorm_ms	0.0000
+kinds	d4096p1	d4096p1	grsr1	qknorm_ms	0.1671
+kinds	d4096p1	d4096p1	grsr2	qknorm_ms	0.1768
+kinds	d4096p1	d4096p1	gpre1	rs_ms	0.0733
+kinds	d4096p1	d4096p1	gpre2	rs_ms	0.0734
+kinds	d4096p1	d4096p1	grsr1	rs_ms	0.0060
+kinds	d4096p1	d4096p1	grsr2	rs_ms	0.0064
+kinds	d4096p1	d4096p1	gpre1	other_ms	81.9787
+kinds	d4096p1	d4096p1	gpre2	other_ms	82.0108
+kinds	d4096p1	d4096p1	grsr1	other_ms	84.2732
+kinds	d4096p1	d4096p1	grsr2	other_ms	84.2127
+kinds	d4096p1	d4096p1	gpre1	pass_ms	91.7548
+kinds	d4096p1	d4096p1	gpre2	pass_ms	91.7904
+kinds	d4096p1	d4096p1	grsr1	pass_ms	91.5548
+kinds	d4096p1	d4096p1	grsr2	pass_ms	91.5596
+kinds	d4096p1	d4096p1	gpre1	gdn_groups	36.0000
+kinds	d4096p1	d4096p1	gpre2	gdn_groups	36.0000
+kinds	d4096p1	d4096p1	grsr1	gdn_groups	36.0000
+kinds	d4096p1	d4096p1	grsr2	gdn_groups	36.0000
+kinds	d4096p1	d4096p1	gpre1	groups	2385.0000
+kinds	d4096p1	d4096p1	gpre2	groups	2385.0000
+kinds	d4096p1	d4096p1	grsr1	groups	2744.0000
+kinds	d4096p1	d4096p1	grsr2	groups	2744.0000
+kinds	d4096p2	d4096p2	gpre1	gdn_ms	8.9345
+kinds	d4096p2	d4096p2	gpre2	gdn_ms	8.9276
+kinds	d4096p2	d4096p2	grsr1	gdn_ms	5.9406
+kinds	d4096p2	d4096p2	grsr2	gdn_ms	5.9387
+kinds	d4096p2	d4096p2	gpre1	conv_ms	0.7460
+kinds	d4096p2	d4096p2	gpre2	conv_ms	0.7592
+kinds	d4096p2	d4096p2	grsr1	conv_ms	1.1908
+kinds	d4096p2	d4096p2	grsr2	conv_ms	1.2203
+kinds	d4096p2	d4096p2	gpre1	qknorm_ms	0.0000
+kinds	d4096p2	d4096p2	gpre2	qknorm_ms	0.0000
+kinds	d4096p2	d4096p2	grsr1	qknorm_ms	0.1635
+kinds	d4096p2	d4096p2	grsr2	qknorm_ms	0.1658
+kinds	d4096p2	d4096p2	gpre1	rs_ms	0.0738
+kinds	d4096p2	d4096p2	gpre2	rs_ms	0.0735
+kinds	d4096p2	d4096p2	grsr1	rs_ms	0.0057
+kinds	d4096p2	d4096p2	grsr2	rs_ms	0.0058
+kinds	d4096p2	d4096p2	gpre1	other_ms	82.0282
+kinds	d4096p2	d4096p2	gpre2	other_ms	82.0684
+kinds	d4096p2	d4096p2	grsr1	other_ms	84.3009
+kinds	d4096p2	d4096p2	grsr2	other_ms	84.2851
+kinds	d4096p2	d4096p2	gpre1	pass_ms	91.7825
+kinds	d4096p2	d4096p2	gpre2	pass_ms	91.8286
+kinds	d4096p2	d4096p2	grsr1	pass_ms	91.6015
+kinds	d4096p2	d4096p2	grsr2	pass_ms	91.6157
+kinds	d4096p2	d4096p2	gpre1	gdn_groups	36.0000
+kinds	d4096p2	d4096p2	gpre2	gdn_groups	36.0000
+kinds	d4096p2	d4096p2	grsr1	gdn_groups	36.0000
+kinds	d4096p2	d4096p2	grsr2	gdn_groups	36.0000
+kinds	d4096p2	d4096p2	gpre1	groups	2385.0000
+kinds	d4096p2	d4096p2	gpre2	groups	2385.0000
+kinds	d4096p2	d4096p2	grsr1	groups	2744.0000
+kinds	d4096p2	d4096p2	grsr2	groups	2744.0000
+kinds	d4096s	d4096s	gpre1	gdn_ms	8.9361
+kinds	d4096s	d4096s	gpre2	gdn_ms	8.9338
+kinds	d4096s	d4096s	grsr1	gdn_ms	6.0774
+kinds	d4096s	d4096s	grsr2	gdn_ms	6.0827
+kinds	d4096s	d4096s	gpre1	conv_ms	0.7519
+kinds	d4096s	d4096s	gpre2	conv_ms	0.7546
+kinds	d4096s	d4096s	grsr1	conv_ms	1.2220
+kinds	d4096s	d4096s	grsr2	conv_ms	1.2161
+kinds	d4096s	d4096s	gpre1	qknorm_ms	0.0000
+kinds	d4096s	d4096s	gpre2	qknorm_ms	0.0000
+kinds	d4096s	d4096s	grsr1	qknorm_ms	0.1687
+kinds	d4096s	d4096s	grsr2	qknorm_ms	0.1684
+kinds	d4096s	d4096s	gpre1	rs_ms	0.0739
+kinds	d4096s	d4096s	gpre2	rs_ms	0.0737
+kinds	d4096s	d4096s	grsr1	rs_ms	0.0066
+kinds	d4096s	d4096s	grsr2	rs_ms	0.0067
+kinds	d4096s	d4096s	gpre1	other_ms	81.9182
+kinds	d4096s	d4096s	gpre2	other_ms	82.0348
+kinds	d4096s	d4096s	grsr1	other_ms	84.1942
+kinds	d4096s	d4096s	grsr2	other_ms	84.1250
+kinds	d4096s	d4096s	gpre1	pass_ms	91.6801
+kinds	d4096s	d4096s	gpre2	pass_ms	91.7969
+kinds	d4096s	d4096s	grsr1	pass_ms	91.6690
+kinds	d4096s	d4096s	grsr2	pass_ms	91.5989
+kinds	d4096s	d4096s	gpre1	gdn_groups	36.0000
+kinds	d4096s	d4096s	gpre2	gdn_groups	36.0000
+kinds	d4096s	d4096s	grsr1	gdn_groups	36.0000
+kinds	d4096s	d4096s	grsr2	gdn_groups	36.0000
+kinds	d4096s	d4096s	gpre1	groups	2401.0000
+kinds	d4096s	d4096s	gpre2	groups	2401.0000
+kinds	d4096s	d4096s	grsr1	groups	2760.0000
+kinds	d4096s	d4096s	grsr2	groups	2760.0000

@@ -1,0 +1,67 @@
+trace	cards	first_op	groups_per_pass	ms_per_pass
+verify-r1	cards 0 to 7	MUL_MAT	699.00	39.6098
+verify-r1	cards 0 to 7	MUL_MAT_ID	92.00	19.1748
+verify-r1	cards 0 to 7	GATED_DELTA_NET	35.00	8.6876
+verify-r1	cards 0 to 7	FLASH_ATTN_EXT	11.00	7.4678
+verify-r1	cards 0 to 7	SCALE	197.00	1.5731
+verify-r1	cards 0 to 7	RMS_NORM	174.00	0.9298
+verify-r1	cards 0 to 7	GDN_CONV	35.00	0.7362
+verify-r1	cards 0 to 7	LIGHTNING_INDEXER	11.00	0.5712
+verify-r1	cards 0 to 7	CPY	68.00	0.5643
+verify-r1	cards 0 to 7	MUL	134.00	0.5379
+verify-r1	cards 0 to 7	SOFT_MAX	46.00	0.5288
+verify-r1	cards 0 to 7	DSV4_HC_PRE	92.00	0.5248
+verify-r1	cards 0 to 7	CONT	39.00	0.5018
+verify-r1	cards 0 to 7	TOP_K	11.00	0.4979
+verify-r1	cards 0 to 7	ADD	119.00	0.3588
+verify-r1	cards 0 to 7	SILU	93.00	0.2585
+verify-r1	cards 0 to 7	SET_ROWS	50.00	0.2272
+verify-r1	cards 0 to 7	SIGMOID	93.00	0.1748
+verify-r1	cards 0 to 7	CONCAT	12.00	0.1390
+verify-r1	cards 0 to 7	ROPE	44.00	0.1210
+verify-r1	cards 0 to 7	SOFTPLUS	35.00	0.0994
+verify-r1	cards 0 to 7	TOP_K_MASK	11.00	0.0965
+verify-r1	cards 0 to 7	FILL	33.00	0.0883
+verify-r1	cards 0 to 7	GET_ROWS	12.00	0.0651
+verify-r1	cards 0 to 7	RANGE_MASK	8.00	0.0166
+verify-r1	cards 0 to 7	REPEAT	2.00	0.0113
+verify-r1	cards 0 to 7	SQRT	1.00	0.0032
+verify-r1	cards 0 to 7	SGN	1.00	0.0028
+verify-r1	cards 0 to 7	ARANGE	1.00	0.0024
+verify-r1	cards 0 to 7	SUM_ROWS	1.00	0.0024
+verify-r1	cards 0 to 7	ABS	1.00	0.0021
+verify-r1	cards 0 to 7	CLAMP	1.00	0.0019
+verify-r1	cards 0 to 7	SWIGLU	2.00	-0.0006
+verify-r1	card 8	MUL_MAT	34.00	4.8271
+verify-r1	card 8	MUL_MAT_ID	4.00	0.8350
+verify-r1	card 8	FLASH_ATTN_EXT	1.00	0.6613
+verify-r1	card 8	TOP_K	5.00	0.3698
+verify-r1	card 8	GATED_DELTA_NET	1.00	0.2462
+verify-r1	card 8	ADD	17.00	0.2333
+verify-r1	card 8	PAD	1.00	0.2124
+verify-r1	card 8	SCALE	23.00	0.0943
+verify-r1	card 8	GET_ROWS	18.00	0.0804
+verify-r1	card 8	RMS_NORM	10.00	0.0622
+verify-r1	card 8	LIGHTNING_INDEXER	1.00	0.0515
+verify-r1	card 8	CPY	15.00	0.0461
+verify-r1	card 8	SOFT_MAX	10.00	0.0439
+verify-r1	card 8	SET_ROWS	14.00	0.0436
+verify-r1	card 8	ARGSORT	4.00	0.0409
+verify-r1	card 8	FILL	7.00	0.0392
+verify-r1	card 8	MUL	5.00	0.0304
+verify-r1	card 8	CONT	4.00	0.0211
+verify-r1	card 8	DSV4_HC_PRE	4.00	0.0192
+verify-r1	card 8	GDN_CONV	1.00	0.0184
+verify-r1	card 8	CUMSUM	8.00	0.0175
+verify-r1	card 8	ROPE	4.00	0.0158
+verify-r1	card 8	CLAMP	8.00	0.0131
+verify-r1	card 8	SIGMOID	5.00	0.0126
+verify-r1	card 8	SUM	8.00	0.0125
+verify-r1	card 8	STEP	8.00	0.0114
+verify-r1	card 8	TOP_K_MASK	1.00	0.0082
+verify-r1	card 8	SUB	4.00	0.0070
+verify-r1	card 8	SILU	5.00	0.0055
+verify-r1	card 8	SOFTPLUS	1.00	0.0053
+verify-r1	card 8	LOG	4.00	0.0052
+verify-r1	card 8	CONCAT	1.00	0.0034
+verify-r1	card 8	RANGE_MASK	1.00	0.0019

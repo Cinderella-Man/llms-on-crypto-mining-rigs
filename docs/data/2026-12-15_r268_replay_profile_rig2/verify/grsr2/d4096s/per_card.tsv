@@ -1,0 +1,10 @@
+trace	card	passes	ms_per_pass	median_raw_ms
+verify-r1	0	73	11.070	13.842
+verify-r1	1	73	11.279	13.731
+verify-r1	2	73	10.766	13.189
+verify-r1	3	73	11.467	13.990
+verify-r1	4	73	8.522	10.580
+verify-r1	5	73	10.431	12.826
+verify-r1	6	73	9.662	11.790
+verify-r1	7	73	10.213	12.635
+verify-r1	8	73	8.034	9.905

@@ -1,0 +1,101 @@
+103 device evals: 103 decode-sized (< 1000000000.0 ms), 0 larger; ~103 decode steps
+decode: 7.34 ms of GPU time per token summed over cards, 7.6 µs per span subtracted (≈ 136.31 tok/s if the cards ran back to back with no gaps)
+per card, ms per token: 8:7.34
+spans shorter than the event cost: 3644 of 22763 (16.0 %)
+
+by first op of the launch group (ms/token, share):
+     4.84  66.0 %  MUL_MAT
+     0.83  11.3 %  MUL_MAT_ID
+     0.32   4.4 %  TOP_K
+     0.25   3.4 %  GATED_DELTA_NET
+     0.22   2.9 %  PAD
+     0.18   2.5 %  ADD
+     0.09   1.2 %  SCALE
+     0.08   1.1 %  FLASH_ATTN_EXT
+     0.08   1.1 %  GET_ROWS
+     0.06   0.8 %  RMS_NORM
+     0.04   0.6 %  GDN_CONV
+     0.04   0.6 %  FILL
+     0.04   0.5 %  CPY
+     0.04   0.5 %  SET_ROWS
+     0.04   0.5 %  MUL
+
+by weight type (ms/token, share):
+     3.34  45.5 %  q5_K
+     1.67  22.7 %  (no weights)
+     0.83  11.3 %  q2_0
+     0.68   9.2 %  bf16
+     0.30   4.1 %  iq4_xs
+     0.21   2.9 %  q4_K
+     0.11   1.5 %  f32
+     0.09   1.2 %  q3_K+q5_K
+     0.05   0.6 %  q8_0
+     0.04   0.6 %  q6_K
+     0.02   0.3 %  q4_0
+
+top launch groups (ms/token, share, label):
+     3.14  42.7 %  MUL_MAT output:q5_K:2560x248320
+     0.53   7.2 %  MUL_MAT_ID+MUL_MAT_ID+SWIGLU ffn_gate_exps:q2_0:2560x640 ffn_up_exps:q2_0:2560x640
+     0.31   4.2 %  TOP_K top_k
+     0.30   4.1 %  MUL_MAT_ID ffn_down_exps:q2_0:640x2560
+     0.25   3.4 %  GATED_DELTA_NET+CPY node_6125
+     0.22   2.9 %  PAD node_6386
+     0.18   2.4 %  MUL_MAT attn_output:q5_K:6144x2560
+     0.16   2.2 %  MUL_MAT attn_q:iq4_xs:2560x12288
+     0.14   1.9 %  MUL_MAT attn_qkv:iq4_xs:2560x10240
+     0.14   1.8 %  MUL_MAT ssm_out:q4_K:6144x2560
+     0.11   1.5 %  MUL_MAT hc_attn_down:bf16:10240x320
+     0.11   1.4 %  MUL_MAT hc_ffn_up:bf16:320x10240
+     0.11   1.4 %  MUL_MAT hc_attn_up:bf16:320x10240
+     0.10   1.4 %  MUL_MAT hc_ffn_down:bf16:10240x320
+     0.10   1.4 %  MUL_MAT ffn_gate_inp:f32:2560x512
+     0.08   1.1 %  FLASH_ATTN_EXT node_6291
+     0.08   1.0 %  MUL_MAT attn_gate:q4_K:2560x6144
+     0.06   0.8 %  MUL_MAT ssm_alpha:bf16:2560x48
+     0.06   0.8 %  MUL_MAT output_hc_up:bf16:320x10240
+     0.05   0.7 %  SCALE+SIGMOID+SCALE+DSV4_HC_POST hc_inject
+     0.05   0.7 %  MUL_MAT output_hc_down:bf16:10240x320
+     0.05   0.6 %  MUL_MAT ffn_down_shexp:q8_0:640x2560
+     0.04   0.6 %  MUL_MAT+MUL_MAT+SWIGLU ffn_gate_shexp:q5_K:2560x640 ffn_up_shexp:q3_K:2560x640
+     0.04   0.6 %  MUL_MAT attn_k:q6_K:2560x512
+     0.04   0.6 %  MUL_MAT+MUL_MAT+SWIGLU ffn_gate_shexp:q3_K:2560x640 ffn_up_shexp:q5_K:2560x640
+     0.04   0.6 %  GDN_CONV+CPY gdn_conv
+     0.03   0.5 %  ADD node_6392
+     0.03   0.4 %  ADD node_6472
+     0.03   0.4 %  ADD node_6432
+     0.03   0.4 %  MUL_MAT indexer.q_proj:bf16:2560x512
+     0.03   0.4 %  ADD node_6512
+     0.03   0.3 %  ADD node_6117
+     0.03   0.3 %  MUL_MAT attn_v:q5_K:2560x512
+     0.02   0.3 %  MUL_MAT ffn_down_shexp:q4_0:640x2560
+     0.02   0.3 %  SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs
+     0.02   0.3 %  GET_ROWS top_k_rows
+     0.02   0.3 %  SOFTPLUS a_softplus
+     0.02   0.3 %  CPY hop_wide
+     0.02   0.3 %  DSV4_HC_PRE hc_mixed
+     0.02   0.2 %  MUL gate
+     0.02   0.2 %  RMS_NORM+MUL node_6080
+     0.02   0.2 %  GET_ROWS top_p_candidates
+     0.02   0.2 %  MUL_MAT hc_ffn_inject:bf16:10240x4
+     0.02   0.2 %  MUL_MAT hc_attn_inject:bf16:10240x4
+     0.01   0.2 %  FILL node_6388
+     0.01   0.2 %  MUL_MAT indexer.k_proj:bf16:2560x128
+     0.01   0.2 %  SOFT_MAX top_p_softmax
+     0.01   0.2 %  GET_ROWS node_6364
+     0.01   0.2 %  CONT gate_reshaped
+     0.01   0.2 %  SET_ROWS _(reshaped)_(view)
+     0.01   0.2 %  RMS_NORM+MUL norm
+     0.01   0.2 %  MUL+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD+ADD ffn_moe_weighted
+     0.01   0.2 %  MUL_MAT ffn_gate_inp_shexp:f32:2560x1
+     0.01   0.1 %  TOP_K indexer_top_k
+     0.01   0.1 %  CUMSUM top_p_cdf
+     0.01   0.1 %  SCALE result_norm
+     0.01   0.1 %  LIGHTNING_INDEXER indexer_score
+     0.01   0.1 %  STEP top_p_mask
+     0.01   0.1 %  RMS_NORM+MUL+SIGMOID+MUL norm
+     0.01   0.1 %  CONT _(reshaped)_(view)_(cont)
+
+per token (one decode step):
+  timed spans, summed over cards        7.34 ms, 7.6 µs per span subtracted
+  wall, this run (host clock)         131.43 ms median, 131.74 ms mean (102 intervals of card 8's graph 0)
+summary: mode=group steps=103 devices=1 decode_evals=103 used_evals=103 skipped=0 sum_ms=7.336 evals_ms=9.016 evals_corr_ms=7.336 wall_run_ms=131.434 event_us=7.600

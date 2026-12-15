@@ -1,0 +1,2 @@
+request	main_passes	prompt_passes	generation_steps	draft_passes_a_step	typical_steps	median_raw_ms_typical_verify	profiled_ms_pass_to_pass	first_host_ms	last_host_ms
+r1	108	0	107	1:1,4:106	103	103.79	136.04	54785.8	70455.4
