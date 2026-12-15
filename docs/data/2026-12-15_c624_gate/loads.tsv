@@ -1,0 +1,7 @@
+load	file	drafts	runs	requests	steps	short_drafts	temps	verify	kept3	event	share_kept3	share_event
+fn80-d3	dump-d3-1.jsonl	3	1	66	5154	19	1.0:5154	reject	3295		0.639309	est.0.542630
+fn80-d4	dump-d4-1.jsonl	4	1	66	4363	16	1.0:4363	reject	2714	2301	0.622049	0.527389
+fn80-d5	dump-d5-1.jsonl	5	1	66	4487	27	1.0:4487	reject	2720	2346	0.606196	0.522844
+fn80-d6	dump-d6-1.jsonl	6	1	66	3537	32	1.0:3537	reject	2180	1842	0.616342	0.520780
+fn80-d7	dump-d7-1.jsonl	7	1	66	3278	41	1.0:3278	reject	1862	1554	0.568029	0.474070
+r258	dump_t.jsonl.gz	3	1	7	550	5	0.0:377 1.0:173	match reject	253		0.460000	est.0.390437
