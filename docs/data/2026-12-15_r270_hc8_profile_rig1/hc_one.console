@@ -1,0 +1,7 @@
+trace	devices	passes_min	groups_step	us_step	hc_groups_step	hc_us_step
+p1	9	539	2342.00	66874.66	480.00	13137.25
+h1	9	540	2342.00	68821.89	480.00	15276.79
+
+arm	against	replaced_groups_step	replaced_us_step	new_groups_step	new_us_step	net_us_step	replaced_us_a_group	new_us_a_group	all_groups_less	all_us_less	event_us	replaced_us_step_est	new_us_step_est	net_us_step_est	all_us_less_est	read_calls_step	read_us_a_call	read_us_a_call_est
+h1	p1	0.00	0.00	0.00	0.00	+0.00	0.00	0.00	0.00	-1947.23	7.60	0.00	0.00	+0.00	-1947.23	0.00	0.00	0.00
+

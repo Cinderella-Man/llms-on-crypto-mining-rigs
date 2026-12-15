@@ -1,0 +1,26 @@
+metric	depth	arm	control	loads	control_loads	spread	delta	percent	class
+generation	0	hu	pu	19.03 19.05	23.40 23.41	0.02	-4.37	-18.7	loss
+generation	0	pg	pu	18.06	23.40 23.41	—	-5.35	-22.8	no class (one load)
+generation	0	hg	pu	14.92	23.40 23.41	—	-8.48	-36.3	no class (one load)
+generation	0	p1	pu	12.91	23.40 23.41	—	-10.50	-44.9	no class (one load)
+generation	0	h1	pu	12.49	23.40 23.41	—	-10.91	-46.6	no class (one load)
+generation_all	all	hu	pu	19.03 19.05	23.40 23.41	0.02	-4.37	-18.7	loss
+generation_all	all	pg	pu	18.06	23.40 23.41	—	-5.35	-22.8	no class (one load)
+generation_all	all	hg	pu	14.92	23.40 23.41	—	-8.48	-36.3	no class (one load)
+generation_all	all	p1	pu	12.91	23.40 23.41	—	-10.50	-44.9	no class (one load)
+generation_all	all	h1	pu	12.49	23.40 23.41	—	-10.91	-46.6	no class (one load)
+step_pass1	0	hu	pu	115.17 115.03	103.00 103.07	0.14	12.07	11.7	loss
+step_pass1	0	pg	pu	132.13	103.00 103.07	—	29.09	28.2	no class (one load)
+step_pass1	0	hg	pu	143.96	103.00 103.07	—	40.93	39.7	no class (one load)
+step_pass1	0	p1	pu	78.07	103.00 103.07	—	-24.97	-24.2	no class (the draft differs)
+step_pass1	0	h1	pu	81.29	103.00 103.07	—	-21.75	-21.1	no class (the draft differs)
+step_pass2	0	hu	pu	109.04 108.94	98.62 98.51	0.11	10.43	10.6	loss
+step_pass2	0	pg	pu	129.17	98.62 98.51	—	30.61	31.1	no class (one load)
+step_pass2	0	hg	pu	142.00	98.62 98.51	—	43.44	44.1	no class (one load)
+step_pass2	0	p1	pu	76.89	98.62 98.51	—	-21.68	-22.0	no class (the draft differs)
+step_pass2	0	h1	pu	78.81	98.62 98.51	—	-19.75	-20.0	no class (the draft differs)
+prompt	0	hu	pu	55.9 57.5	50.9 52.5	1.6	5.0	9.8	gain
+prompt	0	pg	pu	49.1	50.9 52.5	—	-2.6	-5.0	no class (one load)
+prompt	0	hg	pu	50.8	50.9 52.5	—	-0.9	-1.8	no class (one load)
+prompt	0	p1	pu	48.9	50.9 52.5	—	-2.8	-5.5	no class (one load)
+prompt	0	h1	pu	54.4	50.9 52.5	—	2.7	5.2	no class (one load)
