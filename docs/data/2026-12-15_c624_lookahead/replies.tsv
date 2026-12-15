@@ -1,0 +1,37 @@
+pass	request	arm	switches	tokens	token ids against head	drafted	accepted	steps	second windows	held	dropped
+load	code	head	unset	256	the same	236	176		0	0	0
+load	code	head-la	LLAMA_SPEC_LOOKAHEAD=1	256	the same	346	202	53	47	28	19
+load	code	head-la0	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0	256	the same	362	202	53	51	28	23
+load	code	head-lanever	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=2	256	the same	236	176		0	0	0
+load	code	head-replay	LLAMA_RS_REPLAY=1	256	the same	236	176		0	0	0
+load	code	head-la-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_RS_REPLAY=1	256	the same	346	202	53	47	28	19
+load	code	head-la0-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0 LLAMA_RS_REPLAY=1	256	the same	362	202	53	51	28	23
+load	code	base	unset	256	the same	236	176		0	0	0
+load	prose	head	unset	256	the same	270	164		0	0	0
+load	prose	head-la	LLAMA_SPEC_LOOKAHEAD=1	256	the same	434	180	74	53	18	35
+load	prose	head-la0	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0	256	the same	496	182	72	70	20	50
+load	prose	head-lanever	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=2	256	the same	270	164		0	0	0
+load	prose	head-replay	LLAMA_RS_REPLAY=1	256	the same	270	164		0	0	0
+load	prose	head-la-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_RS_REPLAY=1	256	the same	434	180	74	53	18	35
+load	prose	head-la0-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0 LLAMA_RS_REPLAY=1	256	the same	496	182	72	70	20	50
+load	prose	base	unset	256	the same	270	164		0	0	0
+load	sampled	head	unset	1		None	None		0	0	0
+load	sampled	head-la	LLAMA_SPEC_LOOKAHEAD=1	1		None	None		0	0	0
+load	sampled	head-la0	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0	1		None	None		0	0	0
+load	sampled	head-lanever	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=2	1		None	None		0	0	0
+load	sampled	head-replay	LLAMA_RS_REPLAY=1	1		None	None		0	0	0
+load	sampled	head-la-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_RS_REPLAY=1	1		None	None		0	0	0
+load	sampled	head-la0-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0 LLAMA_RS_REPLAY=1	1		None	None		0	0	0
+load	sampled	base	unset	1		None	None		0	0	0
+load2	code	head	unset	256	the same	236	176		0	0	0
+load2	code	head-la	LLAMA_SPEC_LOOKAHEAD=1	256	the same	346	202	53	47	28	19
+load2	code	head-la0	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0	256	the same	362	202	53	51	28	23
+load2	code	head-la-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_RS_REPLAY=1	256	the same	346	202	53	47	28	19
+load2	prose	head	unset	256	the same	270	164		0	0	0
+load2	prose	head-la	LLAMA_SPEC_LOOKAHEAD=1	256	the same	434	180	74	53	18	35
+load2	prose	head-la0	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0	256	the same	496	182	72	70	20	50
+load2	prose	head-la-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_RS_REPLAY=1	256	the same	434	180	74	53	18	35
+load2	sampled	head	unset	256		237	175		0	0	0
+load2	sampled	head-la	LLAMA_SPEC_LOOKAHEAD=1	256		270	213	41	37	29	8
+load2	sampled	head-la0	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0	256		297	212	43	42	28	14
+load2	sampled	head-la-replay	LLAMA_SPEC_LOOKAHEAD=1 LLAMA_RS_REPLAY=1	256		270	213	41	37	29	8

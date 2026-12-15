@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # C624 (Q1109): the tables of the lookahead's checks from run.sh's work folder (standard library only).
-# Usage: python3 -I tables.py <work dir W of run.sh> <output folder>
+# Usage: python3 -I tables.py <work dir W of run.sh> <output folder> [<load folder> ...] (default: load)
 # Reads: cpu/ctest.log (test-llama-context through ctest: 43 = LLAMA_RS_REPLAY unset, 44 = set), ctx/*.log (the same
 # test on a card), load/<arm>/reply-*.json, mem.csv, mem-after.csv, memory-lines.txt, metrics.txt and command.txt.
 # Writes: cases.tsv, replies.tsv, memory.tsv, tables.md. Nothing here is a speed: the build machine times nothing.
@@ -74,10 +74,18 @@ with open(os.path.join(OUT, 'cases.tsv'), 'w') as f:
         f.write('\t'.join(r) + '\n')
 
 # ------------------------------------------------------------------------------------------------- the server loads
-ldir = os.path.join(W, 'load')
-arms = sorted(d for d in os.listdir(ldir) if os.path.isdir(os.path.join(ldir, d))) if os.path.isdir(ldir) else []
+LOADS = sys.argv[3:] or ['load']
 order = ['head', 'head-la', 'head-la0', 'head-lanever', 'head-replay', 'head-la-replay', 'head-la0-replay', 'base']
-arms = [a for a in order if a in arms] + [a for a in arms if a not in order]
+
+
+def arms_of(load):
+    d = os.path.join(W, load)
+    found = sorted(a for a in os.listdir(d) if os.path.isdir(os.path.join(d, a))) if os.path.isdir(d) else []
+    return [a for a in order if a in found] + [a for a in found if a not in order]
+
+
+ldir = os.path.join(W, LOADS[0])
+arms = arms_of(LOADS[0])
 
 
 def reply(arm, p):
@@ -106,23 +114,26 @@ def env_of(arm):
 
 
 rep_rows = []
-for p in ('code', 'prose', 'sampled'):
-    ref = reply('head', p)
-    for a in arms:
-        r = reply(a, p)
-        if r is None:
-            rep_rows.append((p, a, env_of(a), '', 'no reply', '', '', '', '', '', ''))
-            continue
-        if ref is None or p == 'sampled':
-            same = ''
-        else:
-            same = 'the same' if r['tokens'] == ref['tokens'] else 'first difference at token %d' % next(
-                (i for i, (x, y) in enumerate(zip(r['tokens'], ref['tokens'])) if x != y), min(len(r['tokens']), len(ref['tokens'])))
-        rep_rows.append((p, a, env_of(a), str(len(r['tokens'])), same, str(r['drafted']), str(r['accepted']),
-                         str(r['steps'] or ''), str(r['la']), str(r['held']), str(r['dropped'])))
+for load in LOADS:
+    ldir = os.path.join(W, load)
+    for p in ('code', 'prose', 'sampled'):
+        ref = reply('head', p)
+        for a in arms_of(load):
+            r = reply(a, p)
+            if r is None:
+                rep_rows.append((load, p, a, env_of(a), '', 'no reply', '', '', '', '', '', ''))
+                continue
+            if ref is None or p == 'sampled':
+                same = ''
+            else:
+                same = 'the same' if r['tokens'] == ref['tokens'] else 'first difference at token %d' % next(
+                    (i for i, (x, y) in enumerate(zip(r['tokens'], ref['tokens'])) if x != y), min(len(r['tokens']), len(ref['tokens'])))
+            rep_rows.append((load, p, a, env_of(a), str(len(r['tokens'])), same, str(r['drafted']), str(r['accepted']),
+                             str(r['steps'] or ''), str(r['la']), str(r['held']), str(r['dropped'])))
+ldir = os.path.join(W, LOADS[0])
 
 with open(os.path.join(OUT, 'replies.tsv'), 'w') as f:
-    f.write('request\tarm\tswitches\ttokens\ttoken ids against head\tdrafted\taccepted\tsteps\tsecond windows\theld\tdropped\n')
+    f.write('pass\trequest\tarm\tswitches\ttokens\ttoken ids against head\tdrafted\taccepted\tsteps\tsecond windows\theld\tdropped\n')
     for r in rep_rows:
         f.write('\t'.join(r) + '\n')
 
@@ -189,8 +200,8 @@ if cases_rows:
             md += ['| passed (failed) | ' + ' | '.join('%d (%d)' % (tot[c], fails[c]) for c in CASES) + ' |', '']
 if rep_rows:
     md += ['## The server loads: three requests per arm', '',
-           '| Request | Arm | Switches | Tokens | Token ids against `head` | Drafted | Accepted | Steps | Second windows | Held | Dropped |',
-           '|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|']
+           '| Pass | Request | Arm | Switches | Tokens | Token ids against `head` | Drafted | Accepted | Steps | Second windows | Held | Dropped |',
+           '|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|']
     for r in rep_rows:
         md.append('| ' + ' | '.join(r) + ' |')
     md += ['']

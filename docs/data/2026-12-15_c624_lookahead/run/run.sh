@@ -22,13 +22,15 @@
 #         compute-6.1-only paths forced as on a P106 (scripts/pascal_forced.sh): one llama-server per arm (ARMS: label
 #         and environment; the base arm runs BASE's binaries), three requests (/completion, 256 tokens, no prompt
 #         cache, the tokens returned): C947's coding request and C912's prose one greedy (temperature 0, top-k 1), the
-#         coding one again with the preset's sampling (seed 1); memory per card after the load and after the requests,
+#         coding one again with the preset's sampling (seed 1, the end of turn ignored: raw, without the chat template,
+#         its first draw is the end of turn); memory per card after the load and after the requests,
 #         /metrics, the server's lookahead and store lines; token lists, drafted and accepted counts compared
 # Usage: W=<work dir> CLONE=<clone> REPO=<folder with build_llamacpp_docker.sh pascal_forced.sh and
 #   release/flash-next-v5/settings.env> HEAD_SHA=<branch commit> BASE_DIR=<the parent's unpacked tarball>
 #   FN=<Flash-Next's first shard> DRAFT=<its MTP draft> [RIG_CCACHE=<dir>] [CPU_CCACHE=<dir>] [JIT_SEED=<PTX JIT cache>]
 #   [LOCK=<flock file>] [MOUNTS='<folders the containers mount at the same paths, read only>'] [GPUS=0,1,2] [STEPS=...]
-#   [GPU_STEPS=...] [JOBS=8] [GPU_LOCK_DIR=<a folder the machine's GPU users take with mkdir>] [ARMS=...] bash run.sh
+#   [GPU_STEPS=...] [JOBS=8] [GPU_LOCK_DIR=<a folder the machine's GPU users take with mkdir>] [ARMS=...] [LOAD_OUT=load]
+#   bash run.sh
 # Each GPU step takes GPU_LOCK_DIR (mkdir, waiting up to 4 h) and gives it back (rmdir) when it ends, so that other
 # users of the cards get them between steps.
 # Every container: labels pascal-quants=1 and TAG=1 (default c624), --cpu-shares=256; the CPU ones --memory=16g and no network.
@@ -194,7 +196,7 @@ if gstep load && { [ -z "${FN_WAIT:-}" ] || [ -e "$FN_WAIT" ]; } && gpu_take loa
     : "${FN:?}" "${DRAFT:?}"
     ARMS=${ARMS:-"head: head-la:LLAMA_SPEC_LOOKAHEAD=1 head-la0:LLAMA_SPEC_LOOKAHEAD=1,LLAMA_SPEC_LOOKAHEAD_FLOOR=0 head-lanever:LLAMA_SPEC_LOOKAHEAD=1,LLAMA_SPEC_LOOKAHEAD_FLOOR=2 head-replay:LLAMA_RS_REPLAY=1 head-la-replay:LLAMA_SPEC_LOOKAHEAD=1,LLAMA_RS_REPLAY=1 head-la0-replay:LLAMA_SPEC_LOOKAHEAD=1,LLAMA_SPEC_LOOKAHEAD_FLOOR=0,LLAMA_RS_REPLAY=1 base:"}
     preflight "$GPUS" load
-    o=$W/load; mkdir -p "$o"
+    o=$W/${LOAD_OUT:-load}; mkdir -p "$o"  # LOAD_OUT: another folder for a second pass
     P_CODE='Write a Python function that parses an ISO 8601 date string into a datetime object, then three pytest tests for it.'
     P_PROSE='Explain in one paragraph how a hash map handles collisions, then give one example in Python.'
     unset PRESET_MODEL PRESET_DRAFT PRESET_ENV PRESET_ARGS
@@ -226,7 +228,7 @@ if gstep load && { [ -z "${FN_WAIT:-}" ] || [ -e "$FN_WAIT" ]; } && gpu_take loa
             nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv,noheader,nounits -i "$GPUS" > "$d/mem.csv"
             for p in code prose sampled; do
                 if [ $p = prose ]; then body=$P_PROSE; else body=$P_CODE; fi
-                if [ $p = sampled ]; then smp='"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0'; else smp='"temperature": 0, "top_k": 1'; fi
+                if [ $p = sampled ]; then smp='"temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0, "ignore_eos": true'; else smp='"temperature": 0, "top_k": 1'; fi
                 printf '{"prompt": "%s", "n_predict": 256, %s, "seed": 1, "cache_prompt": false, "return_tokens": true}' "$body" "$smp" |
                     curl -s -m 900 -H 'Content-Type: application/json' -d @- "http://127.0.0.1:$PORT/completion" \
                     > "$d/reply-$p.json" 2> "$d/reply-$p.err"
