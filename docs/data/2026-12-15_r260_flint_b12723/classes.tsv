@@ -1,0 +1,6 @@
+metric	depth	arm	control	loads	control_loads	spread	delta	percent	class
+generation	0	new	ref	46.12 48.29	47.74 50.74	3.01	-2.03	-4.1	negligible
+generation	8192	new	ref	48.45 48.61	48.68 48.66	0.16	-0.14	-0.3	negligible
+generation_all	all	new	ref	47.26 48.45	48.20 49.68	1.48	-1.09	-2.2	negligible
+prompt	0	new	ref	87.5 88.9	88.5 89.2	1.4	-0.7	-0.8	negligible
+prompt	8192	new	ref	592.9 596.6	596.9 595.3	3.8	-1.4	-0.2	negligible
