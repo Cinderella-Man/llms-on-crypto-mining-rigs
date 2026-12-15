@@ -1,0 +1,91 @@
+run	LLAMA_RS_REPLAY	case	model
+cpu mut-count	on	rollback	bailingmoe3-moe.gguf
+cpu mut-count	on	store_pend	bailingmoe3-moe.gguf
+cpu mut-count	on	store_pend_p	bailingmoe3-moe.gguf
+cpu mut-count	on	rollback	clover_moe-moe.gguf
+cpu mut-count	on	store_pend	clover_moe-moe.gguf
+cpu mut-count	on	store_pend_p	clover_moe-moe.gguf
+cpu mut-count	on	rollback	glm5-next-moe.gguf
+cpu mut-count	on	store_pend	glm5-next-moe.gguf
+cpu mut-count	on	store_pend_p	glm5-next-moe.gguf
+cpu mut-count	on	rollback	kimi-k3-moe.gguf
+cpu mut-count	on	store_pend	kimi-k3-moe.gguf
+cpu mut-count	on	store_pend_p	kimi-k3-moe.gguf
+cpu mut-count	on	rollback	kimi-k31-moe.gguf
+cpu mut-count	on	store_pend	kimi-k31-moe.gguf
+cpu mut-count	on	store_pend_p	kimi-k31-moe.gguf
+cpu mut-count	on	rollback	qwen35-dense.gguf
+cpu mut-count	on	store_pend	qwen35-dense.gguf
+cpu mut-count	on	store_pend_p	qwen35-dense.gguf
+cpu mut-count	on	rollback	qwen35moe-moe.gguf
+cpu mut-count	on	store_pend	qwen35moe-moe.gguf
+cpu mut-count	on	store_pend_p	qwen35moe-moe.gguf
+cpu mut-count	on	rollback	qwen4exp-moe.gguf
+cpu mut-count	on	store_pend	qwen4exp-moe.gguf
+cpu mut-count	on	store_pend_p	qwen4exp-moe.gguf
+cpu mut-rows	on	rollback	bailingmoe3-moe.gguf
+cpu mut-rows	on	store_pend	bailingmoe3-moe.gguf
+cpu mut-rows	on	store_pend_p	bailingmoe3-moe.gguf
+cpu mut-rows	on	rollback	clover_moe-moe.gguf
+cpu mut-rows	on	store_pend	clover_moe-moe.gguf
+cpu mut-rows	on	store_pend_p	clover_moe-moe.gguf
+cpu mut-rows	on	rollback	glm5-next-moe.gguf
+cpu mut-rows	on	store_pend	glm5-next-moe.gguf
+cpu mut-rows	on	store_pend_p	glm5-next-moe.gguf
+cpu mut-rows	on	rollback	kimi-k3-moe.gguf
+cpu mut-rows	on	store_pend	kimi-k3-moe.gguf
+cpu mut-rows	on	store_pend_p	kimi-k3-moe.gguf
+cpu mut-rows	on	rollback	kimi-k31-moe.gguf
+cpu mut-rows	on	store_pend	kimi-k31-moe.gguf
+cpu mut-rows	on	store_pend_p	kimi-k31-moe.gguf
+cpu mut-rows	on	rollback	qwen35-dense.gguf
+cpu mut-rows	on	store_pend	qwen35-dense.gguf
+cpu mut-rows	on	store_pend_p	qwen35-dense.gguf
+cpu mut-rows	on	rollback	qwen35moe-moe.gguf
+cpu mut-rows	on	store_pend	qwen35moe-moe.gguf
+cpu mut-rows	on	store_pend_p	qwen35moe-moe.gguf
+cpu mut-rows	on	rollback	qwen4exp-moe.gguf
+cpu mut-rows	on	store_pend	qwen4exp-moe.gguf
+cpu mut-rows	on	store_pend_p	qwen4exp-moe.gguf
+cpu pass 1 mut-count	on	rollback	bailingmoe3-moe.gguf
+cpu pass 1 mut-count	on	store_pend	bailingmoe3-moe.gguf
+cpu pass 1 mut-count	on	store_pend_p	bailingmoe3-moe.gguf
+cpu pass 1 mut-count	on	rollback	clover_moe-moe.gguf
+cpu pass 1 mut-count	on	rollback	glm5-next-moe.gguf
+cpu pass 1 mut-count	on	store_pend	glm5-next-moe.gguf
+cpu pass 1 mut-count	on	store_pend_p	glm5-next-moe.gguf
+cpu pass 1 mut-count	on	rollback	kimi-k3-moe.gguf
+cpu pass 1 mut-count	on	store_pend	kimi-k3-moe.gguf
+cpu pass 1 mut-count	on	store_pend_p	kimi-k3-moe.gguf
+cpu pass 1 mut-count	on	rollback	kimi-k31-moe.gguf
+cpu pass 1 mut-count	on	store_pend	kimi-k31-moe.gguf
+cpu pass 1 mut-count	on	store_pend_p	kimi-k31-moe.gguf
+cpu pass 1 mut-count	on	rollback	qwen35-dense.gguf
+cpu pass 1 mut-count	on	rollback	qwen35moe-moe.gguf
+cpu pass 1 mut-count	on	rollback	qwen4exp-moe.gguf
+cpu pass 1 mut-count	on	store_pend	qwen4exp-moe.gguf
+cpu pass 1 mut-count	on	store_pend_p	qwen4exp-moe.gguf
+cpu pass 1 mut-rows	on	rollback	bailingmoe3-moe.gguf
+cpu pass 1 mut-rows	on	store_pend	bailingmoe3-moe.gguf
+cpu pass 1 mut-rows	on	store_pend_p	bailingmoe3-moe.gguf
+cpu pass 1 mut-rows	on	rollback	clover_moe-moe.gguf
+cpu pass 1 mut-rows	on	store_pend	clover_moe-moe.gguf
+cpu pass 1 mut-rows	on	store_pend_p	clover_moe-moe.gguf
+cpu pass 1 mut-rows	on	rollback	glm5-next-moe.gguf
+cpu pass 1 mut-rows	on	store_pend	glm5-next-moe.gguf
+cpu pass 1 mut-rows	on	store_pend_p	glm5-next-moe.gguf
+cpu pass 1 mut-rows	on	rollback	kimi-k3-moe.gguf
+cpu pass 1 mut-rows	on	store_pend	kimi-k3-moe.gguf
+cpu pass 1 mut-rows	on	store_pend_p	kimi-k3-moe.gguf
+cpu pass 1 mut-rows	on	rollback	kimi-k31-moe.gguf
+cpu pass 1 mut-rows	on	store_pend	kimi-k31-moe.gguf
+cpu pass 1 mut-rows	on	store_pend_p	kimi-k31-moe.gguf
+cpu pass 1 mut-rows	on	rollback	qwen35-dense.gguf
+cpu pass 1 mut-rows	on	store_pend	qwen35-dense.gguf
+cpu pass 1 mut-rows	on	store_pend_p	qwen35-dense.gguf
+cpu pass 1 mut-rows	on	rollback	qwen35moe-moe.gguf
+cpu pass 1 mut-rows	on	store_pend	qwen35moe-moe.gguf
+cpu pass 1 mut-rows	on	store_pend_p	qwen35moe-moe.gguf
+cpu pass 1 mut-rows	on	rollback	qwen4exp-moe.gguf
+cpu pass 1 mut-rows	on	store_pend	qwen4exp-moe.gguf
+cpu pass 1 mut-rows	on	store_pend_p	qwen4exp-moe.gguf

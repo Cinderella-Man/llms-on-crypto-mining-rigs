@@ -1,0 +1,22 @@
+diff --git a/src/llama-memory-recurrent.cpp b/src/llama-memory-recurrent.cpp
+index efb7f74be..846bd258c 100644
+--- a/src/llama-memory-recurrent.cpp
++++ b/src/llama-memory-recurrent.cpp
+@@ -1239,7 +1239,7 @@ void llama_memory_recurrent::state_write_data(llama_io_write_i & io, const std::
+     }
+ 
+     // rs_replay pending inputs travel with their cells
+-    if (rs_replay) {
++    if (false && rs_replay) { // C1119 mutation: the pending rows are not saved
+         for (uint32_t il = 0; il < n_layer; ++il) {
+             for (ggml_tensor * t : { spk_l[il], spv_l[il], spgb_l[il] }) {
+                 if (t == nullptr) continue;
+@@ -1506,7 +1506,7 @@ bool llama_memory_recurrent::state_read_data(llama_io_read_i & io, uint32_t cell
+         }
+     }
+ 
+-    if (rs_replay) {
++    if (false && rs_replay) { // C1119 mutation: the pending rows are not restored
+         for (uint32_t il = 0; il < n_layer; ++il) {
+             for (ggml_tensor * t : { spk_l[il], spv_l[il], spgb_l[il] }) {
+                 if (t == nullptr) continue;

@@ -1,0 +1,9 @@
+arm	request	load	tokens	drafted	accepted	against head
+head	code	up=1 after 131 s	256	236	176	the same token ids as head
+head	prose	up=1 after 131 s	256	270	164	the same token ids as head
+head-replay	code	up=1 after 15 s	256	236	176	the same token ids as head
+head-replay	prose	up=1 after 15 s	256	270	164	the same token ids as head
+base	code	up=1 after 15 s	256	236	176	the same token ids as head
+base	prose	up=1 after 15 s	256	270	164	the same token ids as head
+base-replay	code	up=1 after 15 s	256	236	176	the same token ids as head
+base-replay	prose	up=1 after 15 s	256	270	164	the same token ids as head

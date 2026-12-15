@@ -1,0 +1,247 @@
+run	LLAMA_RS_REPLAY	case	passed	skipped	failed	models
+cpu	unset	rot	148	2	0	150
+cpu	unset	frag	148	2	0	150
+cpu	unset	comp_padding	2	148	0	150
+cpu	unset	rollback	16	134	0	150
+cpu	unset	rollback_bound	16	134	0	150
+cpu	unset	replay	16	134	0	150
+cpu	unset	shared	26	124	0	150
+cpu	unset	nan_clear	2	148	0	150
+cpu	unset	store	28	122	0	150
+cpu	unset	store_p	28	122	0	150
+cpu	unset	one_slot	16	134	0	150
+cpu	unset	store_at	28	122	0	150
+cpu	unset	store_at_p	28	122	0	150
+cpu	unset	store_nw	28	122	0	150
+cpu	unset	store_nw_p	28	122	0	150
+cpu	unset	store_pend	16	134	0	150
+cpu	unset	store_pend_p	16	134	0	150
+cpu	unset	(all cases)	150		0	150
+cpu	on	rot	148	2	0	150
+cpu	on	frag	148	2	0	150
+cpu	on	comp_padding	2	148	0	150
+cpu	on	rollback	16	134	0	150
+cpu	on	rollback_bound	16	134	0	150
+cpu	on	replay	16	134	0	150
+cpu	on	shared	26	124	0	150
+cpu	on	nan_clear	2	148	0	150
+cpu	on	store	28	122	0	150
+cpu	on	store_p	28	122	0	150
+cpu	on	one_slot	16	134	0	150
+cpu	on	store_at	28	122	0	150
+cpu	on	store_at_p	28	122	0	150
+cpu	on	store_nw	28	122	0	150
+cpu	on	store_nw_p	28	122	0	150
+cpu	on	store_pend	16	134	0	150
+cpu	on	store_pend_p	16	134	0	150
+cpu	on	(all cases)	150		0	150
+cpu mut-count	unset	rot	148	2	0	150
+cpu mut-count	unset	frag	148	2	0	150
+cpu mut-count	unset	comp_padding	2	148	0	150
+cpu mut-count	unset	rollback	16	134	0	150
+cpu mut-count	unset	rollback_bound	16	134	0	150
+cpu mut-count	unset	replay	16	134	0	150
+cpu mut-count	unset	shared	26	124	0	150
+cpu mut-count	unset	nan_clear	2	148	0	150
+cpu mut-count	unset	store	28	122	0	150
+cpu mut-count	unset	store_p	28	122	0	150
+cpu mut-count	unset	one_slot	16	134	0	150
+cpu mut-count	unset	store_at	28	122	0	150
+cpu mut-count	unset	store_at_p	28	122	0	150
+cpu mut-count	unset	store_nw	28	122	0	150
+cpu mut-count	unset	store_nw_p	28	122	0	150
+cpu mut-count	unset	store_pend	16	134	0	150
+cpu mut-count	unset	store_pend_p	16	134	0	150
+cpu mut-count	unset	(all cases)	150		0	150
+cpu mut-count	on	rot	148	2	0	150
+cpu mut-count	on	frag	148	2	0	150
+cpu mut-count	on	comp_padding	2	148	0	150
+cpu mut-count	on	rollback	8	134	8	150
+cpu mut-count	on	rollback_bound	16	134	0	150
+cpu mut-count	on	replay	16	134	0	150
+cpu mut-count	on	shared	26	124	0	150
+cpu mut-count	on	nan_clear	2	148	0	150
+cpu mut-count	on	store	28	122	0	150
+cpu mut-count	on	store_p	28	122	0	150
+cpu mut-count	on	one_slot	16	134	0	150
+cpu mut-count	on	store_at	28	122	0	150
+cpu mut-count	on	store_at_p	28	122	0	150
+cpu mut-count	on	store_nw	28	122	0	150
+cpu mut-count	on	store_nw_p	28	122	0	150
+cpu mut-count	on	store_pend	8	134	8	150
+cpu mut-count	on	store_pend_p	8	134	8	150
+cpu mut-count	on	(all cases)	142		8	150
+cpu mut-rows	unset	rot	148	2	0	150
+cpu mut-rows	unset	frag	148	2	0	150
+cpu mut-rows	unset	comp_padding	2	148	0	150
+cpu mut-rows	unset	rollback	16	134	0	150
+cpu mut-rows	unset	rollback_bound	16	134	0	150
+cpu mut-rows	unset	replay	16	134	0	150
+cpu mut-rows	unset	shared	26	124	0	150
+cpu mut-rows	unset	nan_clear	2	148	0	150
+cpu mut-rows	unset	store	28	122	0	150
+cpu mut-rows	unset	store_p	28	122	0	150
+cpu mut-rows	unset	one_slot	16	134	0	150
+cpu mut-rows	unset	store_at	28	122	0	150
+cpu mut-rows	unset	store_at_p	28	122	0	150
+cpu mut-rows	unset	store_nw	28	122	0	150
+cpu mut-rows	unset	store_nw_p	28	122	0	150
+cpu mut-rows	unset	store_pend	16	134	0	150
+cpu mut-rows	unset	store_pend_p	16	134	0	150
+cpu mut-rows	unset	(all cases)	150		0	150
+cpu mut-rows	on	rot	148	2	0	150
+cpu mut-rows	on	frag	148	2	0	150
+cpu mut-rows	on	comp_padding	2	148	0	150
+cpu mut-rows	on	rollback	8	134	8	150
+cpu mut-rows	on	rollback_bound	16	134	0	150
+cpu mut-rows	on	replay	16	134	0	150
+cpu mut-rows	on	shared	26	124	0	150
+cpu mut-rows	on	nan_clear	2	148	0	150
+cpu mut-rows	on	store	28	122	0	150
+cpu mut-rows	on	store_p	28	122	0	150
+cpu mut-rows	on	one_slot	16	134	0	150
+cpu mut-rows	on	store_at	28	122	0	150
+cpu mut-rows	on	store_at_p	28	122	0	150
+cpu mut-rows	on	store_nw	28	122	0	150
+cpu mut-rows	on	store_nw_p	28	122	0	150
+cpu mut-rows	on	store_pend	8	134	8	150
+cpu mut-rows	on	store_pend_p	8	134	8	150
+cpu mut-rows	on	(all cases)	142		8	150
+cpu pass 1	unset	rot	148	2	0	150
+cpu pass 1	unset	frag	148	2	0	150
+cpu pass 1	unset	comp_padding	2	148	0	150
+cpu pass 1	unset	rollback	16	134	0	150
+cpu pass 1	unset	rollback_bound	16	134	0	150
+cpu pass 1	unset	replay	16	134	0	150
+cpu pass 1	unset	shared	26	124	0	150
+cpu pass 1	unset	nan_clear	2	148	0	150
+cpu pass 1	unset	store	28	122	0	150
+cpu pass 1	unset	store_p	28	122	0	150
+cpu pass 1	unset	one_slot	16	134	0	150
+cpu pass 1	unset	store_at	28	122	0	150
+cpu pass 1	unset	store_at_p	28	122	0	150
+cpu pass 1	unset	store_nw	28	122	0	150
+cpu pass 1	unset	store_nw_p	28	122	0	150
+cpu pass 1	unset	store_pend	16	134	0	150
+cpu pass 1	unset	store_pend_p	16	134	0	150
+cpu pass 1	unset	(all cases)	150		0	150
+cpu pass 1	on	rot	148	2	0	150
+cpu pass 1	on	frag	148	2	0	150
+cpu pass 1	on	comp_padding	2	148	0	150
+cpu pass 1	on	rollback	16	134	0	150
+cpu pass 1	on	rollback_bound	16	134	0	150
+cpu pass 1	on	replay	16	134	0	150
+cpu pass 1	on	shared	26	124	0	150
+cpu pass 1	on	nan_clear	2	148	0	150
+cpu pass 1	on	store	28	122	0	150
+cpu pass 1	on	store_p	28	122	0	150
+cpu pass 1	on	one_slot	16	134	0	150
+cpu pass 1	on	store_at	28	122	0	150
+cpu pass 1	on	store_at_p	28	122	0	150
+cpu pass 1	on	store_nw	28	122	0	150
+cpu pass 1	on	store_nw_p	28	122	0	150
+cpu pass 1	on	store_pend	16	134	0	150
+cpu pass 1	on	store_pend_p	16	134	0	150
+cpu pass 1	on	(all cases)	150		0	150
+cpu pass 1 mut-count	unset	rot	148	2	0	150
+cpu pass 1 mut-count	unset	frag	148	2	0	150
+cpu pass 1 mut-count	unset	comp_padding	2	148	0	150
+cpu pass 1 mut-count	unset	rollback	16	134	0	150
+cpu pass 1 mut-count	unset	rollback_bound	16	134	0	150
+cpu pass 1 mut-count	unset	replay	16	134	0	150
+cpu pass 1 mut-count	unset	shared	26	124	0	150
+cpu pass 1 mut-count	unset	nan_clear	2	148	0	150
+cpu pass 1 mut-count	unset	store	28	122	0	150
+cpu pass 1 mut-count	unset	store_p	28	122	0	150
+cpu pass 1 mut-count	unset	one_slot	16	134	0	150
+cpu pass 1 mut-count	unset	store_at	28	122	0	150
+cpu pass 1 mut-count	unset	store_at_p	28	122	0	150
+cpu pass 1 mut-count	unset	store_nw	28	122	0	150
+cpu pass 1 mut-count	unset	store_nw_p	28	122	0	150
+cpu pass 1 mut-count	unset	store_pend	16	134	0	150
+cpu pass 1 mut-count	unset	store_pend_p	16	134	0	150
+cpu pass 1 mut-count	unset	(all cases)	150		0	150
+cpu pass 1 mut-count	on	rot	148	2	0	150
+cpu pass 1 mut-count	on	frag	148	2	0	150
+cpu pass 1 mut-count	on	comp_padding	2	148	0	150
+cpu pass 1 mut-count	on	rollback	8	134	8	150
+cpu pass 1 mut-count	on	rollback_bound	16	134	0	150
+cpu pass 1 mut-count	on	replay	16	134	0	150
+cpu pass 1 mut-count	on	shared	26	124	0	150
+cpu pass 1 mut-count	on	nan_clear	2	148	0	150
+cpu pass 1 mut-count	on	store	28	122	0	150
+cpu pass 1 mut-count	on	store_p	28	122	0	150
+cpu pass 1 mut-count	on	one_slot	16	134	0	150
+cpu pass 1 mut-count	on	store_at	28	122	0	150
+cpu pass 1 mut-count	on	store_at_p	28	122	0	150
+cpu pass 1 mut-count	on	store_nw	28	122	0	150
+cpu pass 1 mut-count	on	store_nw_p	28	122	0	150
+cpu pass 1 mut-count	on	store_pend	11	134	5	150
+cpu pass 1 mut-count	on	store_pend_p	11	134	5	150
+cpu pass 1 mut-count	on	(all cases)	142		8	150
+cpu pass 1 mut-rows	unset	rot	148	2	0	150
+cpu pass 1 mut-rows	unset	frag	148	2	0	150
+cpu pass 1 mut-rows	unset	comp_padding	2	148	0	150
+cpu pass 1 mut-rows	unset	rollback	16	134	0	150
+cpu pass 1 mut-rows	unset	rollback_bound	16	134	0	150
+cpu pass 1 mut-rows	unset	replay	16	134	0	150
+cpu pass 1 mut-rows	unset	shared	26	124	0	150
+cpu pass 1 mut-rows	unset	nan_clear	2	148	0	150
+cpu pass 1 mut-rows	unset	store	28	122	0	150
+cpu pass 1 mut-rows	unset	store_p	28	122	0	150
+cpu pass 1 mut-rows	unset	one_slot	16	134	0	150
+cpu pass 1 mut-rows	unset	store_at	28	122	0	150
+cpu pass 1 mut-rows	unset	store_at_p	28	122	0	150
+cpu pass 1 mut-rows	unset	store_nw	28	122	0	150
+cpu pass 1 mut-rows	unset	store_nw_p	28	122	0	150
+cpu pass 1 mut-rows	unset	store_pend	16	134	0	150
+cpu pass 1 mut-rows	unset	store_pend_p	16	134	0	150
+cpu pass 1 mut-rows	unset	(all cases)	150		0	150
+cpu pass 1 mut-rows	on	rot	148	2	0	150
+cpu pass 1 mut-rows	on	frag	148	2	0	150
+cpu pass 1 mut-rows	on	comp_padding	2	148	0	150
+cpu pass 1 mut-rows	on	rollback	8	134	8	150
+cpu pass 1 mut-rows	on	rollback_bound	16	134	0	150
+cpu pass 1 mut-rows	on	replay	16	134	0	150
+cpu pass 1 mut-rows	on	shared	26	124	0	150
+cpu pass 1 mut-rows	on	nan_clear	2	148	0	150
+cpu pass 1 mut-rows	on	store	28	122	0	150
+cpu pass 1 mut-rows	on	store_p	28	122	0	150
+cpu pass 1 mut-rows	on	one_slot	16	134	0	150
+cpu pass 1 mut-rows	on	store_at	28	122	0	150
+cpu pass 1 mut-rows	on	store_at_p	28	122	0	150
+cpu pass 1 mut-rows	on	store_nw	28	122	0	150
+cpu pass 1 mut-rows	on	store_nw_p	28	122	0	150
+cpu pass 1 mut-rows	on	store_pend	8	134	8	150
+cpu pass 1 mut-rows	on	store_pend_p	8	134	8	150
+cpu pass 1 mut-rows	on	(all cases)	142		8	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	rollback	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	rollback_bound	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	replay	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	shared	26	124	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	nan_clear	2	148	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	store	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	store_p	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	one_slot	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	store_at	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	store_at_p	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	store_nw	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	store_nw_p	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	store_pend	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	store_pend_p	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	unset	(all cases)	150		0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	rollback	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	rollback_bound	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	replay	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	shared	26	124	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	nan_clear	2	148	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	store	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	store_p	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	one_slot	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	store_at	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	store_at_p	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	store_nw	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	store_nw_p	28	122	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	store_pend	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	store_pend_p	16	134	0	150
+card, GGML_SCHED_DEBUG_REALLOC=0	on	(all cases)	150		0	150

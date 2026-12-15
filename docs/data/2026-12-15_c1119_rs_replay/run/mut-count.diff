@@ -1,0 +1,14 @@
+diff --git a/src/llama-memory-recurrent.cpp b/src/llama-memory-recurrent.cpp
+index efb7f74be..cd857c2d7 100644
+--- a/src/llama-memory-recurrent.cpp
++++ b/src/llama-memory-recurrent.cpp
+@@ -1138,7 +1138,8 @@ void llama_memory_recurrent::state_write_meta(llama_io_write_i & io, const std::
+             }
+ 
+             if (rs_replay) {
+-                io.write(&cell.rs_pend, sizeof(cell.rs_pend));
++                const uint32_t rs_pend_none = 0; // C1119 mutation: the pending count is saved as 0
++                io.write(&rs_pend_none, sizeof(rs_pend_none));
+             }
+         }
+     }

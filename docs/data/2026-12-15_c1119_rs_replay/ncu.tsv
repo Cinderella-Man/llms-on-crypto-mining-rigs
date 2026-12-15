@@ -1,0 +1,13 @@
+build	kernel	launches
+head	cub::DeviceReduceSingleTileKernel	6
+head	gated_delta_net_cuda	1
+head	k_bin_bcast	5
+head	k_get_rows_float	3
+head	l2_norm_f32	2
+head	scale_f32	1
+head-nofuse	cub::DeviceReduceSingleTileKernel	6
+head-nofuse	gated_delta_net_cuda	1
+head-nofuse	k_bin_bcast	5
+head-nofuse	k_get_rows_float	4
+head-nofuse	l2_norm_f32	2
+head-nofuse	scale_f32	1

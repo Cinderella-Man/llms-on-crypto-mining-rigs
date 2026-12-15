@@ -1,0 +1,4 @@
+arm	summary	cases OK	cases FAIL
+head	322/322 tests passed	322	0
+head-nofuse	322/322 tests passed	322	0
+base	193/193 tests passed	193	0
