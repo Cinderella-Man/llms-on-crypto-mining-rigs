@@ -1,0 +1,6 @@
+pre de11a41de7a0549123e26d656cf88b0b 1803 bytes
+la5 1cb06a9d948da6b0f146930adcfe1a35 1857 bytes
+pre2 de11a41de7a0549123e26d656cf88b0b 1803 bytes
+la52 1cb06a9d948da6b0f146930adcfe1a35 1857 bytes
+word only in la5: LLAMA_SPEC_LOOKAHEAD=1
+word only in la5: LLAMA_SPEC_LOOKAHEAD_FLOOR=0.5

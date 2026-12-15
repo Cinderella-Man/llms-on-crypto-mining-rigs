@@ -1,0 +1,94 @@
+load	request	lookahead_n	lookahead_held	lookahead_dropped	draft_steps
+gla	d0p1	53	12	41	93
+gla	d0p2	53	12	41	92
+gla	d0s	30	18	12	65
+gla	d4096p1	60	19	41	76
+gla	d4096p2	59	19	40	74
+gla	d4096s	33	20	13	72
+gla0	d0p1	88	16	72	89
+gla0	d0p2	86	17	69	87
+gla0	d0s	71	21	50	73
+gla0	d4096p1	72	19	53	75
+gla0	d4096p2	70	19	51	73
+gla0	d4096s	71	21	50	73
+gpre	d0p1				
+gpre	d0p2				
+gpre	d0s				
+gpre	d4096p1				
+gpre	d4096p2				
+gpre	d4096s				
+hla01	d0p1	88	16	72	89
+hla01	d0p2	86	17	69	87
+hla01	d0s	71	21	50	73
+hla01	d4096p1	72	19	53	75
+hla01	d4096p2	70	19	51	73
+hla01	d4096s	71	21	50	73
+hla02	d0p1	88	16	72	89
+hla02	d0p2	86	17	69	87
+hla02	d0s	71	21	50	73
+hla02	d4096p1	72	19	53	75
+hla02	d4096p2	70	19	51	73
+hla02	d4096s	71	21	50	73
+hla1	d0p1	53	12	41	93
+hla1	d0p2	53	12	41	92
+hla1	d0s	30	18	12	65
+hla1	d4096p1	60	19	41	76
+hla1	d4096p2	59	19	40	74
+hla1	d4096s	33	20	13	72
+hla2	d0p1	53	12	41	93
+hla2	d0p2	53	12	41	92
+hla2	d0s	30	18	12	65
+hla2	d4096p1	60	19	41	76
+hla2	d4096p2	59	19	40	74
+hla2	d4096s	33	20	13	72
+hpre1	d0p1				
+hpre1	d0p2				
+hpre1	d0s				
+hpre1	d4096p1				
+hpre1	d4096p2				
+hpre1	d4096s				
+hpre2	d0p1				
+hpre2	d0p2				
+hpre2	d0s				
+hpre2	d4096p1				
+hpre2	d4096p2				
+hpre2	d4096s				
+la01	d0p1	88	16	72	89
+la01	d0p2	86	17	69	87
+la01	d0s	71	21	50	73
+la01	d4096p1	72	19	53	75
+la01	d4096p2	70	19	51	73
+la01	d4096s	71	21	50	73
+la02	d0p1	88	16	72	89
+la02	d0p2	86	17	69	87
+la02	d0s	71	21	50	73
+la02	d4096p1	72	19	53	75
+la02	d4096p2	70	19	51	73
+la02	d4096s	71	21	50	73
+la1	d0p1	53	12	41	93
+la1	d0p2	53	12	41	92
+la1	d0s	30	18	12	65
+la1	d4096p1	60	19	41	76
+la1	d4096p2	59	19	40	74
+la1	d4096s	33	20	13	72
+la2	d0p1	53	12	41	93
+la2	d0p2	53	12	41	92
+la2	d0s	30	18	12	65
+la2	d4096p1	60	19	41	76
+la2	d4096p2	59	19	40	74
+la2	d4096s	33	20	13	72
+pre1	d0p1				
+pre1	d0p2				
+pre1	d0s				
+pre1	d4096p1				
+pre1	d4096p2				
+pre1	d4096s				
+pre2	d0p1				
+pre2	d0p2				
+pre2	d0s				
+pre2	d4096p1				
+pre2	d4096p2				
+pre2	d4096s				
+warm	d0p1				
+warm	d0p2				
+warm	d0s				

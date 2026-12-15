@@ -1,0 +1,4 @@
+measure	arm	base	arm_runs	base_runs	arm_requests	base_requests	arm_mean	base_mean	arm_spread	base_spread	diff	diff_pct	class
+ms a decode step, middle context all cells	la5	pre	150.86 149.75	113.03 114.44	68 64	58 61	150.304	113.735	1.12	1.41	36.569	+32.2 %	loss
+ms a decode step, middle context 0 to 3,999 cells	la5	pre	160.69 167.00	113.09 112.25	16 15	16 16	163.845	112.670	6.31	0.84	51.176	+45.4 %	loss
+ms a decode step, middle context 4,000 to 7,999 cells	la5	pre	149.96 148.65	113.07 114.59	44 41	38 45	149.305	113.831	1.31	1.53	35.473	+31.2 %	loss

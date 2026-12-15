@@ -1,0 +1,14 @@
+measure	arm	base	arm_runs	base_runs	arm_mean	base_mean	arm_spread	base_spread	diff	diff_pct	class
+minutes a task at equal work	la5	pre	1.65 1.66	1.65 1.67	1.655	1.66	0.01	0.02	-0.005	-0.3 %	negligible
+generation tok/s	la5	pre	29.83 29.13	29.41 28.88	29.48	29.14	0.7	0.53	+0.335	+1.1 %	negligible
+prompt tok/s	la5	pre	143.9 149.7	152.3 151.2	146.8	151.8	5.8	1.1	-4.95	-3.3 %	negligible
+first token median s	la5	pre	2.31 2.34	2.45 3.21	2.325	2.83	0.03	0.76	-0.505	-17.8 %	negligible
+first token p90 s	la5	pre	8.55 8.84	8.39 8.54	8.695	8.465	0.29	0.15	+0.23	+2.7 %	negligible
+first token on a task's first turn, median s	la5	pre	4.67 4.47	4.5 4.54	4.57	4.52	0.2	0.04	+0.05	+1.1 %	negligible
+prompt tokens read a task	la5	pre	3031 2941	3105 3133	2986	3119	90	28	-133	-4.3 %	gain
+reply tokens re-read a task	la5	pre	0 0	0 0	0	0	0	0	+0	—	negligible
+prompt s of the turns that re-read a reply, a task	la5	pre	0 0	0 0	0	0	0	0	+0	—	negligible
+longest first-token wait s	la5	pre	19.96 20.16	19.78 20.08	20.06	19.93	0.2	0.3	+0.13	+0.7 %	negligible
+card joules a task at equal work	la5	pre	35026 35624	34397 35085	3.532e+04	3.474e+04	598	688	+584	+1.7 %	negligible
+card joules a task	la5	pre	35360 28458	33050 27962	3.191e+04	3.051e+04	6902	5088	+1403	+4.6 %	negligible
+card joules a generated token	la5	pre	15.71 17.35	15.77 17.62	16.53	16.7	1.64	1.85	-0.165	-1.0 %	negligible

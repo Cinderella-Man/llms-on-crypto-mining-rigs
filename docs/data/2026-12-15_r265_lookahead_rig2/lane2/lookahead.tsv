@@ -1,0 +1,34 @@
+load	request	lookahead_n	lookahead_held	lookahead_dropped	draft_steps
+hla51	d0p1	24	8	16	98
+hla51	d0p2	24	8	16	97
+hla51	d0s	23	15	8	82
+hla51	d4096p1	34	12	22	80
+hla51	d4096p2	32	12	20	80
+hla51	d4096s	27	25	2	52
+la51	d0p1	24	8	16	98
+la51	d0p2	24	8	16	97
+la51	d0s	23	15	8	82
+la51	d4096p1	34	12	22	80
+la51	d4096p2	32	12	20	80
+la51	d4096s	27	25	2	52
+la52	d0p1	24	8	16	98
+la52	d0p2	24	8	16	97
+la52	d0s	23	15	8	82
+la52	d4096p1	34	12	22	80
+la52	d4096p2	32	12	20	80
+la52	d4096s	27	25	2	52
+pre3	d0p1				
+pre3	d0p2				
+pre3	d0s				
+pre3	d4096p1				
+pre3	d4096p2				
+pre3	d4096s				
+pre4	d0p1				
+pre4	d0p2				
+pre4	d0s				
+pre4	d4096p1				
+pre4	d4096p2				
+pre4	d4096s				
+warm	d0p1				
+warm	d0p2				
+warm	d0s				

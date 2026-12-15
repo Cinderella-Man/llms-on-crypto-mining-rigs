@@ -3,7 +3,7 @@
 
   python3 -I la_steps.py --out OUT [--names d0p1,d0p2,d0s,d4096p1,d4096p2,d4096s] [--skip 3] > steps.tsv
 
-OUT is the deep lane's results folder (st-<load>.jsonl from LLAMA_STEP_TRACE). Each trace is cut at pauses of 3 s or
+OUT is the deep lane's results folder (st-<load>.jsonl from LLAMA_STEP_TRACE, or the same gzipped). Each trace is cut at pauses of 3 s or
 more into requests (the lane leaves PAUSE=4 idle seconds before each); the pieces with 20 or more drafted steps are the
 generation requests, in the order of --names. The first --skip drafted steps of a request are left out (the graphs'
 first calls).
@@ -19,6 +19,7 @@ accept, the restore of a missed guess and the rollback); other the rest. Prints 
 the step count, the mean of each part, and the tokens a step (acc + 1). Standard library only.
 """
 import argparse
+import gzip
 import json
 import os
 import re
@@ -30,7 +31,7 @@ PARTS = ["step", "draft", "call", "catchup", "accept", "other"]
 
 def pieces(path, gap_ms=3000.0):
     out, cur, last = [], [], None
-    with open(path) as f:
+    with (gzip.open(path, "rt") if path.endswith(".gz") else open(path)) as f:
         for line in f:
             try:
                 o = json.loads(line)
@@ -97,10 +98,11 @@ def main():
     ap.add_argument("--min-steps", type=int, default=20)
     a = ap.parse_args()
     names = a.names.split(",")
-    loads = sorted(re.sub(r"^st-|\.jsonl$", "", f) for f in os.listdir(a.out) if re.match(r"st-.*\.jsonl$", f))
+    files = {re.sub(r"^st-|\.jsonl(\.gz)?$", "", f): f for f in os.listdir(a.out) if re.match(r"st-.*\.jsonl(\.gz)?$", f)}
+    loads = sorted(files)
     print("\t".join(["load", "request", "kind", "steps", "tokens_per_step"] + PARTS))
     for load in loads:
-        ps = [p for p in pieces(os.path.join(a.out, f"st-{load}.jsonl"))
+        ps = [p for p in pieces(os.path.join(a.out, files[load]))
               if sum(1 for o in p if o.get("n", {}).get("drf", 0) > 0) >= a.min_steps]
         if len(ps) != len(names):
             print(f"{load}: {len(ps)} generation pieces, {len(names)} names", file=sys.stderr)

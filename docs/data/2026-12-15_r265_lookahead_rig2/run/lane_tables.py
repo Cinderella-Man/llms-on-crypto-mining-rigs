@@ -3,12 +3,14 @@
 
   python3 -I lane_tables.py --out OUT --steps STEPS_TSV [--arms pre,la,la0] > compare.md
 
-OUT is the deep lane's results folder (requests.csv; <load>.jsonl with each request's whole `timings`); STEPS_TSV is
+OUT is the deep lane's results folder (requests.csv; <load>.jsonl with each request's whole `timings`, or
+lookahead.tsv); STEPS_TSV is
 la_steps.py's table of the host-profiled loads (load names h<arm><n>). Requests: d<depth>p1 (the prompt, first
 greedy reply), d<depth>p2 (the same again), d<depth>s (the preset's sampler); 256 tokens each.
 
 1. Per load and request: steps (tokens minus accepted drafts), ms a step, ms a token, the second windows guessed, held
-   and dropped (the server's lookahead_n, _held, _dropped), and whether the token ids equal pre1's.
+   and dropped (the server's lookahead_n, _held, _dropped), and whether the token ids equal the first
+   unprofiled preset load's.
 2. Per request, each lookahead arm against pre on ms a token over the two unprofiled loads of each (pre1, pre2;
    la1, la2; la01, la02): the class by the project's rule (gain or loss when the difference of the means passes the
    larger of the two arms' ranges, else negligible).
@@ -36,9 +38,16 @@ def req_name(r):
 
 
 def timings(out, load):
+    """the request's lookahead counts: from <load>.jsonl (the lane's own records), else from lookahead.tsv (the
+    published extract of them: load, request, lookahead_n, lookahead_held, lookahead_dropped, draft_steps)."""
     p = os.path.join(out, f"{load}.jsonl")
     res = {}
     if not os.path.exists(p):
+        t = os.path.join(out, "lookahead.tsv")
+        if os.path.exists(t):
+            for r in csv.DictReader(open(t), delimiter="\t"):
+                if r["load"] == load:
+                    res[r["request"]] = {k: int(v) for k, v in r.items() if k not in ("load", "request") and v != ""}
         return res
     for line in open(p):
         try:
@@ -87,10 +96,11 @@ def main():
         if l not in loads:
             loads.append(l)
     tim = {l: timings(a.out, l) for l in loads}
-    ref = {n: reqs.get(("pre1", n), {}).get("ids_md5") for n in NAMES}
+    ref_load = next((l for l in loads if arm_of(l) == "pre" and not l.startswith(("h", "g"))), "pre1")
+    ref = {n: reqs.get((ref_load, n), {}).get("ids_md5") for n in NAMES}
 
     print("## 1. Requests, per load\n")
-    print("| load | request | tokens | steps | ms a step | ms a token | guessed | held | dropped | token ids as pre1 |")
+    print(f"| load | request | tokens | steps | ms a step | ms a token | guessed | held | dropped | token ids as {ref_load} |")
     print("|---|---|---:|---:|---:|---:|---:|---:|---:|---|")
     mtok, mstep = {}, {}
     for l in loads:
