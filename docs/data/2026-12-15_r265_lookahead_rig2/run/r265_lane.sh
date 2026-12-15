@@ -16,8 +16,10 @@
 #                     another: each card's work, not the overlap). One load each
 # Each profiled load is its own arm, so that every load writes its own profile files.
 # Loads: warm:pre (depth 0 only, untimed), then pre1 la1 la01 hpre1 hla1 hla01 gpre gla gla0, then the unprofiled and
-# host-profiled loads again in the other order: la02 la2 pre2 hla02 hla2 hpre2. FLOOR5=1 adds la5 (floor 0.5) loads:
-# la51 after la01, hla51 after hla01, la52 before la02.
+# host-profiled loads again in the other order: la02 la2 pre2 hla02 hla2 hpre2.
+# LANE=floor5, the second run (the floor 0.5, tried because the first run lost at the floors 0.2 and 0): la5
+# (LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0.5) and the preset, alternated, with one host-profiled la5 load:
+# warm:pre la51 pre3 hla51 la52 pre4.
 # PAUSE=4 leaves four idle seconds before every request, so each trace cuts into one piece per request.
 # Run from the repository's root on the operator's machine, which runs only ssh and tar; the lane runs detached on the
 # rig. Env: RIG (the rig's ssh alias), WORK (the run folder on the rig), BIN (the build's llama-server on the rig),
@@ -37,9 +39,9 @@ LA0="LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0"
 LA5="LLAMA_SPEC_LOOKAHEAD=1 LLAMA_SPEC_LOOKAHEAD_FLOOR=0.5"
 ARMS="pre la la0 hpre1 hla1 hla01 hpre2 hla2 hla02 gpre gla gla0"
 LOADS="warm:pre pre1:pre la1:la la01:la0 hpre1:hpre1 hla1:hla1 hla01:hla01 gpre:gpre gla:gla gla0:gla0 la02:la0 la2:la pre2:pre hla02:hla02 hla2:hla2 hpre2:hpre2"
-if [ "${FLOOR5:-0}" = 1 ]; then
-  ARMS="$ARMS la5 hla51"
-  LOADS="warm:pre pre1:pre la1:la la01:la0 la51:la5 hpre1:hpre1 hla1:hla1 hla01:hla01 hla51:hla51 gpre:gpre gla:gla gla0:gla0 la52:la5 la02:la0 la2:la pre2:pre hla02:hla02 hla2:hla2 hpre2:hpre2"
+if [ "${LANE:-}" = floor5 ]; then
+  ARMS="pre la5 hla51"
+  LOADS="warm:pre la51:la5 pre3:pre hla51:hla51 la52:la5 pre4:pre"
 fi
 host() { echo "GGML_CUDA_PROFILE_HOST=$O/hp-$1.csv LLAMA_STEP_TRACE=$O/st-$1.jsonl"; }
 group() { echo "GGML_CUDA_PROFILE=$O/gp-$1.csv GGML_CUDA_PROFILE_MODE=group"; }
