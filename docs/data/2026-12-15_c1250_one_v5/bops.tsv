@@ -1,0 +1,9 @@
+arm	settings	exit	passed	OK lines	FAIL lines	not supported	illegal access	failing cases
+mul_mat-p106	P106_ENV	0	5650/5650 tests passed	5651	0	521	0	-
+mul_mat-p106-mt2	P106_ENV GGML_CUDA_MMVQ_PASCAL_MT=2	0	5650/5650 tests passed	5651	0	521	0	-
+mul_mat-p106-j64	P106_ENV GGML_CUDA_MMQ_J64_I64=2	0	5650/5650 tests passed	5651	0	521	0	-
+fa-plain	none	0	4679/4679 tests passed	4680	0	1429	0	-
+fa-forced	GGML_CUDA_FATTN_TILE_PASCAL=2	0	4679/4679 tests passed	4680	0	1429	0	-
+fa-all	GGML_CUDA_FATTN_TILE_PASCAL=2 _LDS=1 _KDP=1 _MIN=1 GGML_CUDA_FATTN_DEC_PASCAL=4	0	4679/4679 tests passed	4680	0	1429	0	-
+ops-head	P106_ENV (head)	1	3070/3071 tests passed	3070	2	1357	0	[CPY] ERR = 0.000000004 > 0.000000003   CPY(type_src=f32,type_dst=q5_1,ne_src=[2560,4,512,1],permute_src=[0,0,0,0],permute_dst=[0,0,0,0],_src_transpose=0): FAIL
+ops-base	P106_ENV (base)	1	2833/2835 tests passed	2833	3	1354	0	[CPY] ERR = 0.000000007 > 0.000000003   CPY(type_src=f32,type_dst=q5_1,ne_src=[2560,4,512,1],permute_src=[0,0,0,0],permute_dst=[0,0,0,0],_src_transpose=0): FAIL | [CPY] ERR = 0.000000004 > 0.000000003   CPY(type_src=f32,type_dst=q5_0,ne_src=[2560,4,512,1],permute_src=[0,0,0,0],permute_dst=[0,0,0,0],_src_transpose=0): FAIL

@@ -1,0 +1,10 @@
+merge	branch	branch tip	branch base	branch commits	files	lines added	lines removed	patch file by file (git patch-id)	conflicts
+476f4e13b	pascal-p106-v5-rs-replay	5a1238905	caf27fdae	3	4	429	4	the branch's own, every file	none
+c79f8de24	pascal-p106-v5-gdn-floor	ba3aada60	5a1238905	3	6	922	18	the branch's own, every file	none
+460052bda	pascal-p106-v5-lookahead	239a146a4	5a1238905	6	8	568	25	the branch's own, every file	none
+267672467	pascal-p106-v5-hc-fused	d9493e574	caf27fdae	3	5	1059	1	the branch's own, every file	src/models/qwen4exp.cpp: two new switch readers at the same place; both kept
+c11a3fa7d	pascal-p106-v5-land-hops	9d98ef1d5	2d839da1d	13	9	925	23	the branch's own, every file	none
+05e77c1c3	pascal-p106-v5-iq2-mmq-prmt	21c41cb6f	2d839da1d	12	34	117057	4	the branch's own, every file	none
+6f2c52cb0	pascal-p106-v5-graph-src-types	9862e2734	2d839da1d	2	4	143	0	the branch's own, every file	none
+d445c9e0d	pascal-p106-v5-loop-slots	4e7fed6db	2d839da1d	2	4	441	5	the branch's own, every file	none
+d94081066	pascal-p106-v5-ninth-bench	81b809e0b	2d839da1d	1	1	308	9	the branch's own, every file	none

@@ -1,0 +1,49 @@
+arm	row	program	exit	tests passed	FAIL lines	last summary line
+models	C1119, C624	test-llama-archs -b CPU -s 1 -o (the random models)	0	-	0	-
+gdn-unset	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	0	390/390 tests passed	0	2/2 backends passed
+ctx-unset	C1119, C624	test-llama-context --models <the random models> --test <the recurrent-state cases>	0	-	0	main: models: 150 passed, 0 failed (of 150)
+gdn-nofuse	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	0	390/390 tests passed	0	2/2 backends passed
+gdn-floor	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	0	390/390 tests passed	0	2/2 backends passed
+ctx-replay	C1119, C624	test-llama-context --models <the random models> --test <the recurrent-state cases>	0	-	0	main: models: 150 passed, 0 failed (of 150)
+gdn-floor-cg1	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	0	390/390 tests passed	0	2/2 backends passed
+ninth-default	C1221	GGML_TEST_NINTH=1 test-backend-ops -o MUL_MAT,MUL_MAT_ID -p '^ninth='	0	144/144 tests passed	0	2/2 backends passed
+gdn-floor-cg4	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	0	390/390 tests passed	0	2/2 backends passed
+gdn-ab	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	0	390/390 tests passed	0	2/2 backends passed
+gdn-both	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	0	390/390 tests passed	0	2/2 backends passed
+gdn-floor-fault	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	1	228/390 tests passed	162	1/2 backends passed
+gdn-ab-fault	C1119, C308	test-backend-ops -o GATED_DELTA_NET,GATED_DELTA_NET_STATE_ROWS,GATED_DELTA_NET_CACHE_FUSION,GDN_AB,GATED_DELTA_NET_SNAP, P106 matrix-vector kernels forced	1	374/390 tests passed	16	1/2 backends passed
+hc-unset	C21	test-backend-ops -o HC_READ,HC_WRITE	0	39/39 tests passed	0	2/2 backends passed
+hc-on	C21	test-backend-ops -o HC_READ,HC_WRITE	0	39/39 tests passed	0	2/2 backends passed
+hc-rw1	C21	test-backend-ops -o HC_READ,HC_WRITE	0	39/39 tests passed	0	2/2 backends passed
+hc-rw2	C21	test-backend-ops -o HC_READ,HC_WRITE	0	39/39 tests passed	0	2/2 backends passed
+hc-rw4	C21	test-backend-ops -o HC_READ,HC_WRITE	0	39/39 tests passed	0	2/2 backends passed
+hc-fault	C21	test-backend-ops -o HC_READ,HC_WRITE	1	7/39 tests passed	32	1/2 backends passed
+graph-src-types-1	C1157	test-cuda-graph-src-types	0	-	0	32 of 32 evaluations right: PASS
+ninth-p106	C1221	GGML_TEST_NINTH=1 test-backend-ops -o MUL_MAT,MUL_MAT_ID -p '^ninth='	0	144/144 tests passed	0	2/2 backends passed
+graph-src-types-2	C1157	test-cuda-graph-src-types	0	-	0	32 of 32 evaluations right: PASS
+graph-src-types-3	C1157	test-cuda-graph-src-types	0	-	0	32 of 32 evaluations right: PASS
+hop-plain	C1203, C1206	test-hop-mailbox on the three cards	0	-	0	test-hop-mailbox: 27 checks, 0 failed
+hop-wc3	C1203, C1206	test-hop-mailbox on the three cards	0	-	0	test-hop-mailbox: 27 checks, 0 failed
+hop-timing	C1203, C1206	test-hop-mailbox on the three cards	0	-	0	test-hop-mailbox: 27 checks, 0 failed
+loop-inkling-unset	C1211	test-llama-archs --loop-slots on the three cards	0	-	0	Summary: all 6 test(s) passed
+loop-fixture-unset	C1211	test-llama-archs --loop-slots on the three cards	0	-	0	Summary: all 6 test(s) passed
+loop-inkling-2	C1211	test-llama-archs --loop-slots on the three cards	0	-	0	Summary: all 6 test(s) passed
+loop-fixture-2	C1211	test-llama-archs --loop-slots on the three cards	0	-	0	Summary: all 6 test(s) passed
+loop-inkling-0	C1211	test-llama-archs --loop-slots on the three cards	0	-	0	Summary: all 6 test(s) passed
+loop-fixture-0	C1211	test-llama-archs --loop-slots on the three cards	0	-	0	Summary: all 6 test(s) passed
+tp-plain	C1207	test-llama-archs -a '^qwen35$' on the three cards	0	-	0	Summary: all 5 test(s) passed
+tp-chunks	C1207	test-llama-archs -a '^qwen35$' on the three cards	0	-	0	Summary: all 5 test(s) passed
+tp-chunks-async	C1207	test-llama-archs -a '^qwen35$' on the three cards	0	-	0	Summary: all 5 test(s) passed
+iq-unset	C1189, C1179, C1138	test-backend-ops -o MUL_MAT,MUL_MAT_ID -p 'type_a=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	1416/1416 tests passed	0	2/2 backends passed
+iq-iq1m	C1189, C1179, C1138	test-backend-ops -o MUL_MAT,MUL_MAT_ID -p 'type_a=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	1416/1416 tests passed	0	2/2 backends passed
+iq-prmt	C1189, C1179, C1138	test-backend-ops -o MUL_MAT,MUL_MAT_ID -p 'type_a=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	1416/1416 tests passed	0	2/2 backends passed
+iq-all	C1189, C1179, C1138	test-backend-ops -o MUL_MAT,MUL_MAT_ID -p 'type_a=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	1416/1416 tests passed	0	2/2 backends passed
+iq-mtok2	C1189, C1179, C1138	test-backend-ops -o MUL_MAT,MUL_MAT_ID -p 'type_a=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	1416/1416 tests passed	0	2/2 backends passed
+iq-mtok1	C1189, C1179, C1138	test-backend-ops -o MUL_MAT,MUL_MAT_ID -p 'type_a=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	1416/1416 tests passed	0	2/2 backends passed
+iq-mtok2-fault	C1189, C1179, C1138	test-backend-ops -o MUL_MAT,MUL_MAT_ID -p 'type_a=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	1416/1416 tests passed	0	2/2 backends passed
+iq-mtok1-fault	C1189, C1179, C1138	test-backend-ops -o MUL_MAT,MUL_MAT_ID -p 'type_a=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	1416/1416 tests passed	0	2/2 backends passed
+iqfus-mtok1	C1138	test-backend-ops -o 'MUL_MAT_VEC_FUSION|MUL_MAT_ID_FUSION|MUL_MAT_ID_SHARED' -p 'type=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	429/429 tests passed	0	2/2 backends passed
+iqfus-unset	C1138	test-backend-ops -o 'MUL_MAT_VEC_FUSION|MUL_MAT_ID_FUSION|MUL_MAT_ID_SHARED' -p 'type=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	429/429 tests passed	0	2/2 backends passed
+iqfus-mtok2	C1138	test-backend-ops -o 'MUL_MAT_VEC_FUSION|MUL_MAT_ID_FUSION|MUL_MAT_ID_SHARED' -p 'type=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	0	429/429 tests passed	0	2/2 backends passed
+iqfus-mtok1-fault	C1138	test-backend-ops -o 'MUL_MAT_VEC_FUSION|MUL_MAT_ID_FUSION|MUL_MAT_ID_SHARED' -p 'type=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	1	241/429 tests passed	188	1/2 backends passed
+iqfus-mtok2-fault	C1138	test-backend-ops -o 'MUL_MAT_VEC_FUSION|MUL_MAT_ID_FUSION|MUL_MAT_ID_SHARED' -p 'type=(iq2_xxs|iq2_xs|iq2_s|iq1_m),', P106 matrix-vector kernels forced	1	241/429 tests passed	188	1/2 backends passed

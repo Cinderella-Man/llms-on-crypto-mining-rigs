@@ -1,0 +1,13 @@
+step	run	exit	passed	OK lines	FAIL lines	NOREC	not supported	illegal access	seconds	record or replay line
+replay	mul_mat-replay-base	0	5458/5458 tests passed	5459	0	0	521	0	58	replay: <record>/mul_mat: 5458 cases replayed, 0 selected by the filter have no record
+replay	mul_mat-replay-head-cpucheck	0	5458/5458 tests passed	5459	0	192	521	0	76	replay: <record>/mul_mat: 5458 cases replayed, 192 selected by the filter have no record; replay cpu-check: 216 cases, 216 references identical, 0 verdicts differ
+replay	mul_mat-replay-head	0	5458/5458 tests passed	5459	0	192	521	0	225	replay: <record>/mul_mat: 5458 cases replayed, 192 selected by the filter have no record
+replay	mul_mat_id-replay-base	0	2389/2389 tests passed	2390	0	0	8	0	170	replay: <record>/mul_mat_id: 2389 cases replayed, 0 selected by the filter have no record
+replay	mul_mat_id-replay-head-cpucheck	0	2389/2389 tests passed	2390	0	156	8	0	90	replay: <record>/mul_mat_id: 2389 cases replayed, 156 selected by the filter have no record; replay cpu-check: 84 cases, 84 references identical, 0 verdicts differ
+replay	mul_mat_id-replay-head	0	2389/2389 tests passed	2390	0	156	8	0	511	replay: <record>/mul_mat_id: 2389 cases replayed, 156 selected by the filter have no record
+record	mul_mat-record	0	192/192 tests passed	193	0	0	521	0	17	record: <record>/mul_mat: 192 cases, 0.538 GB of files, 0 left out by the caps, 5458 kept from an earlier run
+record	mul_mat_id-record	0	156/156 tests passed	157	0	0	8	0	361	record: <record>/mul_mat_id: 156 cases, 6.702 GB of files, 0 left out by the caps, 2389 kept from an earlier run
+replay2	mul_mat-replay-base	0	5458/5458 tests passed	5459	0	0	521	0	43	replay: <record>/mul_mat: 5458 cases replayed, 0 selected by the filter have no record
+replay2	mul_mat-replay-head	0	5650/5650 tests passed	5651	0	0	521	0	84	replay: <record>/mul_mat: 5650 cases replayed, 0 selected by the filter have no record
+replay2	mul_mat_id-replay-base	0	2389/2389 tests passed	2390	0	0	8	0	113	replay: <record>/mul_mat_id: 2389 cases replayed, 0 selected by the filter have no record
+replay2	mul_mat_id-replay-head	0	2545/2545 tests passed	2546	0	0	8	0	204	replay: <record>/mul_mat_id: 2545 cases replayed, 0 selected by the filter have no record

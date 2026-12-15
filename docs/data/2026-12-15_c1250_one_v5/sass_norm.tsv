@@ -1,0 +1,15 @@
+program	kind	kernels	example
+test-backend-ops	first difference: MOV32I R8, 0x.. ; / MOV32I R8, 0x.. ; (30 instructions)	1664	_Z9mul_mat_qIL9ggml_type10ELi104ELb0EL9ggml_prec30ELb0ELb0ELb0EEvPKcS3_PKiS5_PK25ggml_cuda_mm_id_tile_specPfS9_PKf11ggml_glu_opfSB_SB_5uint3iiiiiSD_SD_iiiSD_SD_
+test-backend-ops	the same instructions (label numbers or a fatbin header moved)	26	_Z13k_hop_mb_send11hop_mb_args
+test-backend-ops	first difference: S2R R3, SR_CTAID.Z ; / S2R R4, SR_CTAID.Z ; (1182 instructions)	2	_Z9mul_mat_qIL9ggml_type16ELi64ELb0EL9ggml_prec30ELb0ELb0ELb0EEvPKcS3_PKiS5_PK25ggml_cuda_mm_id_tile_specPfS9_PKf11ggml_glu_opfSB_SB_5uint3iiiiiSD_SD_iiiSD_SD_i
+test-backend-ops	first difference: S2R R3, SR_CTAID.Z ; / S2R R4, SR_CTAID.Z ; (1332 instructions)	2	_Z9mul_mat_qIL9ggml_type16ELi64ELb1EL9ggml_prec30ELb0ELb0ELb0EEvPKcS3_PKiS5_PK25ggml_cuda_mm_id_tile_specPfS9_PKf11ggml_glu_opfSB_SB_5uint3iiiiiSD_SD_iiiSD_SD_i
+test-backend-ops	first difference: IADD32I R0, R0, 0x.. ; / IADD32I R0, R0, 0x.. ; (1224 instructions)	1	_Z24mul_mat_q_stream_k_fixupIL9ggml_type16ELi64ELb0EL9ggml_prec30EEvPKiPK25ggml_cuda_mm_id_tile_specPfS7_5uint3iiiS8_iS8_iS8_
+test-backend-ops	first difference: IADD32I R0, R0, 0x.. ; / IADD32I R0, R0, 0x.. ; (1230 instructions)	1	_Z24mul_mat_q_stream_k_fixupIL9ggml_type16ELi64ELb1EL9ggml_prec30EEvPKiPK25ggml_cuda_mm_id_tile_specPfS7_5uint3iiiS8_iS8_iS8_
+test-backend-ops	kernels compared as sets of copies (sass_multiset.py, 54 names): base copies missing from the head	0	-
+llama-server	first difference: MOV32I R8, 0x.. ; / MOV32I R8, 0x.. ; (30 instructions)	1664	_Z9mul_mat_qIL9ggml_type10ELi104ELb0EL9ggml_prec30ELb0ELb0ELb0EEvPKcS3_PKiS5_PK25ggml_cuda_mm_id_tile_specPfS9_PKf11ggml_glu_opfSB_SB_5uint3iiiiiSD_SD_iiiSD_SD_
+llama-server	the same instructions (label numbers or a fatbin header moved)	26	_Z13k_hop_mb_send11hop_mb_args
+llama-server	first difference: S2R R3, SR_CTAID.Z ; / S2R R4, SR_CTAID.Z ; (1182 instructions)	2	_Z9mul_mat_qIL9ggml_type16ELi64ELb0EL9ggml_prec30ELb0ELb0ELb0EEvPKcS3_PKiS5_PK25ggml_cuda_mm_id_tile_specPfS9_PKf11ggml_glu_opfSB_SB_5uint3iiiiiSD_SD_iiiSD_SD_i
+llama-server	first difference: S2R R3, SR_CTAID.Z ; / S2R R4, SR_CTAID.Z ; (1332 instructions)	2	_Z9mul_mat_qIL9ggml_type16ELi64ELb1EL9ggml_prec30ELb0ELb0ELb0EEvPKcS3_PKiS5_PK25ggml_cuda_mm_id_tile_specPfS9_PKf11ggml_glu_opfSB_SB_5uint3iiiiiSD_SD_iiiSD_SD_i
+llama-server	first difference: IADD32I R0, R0, 0x.. ; / IADD32I R0, R0, 0x.. ; (1224 instructions)	1	_Z24mul_mat_q_stream_k_fixupIL9ggml_type16ELi64ELb0EL9ggml_prec30EEvPKiPK25ggml_cuda_mm_id_tile_specPfS7_5uint3iiiS8_iS8_iS8_
+llama-server	first difference: IADD32I R0, R0, 0x.. ; / IADD32I R0, R0, 0x.. ; (1230 instructions)	1	_Z24mul_mat_q_stream_k_fixupIL9ggml_type16ELi64ELb1EL9ggml_prec30EEvPKiPK25ggml_cuda_mm_id_tile_specPfS7_5uint3iiiS8_iS8_iS8_
+llama-server	kernels compared as sets of copies (sass_multiset.py, 54 names): base copies missing from the head	0	-

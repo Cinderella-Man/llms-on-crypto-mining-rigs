@@ -1,0 +1,25 @@
+item	kind	a	b	verdict	detail
+llama-dense.gguf	model md5	d7c86ca43b627e7a76d7b935594453e4	d7c86ca43b627e7a76d7b935594453e4	same	
+llama-moe.gguf	model md5	0ad28ec05ab79fddbea7a3c31cac9fa3	0ad28ec05ab79fddbea7a3c31cac9fa3	same	
+qwen4exp-moe.gguf	model md5	57106a9d61091a60260b8599e634bea9	57106a9d61091a60260b8599e634bea9	same	
+hand bytes-switches	verdict	OK rc=0	OK rc=0	same	
+hand bytes-zero-tail	verdict	OK rc=0	OK rc=0	same	
+hand context-model	verdict	OK rc=0	OK rc=0	same	
+hand eval-callback	verdict	OK rc=0	OK rc=0	same	
+hand hop-cast	verdict	OK rc=0	OK rc=0	same	
+hand moe-ids	verdict	OK rc=0	OK rc=0	same	
+hand route-once-x1	verdict	OK rc=0	OK rc=0	same	
+hand route-once-x30	verdict	OK rc=0	OK rc=0	same	
+hand thread-safety	verdict	OK rc=0	OK rc=0	same	
+bytes-switches	log	24271 lines	24271 lines	same	535 checks, 0 failed
+bytes-zero-tail	log	24181 lines	24181 lines	same	536 checks, 0 failed
+context-model	log, sorted	40 lines	44 lines	DIFFERS	33 lines differ; first line 3: 'cases    : 26' / 'cases    : 30'
+eval-callback	log	892 lines	892 lines	same	    sum = 0.858083
+hop-cast	log	31 lines	31 lines	same	54 checks, 0 failed
+moe-ids	log	661 lines	661 lines	same	13 checks, 0 failed
+random/archs	log	2 lines	2 lines	same	save_models: 'qwen4exp MoE' -> <WORK>/<TAG>/hand/random/qwen4exp-moe.gguf ... (97.63 MB)
+random/dense	log	3 lines	3 lines	same	save_models: 'llama MoE' -> <WORK>/<TAG>/hand/random/llama-moe.gguf ... (6.79 MB)
+route-once-x1	log	2807 lines	2807 lines	same	223 checks, 0 failed
+route-once-x30	log	2808 lines	2808 lines	same	223 checks, 0 failed
+thread-safety	log, sorted	26 lines	26 lines	same	All threads finished without errors.
+eval-callback sums	sums	99 sums	99 sums	same	first 1.384906, last 0.858083
