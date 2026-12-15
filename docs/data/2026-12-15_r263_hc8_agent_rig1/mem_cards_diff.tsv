@@ -1,0 +1,19 @@
+card	measure	arm_runs	base_runs	diff_mib	class
+0	after_load_mib	5072 5072	5158 5158	-86.0	gain
+0	peak_mib	5164 5180	5266 5266	-94.0	gain
+1	after_load_mib	5300 5300	5386 5386	-86.0	gain
+1	peak_mib	5374 5388	5474 5474	-93.0	gain
+2	after_load_mib	5008 5008	5094 5094	-86.0	gain
+2	peak_mib	5086 5102	5188 5188	-94.0	gain
+3	after_load_mib	5316 5316	5402 5402	-86.0	gain
+3	peak_mib	5390 5404	5490 5490	-93.0	gain
+4	after_load_mib	4288 4288	4358 4358	-70.0	gain
+4	peak_mib	4360 4374	4444 4444	-77.0	gain
+5	after_load_mib	5026 5026	5110 5110	-84.0	gain
+5	peak_mib	5104 5120	5204 5204	-92.0	gain
+6	after_load_mib	4602 4602	4672 4672	-70.0	gain
+6	peak_mib	4662 4672	4742 4742	-75.0	gain
+7	after_load_mib	5036 5036	5122 5122	-86.0	gain
+7	peak_mib	5114 5130	5216 5216	-94.0	gain
+8	after_load_mib	5972 5966	6006 6006	-37.0	gain
+8	peak_mib	6034 6038	6072 6072	-36.0	gain

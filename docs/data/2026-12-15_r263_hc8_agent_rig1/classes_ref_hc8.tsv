@@ -1,0 +1,14 @@
+measure	arm	base	arm_runs	base_runs	arm_mean	base_mean	arm_spread	base_spread	diff	diff_pct	class
+minutes a task at equal work	hc8	pre	1.45 1.43	1.36 1.42	1.44	1.39	0.02	0.06	+0.05	+3.6 %	negligible
+generation tok/s	hc8	pre	26.41 26.74	29.08 27.72	26.57	28.4	0.33	1.36	-1.825	-6.4 %	loss
+prompt tok/s	hc8	pre	159.9 162.6	155.4 149.6	161.2	152.5	2.7	5.8	+8.75	+5.7 %	gain
+first token median s	hc8	pre	2.62 2.26	3.24 3.3	2.44	3.27	0.36	0.06	-0.83	-25.4 %	gain
+first token p90 s	hc8	pre	8.28 8.33	8.77 9.32	8.305	9.045	0.05	0.55	-0.74	-8.2 %	gain
+first token on a task's first turn, median s	hc8	pre	4.59 4.57	4.99 5.11	4.58	5.05	0.02	0.12	-0.47	-9.3 %	gain
+prompt tokens read a task	hc8	pre	3092 3385	3367 4660	3238	4014	293	1293	-775	-19.3 %	negligible
+reply tokens re-read a task	hc8	pre	0 0	0 0	0	0	0	0	+0	—	negligible
+prompt s of the turns that re-read a reply, a task	hc8	pre	0 0	0 0	0	0	0	0	+0	—	negligible
+longest first-token wait s	hc8	pre	19.71 19.66	20.45 20.04	19.69	20.24	0.05	0.41	-0.56	-2.8 %	gain
+card joules a task at equal work	hc8	pre	30329 30132	28437 30026	3.023e+04	2.923e+04	197	1589	+999	+3.4 %	negligible
+card joules a task	hc8	pre	30554 39526	34157 45958	3.504e+04	4.006e+04	8972	1.18e+04	-5018	-12.5 %	negligible
+card joules a generated token	hc8	pre	17.63 16.54	16.82 17.48	17.09	17.15	1.09	0.66	-0.065	-0.4 %	negligible

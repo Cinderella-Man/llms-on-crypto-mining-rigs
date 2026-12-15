@@ -1,0 +1,6 @@
+run	turns	first_turns	new_tokens	prompt_s	ms_a_token
+hc8	11	11	9971	62.80	6.298
+hc82	11	11	9971	61.90	6.208
+pre	11	11	9971	67.61	6.781
+pre2	11	11	9971	66.00	6.619
+class hc8+hc82 against pre+pre2: 62.35 s against 66.81 (spreads 0.90, 1.61), diff -4.46 s (-6.7 %), gain

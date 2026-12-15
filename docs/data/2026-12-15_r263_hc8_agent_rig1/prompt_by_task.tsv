@@ -1,0 +1,14 @@
+task	pre_prompt_tokens	pre_turns	hc8_prompt_tokens	hc8_turns	pre2_prompt_tokens	pre2_turns	hc82_prompt_tokens	hc82_turns
+bugfix-javascript-complex-numbers	4678	5	2526	6	20817	30	4676	5
+bugfix-javascript-grade-school	2856	5	2838	4	3057	6	3115	5
+bugfix-javascript-phone-number	3054	5	2998	5	1637	4	2895	5
+bugfix-javascript-space-age	2199	5	2242	5	2263	5	2242	5
+bugfix-javascript-triangle	2530	5	2213	5	2593	5	2213	5
+bugfix-javascript-variable-length-quantity	4445	8	3503	5	3603	6	3479	5
+bugfix-python-affine-cipher	5085	7	4642	5	5044	5	4740	5
+bugfix-python-list-ops	2424	5	2625	5	2295	5	2418	6
+bugfix-python-phone-number	3930	6	3868	5	4120	6	4158	6
+bugfix-python-pig-latin	2240	6	2729	9	3746	5	2532	9
+bugfix-python-scale-generator	3505	5	3325	5	3505	5	4698	9
+bugfix-python-variable-length-quantity	3460	5	3599	5	3234	6	3453	5
+all	40406	67	37108	64	55914	88	40619	70
