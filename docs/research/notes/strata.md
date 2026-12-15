@@ -40,8 +40,11 @@ preset ([data](../../data/2026-12-15_strata_nine_stages/README.md), registry Q46
   Llama's 10,880 B in Q8_0, est. +13 ms a step on x1 links (Q1942), and its Pascal kernels are tuned for a 30-SM P40.
   As it stands it would be est. 107-118 ms a step against Miner Llama's 98.
 
-The conclusion of this note stands: port the three designs into Miner Llama (Q686 with Q1159, Q439, Q868, Q683,
-Q218) rather than fork. A rig run of Strata's engine (Q1983) can try lazy loading first (Q1982).
+The conclusion of this note stands, and it is the road Miner Llama takes: port the designs rather than fork. In order:
+upstream's replay instead of state snapshots made safe for the fork (Q1852, with Q1159 and Q686), the hyper-connection
+read in two kernels (Q439), the small-operation fusions (Q868, Q683), 8-bit hyper-connections (Q1986, a quality
+decision) and two windows in flight (Q1109). A rig run of Strata's engine (Q1983) is parked; if it is reopened, lazy
+loading (Q1982) is where it starts.
 
 ## Strata wins where VRAM runs short and host RAM runs deep
 
