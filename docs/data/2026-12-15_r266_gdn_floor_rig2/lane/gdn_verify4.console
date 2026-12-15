@@ -1,0 +1,11 @@
+trace	devices	passes_min	groups_step	us_step	update_groups_step	update_us_step	update_us_a_launch
+pg	9	226	2385.00	101298.74	36.00	9182.75	255.08
+g1	9	226	2205.00	99091.20	36.00	8717.57	242.15
+g2	9	226	2205.00	99343.07	36.00	8996.49	249.90
+g4	9	226	2205.00	99574.90	36.00	9206.58	255.74
+
+arm	against	update_us_step_base	update_us_step_arm	update_less_us_step	update_us_launch_base	update_us_launch_arm	other_replaced_groups_step	other_replaced_us_step	other_new_groups_step	other_new_us_step	other_net_us_step	all_groups_less	all_us_less	event_us	other_net_us_step_est	all_us_less_est
+g1	pg	9182.75	8717.57	+465.18	255.08	242.15	216.00	2603.55	36.00	789.03	-1814.52	180.00	2207.53	7.60	-446.52	+839.53
+g2	pg	9182.75	8996.49	+186.26	255.08	249.90	216.00	2600.62	36.00	792.91	-1807.71	180.00	1955.67	7.60	-439.71	+587.67
+g4	pg	9182.75	9206.58	-23.84	255.08	255.74	216.00	2604.53	36.00	811.24	-1793.29	180.00	1723.84	7.60	-425.29	+355.84
+

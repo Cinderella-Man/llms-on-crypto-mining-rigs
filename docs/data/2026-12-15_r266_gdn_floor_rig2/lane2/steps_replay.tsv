@@ -1,0 +1,3 @@
+trace	devices	passes_min	groups_step	us_step	update_groups_step	update_us_step	update_us_a_launch
+rp	9	226	2744.00	103504.34	36.00	6019.75	167.22
+rg	9	226	2564.00	100551.83	36.00	4663.38	129.54

@@ -1,0 +1,5 @@
+measure	arm	base	arm_runs	base_runs	arm_requests	base_requests	arm_mean	base_mean	arm_spread	base_spread	diff	diff_pct	class
+ms a decode step, middle context all cells	gdn	pre	111.90 114.81	113.66 113.50	60 96	68 66	113.357	113.582	2.91	0.16	-0.225	-0.2 %	negligible
+ms a decode step, middle context 0 to 3,999 cells	gdn	pre	111.64 111.91	113.26 111.54	16 18	18 17	111.773	112.400	0.27	1.72	-0.627	-0.6 %	negligible
+ms a decode step, middle context 4,000 to 7,999 cells	gdn	pre	111.71 112.40	112.95 113.34	37 40	31 43	112.051	113.144	0.69	0.39	-1.093	-1.0 %	gain
+ms a decode step, middle context 8,000 to 15,999 cells	gdn	pre	114.21 114.74	113.51 113.46	7 13	13 2	114.472	113.485	0.53	0.05	0.987	+0.9 %	loss

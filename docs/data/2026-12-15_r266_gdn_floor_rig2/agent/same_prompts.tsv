@@ -1,0 +1,6 @@
+run	turns	first_turns	new_tokens	prompt_s	ms_a_token
+gdn	11	11	9971	65.55	6.574
+gdn2	11	11	9971	65.98	6.617
+pre	11	11	9971	66.47	6.667
+pre2	11	11	9971	66.10	6.629
+class gdn+gdn2 against pre+pre2: 65.76 s against 66.29 (spreads 0.42, 0.38), diff -0.52 s (-0.8 %), gain
