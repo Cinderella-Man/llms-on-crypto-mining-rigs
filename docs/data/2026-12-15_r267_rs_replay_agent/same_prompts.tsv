@@ -1,0 +1,6 @@
+run	turns	first_turns	new_tokens	prompt_s	ms_a_token
+rsr	12	12	10746	72.07	6.707
+rsr2	12	12	10746	71.85	6.686
+pre	12	12	10746	71.87	6.688
+pre2	12	12	10746	71.20	6.625
+class rsr+rsr2 against pre+pre2: 71.96 s against 71.53 (spreads 0.22, 0.68), diff +0.42 s (+0.6 %), negligible
