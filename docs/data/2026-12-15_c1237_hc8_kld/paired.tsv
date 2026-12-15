@@ -1,0 +1,94 @@
+pass	form	pair	measure	n	mean	se	t
+L	alone	h	kld	12	0.288590	0.062307	4.63
+L	alone	h	top_differs_pct	12	9.383000	1.071588	8.76
+L	alone	h	ln_ppl_ratio	12	-0.054540	0.036161	-1.51
+L	alone	h2	kld	12	0.288590	0.062307	4.63
+L	alone	h2	top_differs_pct	12	9.383000	1.071588	8.76
+L	alone	h2	ln_ppl_ratio	12	-0.054540	0.036161	-1.51
+L	alone	u	kld	12	0.284770	0.061300	4.65
+L	alone	u	top_differs_pct	12	9.416000	1.073874	8.77
+L	alone	u	ln_ppl_ratio	12	-0.053630	0.035330	-1.52
+L	alone	u2	kld	12	0.284770	0.061300	4.65
+L	alone	u2	top_differs_pct	12	9.416000	1.073874	8.77
+L	alone	u2	ln_ppl_ratio	12	-0.053630	0.035330	-1.52
+Ld	alone	h	kld	12	0.006650	0.001481	4.49
+Ld	alone	h	top_differs_pct	12	1.481000	0.224752	6.59
+Ld	alone	h	ln_ppl_ratio	12	-0.000500	0.001892	-0.26
+S	alone	h	kld	12	0.291330	0.062541	4.66
+S	alone	h	top_differs_pct	12	9.449000	1.093441	8.64
+S	alone	h	ln_ppl_ratio	12	-0.053630	0.036572	-1.47
+S	alone	h2	kld	12	0.291330	0.062541	4.66
+S	alone	h2	top_differs_pct	12	9.449000	1.093441	8.64
+S	alone	h2	ln_ppl_ratio	12	-0.053630	0.036572	-1.47
+S	alone	u	kld	12	0.287180	0.062134	4.62
+S	alone	u	top_differs_pct	12	9.318000	1.061962	8.77
+S	alone	u	ln_ppl_ratio	12	-0.055210	0.035923	-1.54
+S	alone	u2	kld	12	0.287180	0.062134	4.62
+S	alone	u2	top_differs_pct	12	9.318000	1.061962	8.77
+S	alone	u2	ln_ppl_ratio	12	-0.055210	0.035923	-1.54
+Sd	alone	h	kld	12	0.008390	0.002416	3.47
+Sd	alone	h	top_differs_pct	12	1.718000	0.301617	5.70
+Sd	alone	h	ln_ppl_ratio	12	0.002010	0.003429	0.59
+V	alone	h	kld	12	0.287640	0.063120	4.56
+V	alone	h	top_differs_pct	12	9.420000	1.075512	8.76
+V	alone	h	ln_ppl_ratio	12	-0.056150	0.036220	-1.55
+V	alone	h2	kld	12	0.287640	0.063120	4.56
+V	alone	h2	top_differs_pct	12	9.420000	1.075512	8.76
+V	alone	h2	ln_ppl_ratio	12	-0.056150	0.036220	-1.55
+V	alone	u	kld	12	0.285230	0.061561	4.63
+V	alone	u	top_differs_pct	12	9.339000	1.086490	8.60
+V	alone	u	ln_ppl_ratio	12	-0.053150	0.035181	-1.51
+V	alone	u2	kld	12	0.285230	0.061561	4.63
+V	alone	u2	top_differs_pct	12	9.339000	1.086490	8.60
+V	alone	u2	ln_ppl_ratio	12	-0.053150	0.035181	-1.51
+Vd	alone	h	kld	12	0.015610	0.004187	3.73
+Vd	alone	h	top_differs_pct	12	2.326000	0.305653	7.61
+Vd	alone	h	ln_ppl_ratio	12	-0.002490	0.003320	-0.75
+L	against u	h - u	kld	12	0.003820	0.002091	1.83
+L	against u	h - u	top_differs_pct	12	-0.033000	0.035192	-0.94
+L	against u	h - u	ln_ppl_ratio	12	-0.000910	0.001739	-0.52
+L	against u, divided by it	(h - u) / u	kld	12	0.011106	0.005177	2.15
+L	against h	h2 - h	kld	12	0.000000	0.000000	0.00
+L	against h	h2 - h	top_differs_pct	12	0.000000	0.000000	0.00
+L	against h	h2 - h	ln_ppl_ratio	12	0.000000	0.000000	0.00
+L	against h, divided by it	(h2 - h) / h	kld	12	0.000000	0.000000	0.00
+L	against u	u2 - u	kld	12	0.000000	0.000000	0.00
+L	against u	u2 - u	top_differs_pct	12	0.000000	0.000000	0.00
+L	against u	u2 - u	ln_ppl_ratio	12	0.000000	0.000000	0.00
+L	against u, divided by it	(u2 - u) / u	kld	12	0.000000	0.000000	0.00
+L	against u2	h2 - u2	kld	12	0.003820	0.002091	1.83
+L	against u2	h2 - u2	top_differs_pct	12	-0.033000	0.035192	-0.94
+L	against u2	h2 - u2	ln_ppl_ratio	12	-0.000910	0.001739	-0.52
+L	against u2, divided by it	(h2 - u2) / u2	kld	12	0.011106	0.005177	2.15
+S	against u	h - u	kld	12	0.004150	0.003541	1.17
+S	against u	h - u	top_differs_pct	12	0.131000	0.094353	1.39
+S	against u	h - u	ln_ppl_ratio	12	0.001580	0.003168	0.50
+S	against u, divided by it	(h - u) / u	kld	12	0.013466	0.008926	1.51
+S	against h	h2 - h	kld	12	0.000000	0.000000	0.00
+S	against h	h2 - h	top_differs_pct	12	0.000000	0.000000	0.00
+S	against h	h2 - h	ln_ppl_ratio	12	0.000000	0.000000	0.00
+S	against h, divided by it	(h2 - h) / h	kld	12	0.000000	0.000000	0.00
+S	against u	u2 - u	kld	12	0.000000	0.000000	0.00
+S	against u	u2 - u	top_differs_pct	12	0.000000	0.000000	0.00
+S	against u	u2 - u	ln_ppl_ratio	12	0.000000	0.000000	0.00
+S	against u, divided by it	(u2 - u) / u	kld	12	0.000000	0.000000	0.00
+S	against u2	h2 - u2	kld	12	0.004150	0.003541	1.17
+S	against u2	h2 - u2	top_differs_pct	12	0.131000	0.094353	1.39
+S	against u2	h2 - u2	ln_ppl_ratio	12	0.001580	0.003168	0.50
+S	against u2, divided by it	(h2 - u2) / u2	kld	12	0.013466	0.008926	1.51
+V	against u	h - u	kld	12	0.002410	0.004277	0.56
+V	against u	h - u	top_differs_pct	12	0.081000	0.050546	1.60
+V	against u	h - u	ln_ppl_ratio	12	-0.003000	0.003281	-0.91
+V	against u, divided by it	(h - u) / u	kld	12	-0.000200	0.008970	-0.02
+V	against h	h2 - h	kld	12	0.000000	0.000000	0.00
+V	against h	h2 - h	top_differs_pct	12	0.000000	0.000000	0.00
+V	against h	h2 - h	ln_ppl_ratio	12	0.000000	0.000000	0.00
+V	against h, divided by it	(h2 - h) / h	kld	12	0.000000	0.000000	0.00
+V	against u	u2 - u	kld	12	0.000000	0.000000	0.00
+V	against u	u2 - u	top_differs_pct	12	0.000000	0.000000	0.00
+V	against u	u2 - u	ln_ppl_ratio	12	0.000000	0.000000	0.00
+V	against u, divided by it	(u2 - u) / u	kld	12	0.000000	0.000000	0.00
+V	against u2	h2 - u2	kld	12	0.002410	0.004277	0.56
+V	against u2	h2 - u2	top_differs_pct	12	0.081000	0.050546	1.60
+V	against u2	h2 - u2	ln_ppl_ratio	12	-0.003000	0.003281	-0.91
+V	against u2, divided by it	(h2 - u2) / u2	kld	12	-0.000200	0.008970	-0.02
