@@ -1,0 +1,110 @@
+HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=0,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=0,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=0,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=0,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=0,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=0,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=9,merged=0,fold=1): OK
+HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=0,fold=1): OK
+HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=0,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=0,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=0,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=0,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=0,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=0,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=0,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=9,merged=0,fold=0): OK
+HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=0,fold=0): OK
+HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=0,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=1,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=1,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=1,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=1,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=1,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=1,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=9,merged=1,fold=1): OK
+HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=1,fold=1): OK
+HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=1,fold=1): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=1,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=1,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=1,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=1,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=1,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=1,fold=0): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=9,merged=1,fold=0): OK
+HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=1,fold=0): OK
+HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=1,fold=0): OK
+HC_WRITE(n_embd=2560,n_tokens=1): OK
+HC_WRITE(n_embd=2560,n_tokens=4): OK
+HC_WRITE(n_embd=2560,n_tokens=9): OK
+[SCALE] ERR = 1.857816675 > 0.000500000 [CONCAT] ERR = 0.001038913 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=0,fold=1): FAIL
+[SCALE] ERR = 0.185046026 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=0,fold=1): FAIL
+[SCALE] ERR = 0.788123926 > 0.000500000 [CONCAT] ERR = 0.000600995 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=0,fold=1): FAIL
+[SCALE] ERR = 0.300991857 > 0.000500000 [CONCAT] ERR = 0.000763537 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=0,fold=1): FAIL
+[SCALE] ERR = 0.373204987 > 0.000500000 [CONCAT] ERR = 0.000624842 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=0,fold=1): FAIL
+[SCALE] ERR = 0.240518249 > 0.000500000 [CONCAT] ERR = 0.000621987 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=0,fold=1): FAIL
+HC_READ(n_embd=2560,n_lo=320,n_tokens=9,merged=0,fold=1): OK
+[SCALE] ERR = 0.443320048 > 0.000500000 [CONCAT] ERR = 0.003031150 > 0.000500000   HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=0,fold=1): FAIL
+[SCALE] ERR = 0.288534796 > 0.000500000 [CONCAT] ERR = 0.002127552 > 0.000500000   HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=0,fold=1): FAIL
+[SCALE] ERR = 0.168539949 > 0.000500000 [CONCAT] ERR = 0.000528178 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=0,fold=0): FAIL
+[SCALE] ERR = 1.079757396 > 0.000500000 [CONCAT] ERR = 0.000875018 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=0,fold=0): FAIL
+[SCALE] ERR = 0.570519702 > 0.000500000 [CONCAT] ERR = 0.000996966 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=0,fold=0): FAIL
+[SCALE] ERR = 0.211424769 > 0.000500000 [CONCAT] ERR = 0.000644611 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=0,fold=0): FAIL
+[SCALE] ERR = 0.281224327 > 0.000500000 [CONCAT] ERR = 0.000878031 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=0,fold=0): FAIL
+[SCALE] ERR = 0.411775987 > 0.000500000 [CONCAT] ERR = 0.000718207 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=0,fold=0): FAIL
+HC_READ(n_embd=2560,n_lo=320,n_tokens=9,merged=0,fold=0): OK
+[SCALE] ERR = 0.377784203 > 0.000500000 [CONCAT] ERR = 0.001958749 > 0.000500000   HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=0,fold=0): FAIL
+[SCALE] ERR = 0.344799080 > 0.000500000 [CONCAT] ERR = 0.002433404 > 0.000500000   HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=0,fold=0): FAIL
+[SCALE] ERR = 0.378364532 > 0.000500000 [CONCAT] ERR = 0.030631232 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=1,fold=1): FAIL
+[SCALE] ERR = 0.313719504 > 0.000500000 [CONCAT] ERR = 0.025255798 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=1,fold=1): FAIL
+[SCALE] ERR = 0.309767062 > 0.000500000 [CONCAT] ERR = 0.027377030 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=1,fold=1): FAIL
+[SCALE] ERR = 0.323001623 > 0.000500000 [CONCAT] ERR = 0.027890172 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=1,fold=1): FAIL
+[SCALE] ERR = 0.327418934 > 0.000500000 [CONCAT] ERR = 0.028190039 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=1,fold=1): FAIL
+[SCALE] ERR = 0.325725095 > 0.000500000 [CONCAT] ERR = 0.027881761 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=1,fold=1): FAIL
+HC_READ(n_embd=2560,n_lo=320,n_tokens=9,merged=1,fold=1): OK
+[SCALE] ERR = 0.324780161 > 0.000500000 [CONCAT] ERR = 0.024798133 > 0.000500000   HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=1,fold=1): FAIL
+[SCALE] ERR = 0.416457307 > 0.000500000 [CONCAT] ERR = 0.032765362 > 0.000500000   HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=1,fold=1): FAIL
+[SCALE] ERR = 0.364145795 > 0.000500000 [CONCAT] ERR = 0.029605698 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=1,fold=0): FAIL
+[SCALE] ERR = 0.310600342 > 0.000500000 [CONCAT] ERR = 0.027666201 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=1,fold=0): FAIL
+[SCALE] ERR = 0.329239320 > 0.000500000 [CONCAT] ERR = 0.031128222 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=1,fold=0): FAIL
+[SCALE] ERR = 0.355465378 > 0.000500000 [CONCAT] ERR = 0.030266428 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=1,fold=0): FAIL
+[SCALE] ERR = 0.335609079 > 0.000500000 [CONCAT] ERR = 0.028581575 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=1,fold=0): FAIL
+[SCALE] ERR = 0.323000808 > 0.000500000 [CONCAT] ERR = 0.027941249 > 0.000500000   HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=1,fold=0): FAIL
+HC_READ(n_embd=2560,n_lo=320,n_tokens=9,merged=1,fold=0): OK
+[SCALE] ERR = 0.327752546 > 0.000500000 [CONCAT] ERR = 0.032934270 > 0.000500000   HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=1,fold=0): FAIL
+[SCALE] ERR = 0.366145550 > 0.000500000 [CONCAT] ERR = 0.033524996 > 0.000500000   HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=1,fold=0): FAIL
+HC_WRITE(n_embd=2560,n_tokens=1): OK
+HC_WRITE(n_embd=2560,n_tokens=4): OK
+HC_WRITE(n_embd=2560,n_tokens=9): OK
+HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=0,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=0,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=0,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=0,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=0,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=0,fold=1)
+HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=0,fold=1)
+HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=0,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=0,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=0,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=0,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=0,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=0,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=0,fold=0)
+HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=0,fold=0)
+HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=0,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=1,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=1,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=1,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=1,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=1,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=1,fold=1)
+HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=1,fold=1)
+HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=1,fold=1)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=1,merged=1,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=2,merged=1,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=3,merged=1,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=4,merged=1,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=5,merged=1,fold=0)
+HC_READ(n_embd=2560,n_lo=320,n_tokens=8,merged=1,fold=0)
+HC_READ(n_embd=512,n_lo=64,n_tokens=1,merged=1,fold=0)
+HC_READ(n_embd=512,n_lo=64,n_tokens=4,merged=1,fold=0)

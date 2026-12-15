@@ -1,0 +1,3 @@
+arm	against	mean KLD	median KLD	99.9% KLD	maximum KLD	RMS of the probability change (%)	same top token (%)	PPL(arm)/PPL(reference)
+GGML_CUDA_HC_FUSED=2, 4-token micro-batches (the fused read, 4 rows a warp)	unset, 4-token micro-batches	0.006279 +- 0.001301	0.000007	0.492045	0.677027	3.530 +- 0.471	99.118 +- 0.293	0.999864 +- 0.004124
+unset, 2-token micro-batches (a summation-order change only)	unset, 4-token micro-batches	0.018354 +- 0.008594	0.000005	4.745485	7.055240	5.373 +- 1.232	98.725 +- 0.351	1.014290 +- 0.009943

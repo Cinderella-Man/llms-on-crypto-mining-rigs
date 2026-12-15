@@ -1,0 +1,6 @@
+a7663a6f81877a2e859a54137766b777  llama.cpp-20261215-d9493e574-pascal-p106-v5-hc-fused.tar.gz
+1639126594 bytes
+de146ed97cb9002cefe71c035131f936  llama-server
+1170976abd3fc04613bf5ad70ed755b9  test-backend-ops
+4c9eeb5fbe34d2511dc2b164040ae81c  test-llama-archs
+af84afae86a74251bf88fdb220f01336  llama-cli

@@ -1,0 +1,5 @@
+prompt	token	arm	chosen	its probability	the other arm's token	its probability	third candidate's probability
+code	124	unset	4058	0.4960	78296	0.4397	0.0500
+code	124	on	78296	0.4920	4058	0.4415	0.0515
+prose	56	unset	10220	0.3656	9687	0.3480	0.1561
+prose	56	on	9687	0.3289	10220	0.3178	0.1859

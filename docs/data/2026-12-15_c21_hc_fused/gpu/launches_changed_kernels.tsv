@@ -1,0 +1,32 @@
+unit	kernel	unset	on	unset less on
+4-token pass	dsv4_hc_post_f32<(bool)0, (bool)0>	1	0	1
+4-token pass	dsv4_hc_post_f32<(bool)0, (bool)1>	95	0	95
+4-token pass	dsv4_hc_pre_f32<(bool)1>	96	0	96
+4-token pass	hcf_down<(int)1, (int)4>	0	1	-1
+4-token pass	hcf_down<(int)4, (int)4>	0	95	-95
+4-token pass	hcf_post	0	4	-4
+4-token pass	hcf_up<(int)1>	0	1	-1
+4-token pass	hcf_up<(int)4>	0	95	-95
+4-token pass	mul_mat_vec_bf16_pascal<(int)128, (int)1, (int)1, (bool)0>	1	0	1
+4-token pass	mul_mat_vec_bf16_pascal<(int)128, (int)1, (int)4, (bool)0>	95	0	95
+4-token pass	mul_mat_vec_bf16_pascal<(int)128, (int)4, (int)1, (bool)0>	2	1	1
+4-token pass	mul_mat_vec_bf16_pascal<(int)32, (int)4, (int)4, (bool)0>	108	13	95
+4-token pass	mul_mat_vec_bf16_pascal<(int)8, (int)4, (int)1, (bool)0>	2	1	1
+4-token pass	mul_mat_vec_bf16_pascal<(int)8, (int)4, (int)4, (bool)0>	95	0	95
+4-token pass	rms_norm_f32<float, (int)1024, (int)1, (bool)1, (bool)1, (bool)0, (bool)0, float>	100	4	96
+4-token pass	scale_f32<float>	113	15	98
+4-token pass	unary_op_kernel<&op_sigmoid, float>	86	85	1
+4-token pass	unary_op_kernel<&op_silu, float>	98	2	96
+decoded token	dsv4_hc_post_f32<(bool)0, (bool)0>	1	0	1
+decoded token	dsv4_hc_post_f32<(bool)0, (bool)1>	95	0	95
+decoded token	dsv4_hc_pre_f32<(bool)1>	96	0	96
+decoded token	hcf_down<(int)1, (int)4>	0	96	-96
+decoded token	hcf_post	0	4	-4
+decoded token	hcf_up<(int)1>	0	96	-96
+decoded token	mul_mat_vec_bf16_pascal<(int)128, (int)1, (int)1, (bool)0>	168	72	96
+decoded token	mul_mat_vec_bf16_pascal<(int)128, (int)4, (int)1, (bool)0>	97	1	96
+decoded token	mul_mat_vec_bf16_pascal<(int)8, (int)4, (int)1, (bool)0>	97	1	96
+decoded token	rms_norm_f32<float, (int)1024, (int)1, (bool)1, (bool)1, (bool)0, (bool)0, float>	100	4	96
+decoded token	scale_f32<float>	113	15	98
+decoded token	unary_op_kernel<&op_sigmoid, float>	86	85	1
+decoded token	unary_op_kernel<&op_silu, float>	98	2	96

@@ -1,0 +1,5 @@
+prompt	arms	tokens	first difference	drafted and accepted, first arm	drafted and accepted, second arm
+code	unset against on	256	token 124	236, 176	239, 175
+prose	unset against on	256	token 56	270, 164	283, 160
+code	base against unset	256	the same token ids	236, 176	236, 176
+prose	base against unset	256	the same token ids	270, 164	270, 164
