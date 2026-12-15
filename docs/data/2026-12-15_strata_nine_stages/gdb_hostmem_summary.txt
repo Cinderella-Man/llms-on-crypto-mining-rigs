@@ -1,0 +1,24 @@
+1061363 MiB in 222 hits
+  640627 MiB   32x mmap           strata::GgufFile::GgufFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+  190401 MiB    9x mmap           strata::GgufModel::GgufModel(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >
+   63467 MiB    3x mmap           strata::core::NativeDense::gguf_carries_q8_hc(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::
+   63467 MiB    3x mmap           strata::core::NativeDense::served_names(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::alloca
+   36001 MiB    2x mmap           strata::core::check_experts_gguf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&,
+   36001 MiB    2x mmap           strata::core::FileExpertSource::open_gguf(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> 
+   27466 MiB    1x mmap           strata::kernels::PleTable::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, 
+    1103 MiB    6x mmap           dl_main
+     648 MiB   81x mmap           allocate_thread_stack
+     320 MiB   16x cuMemHostAlloc strata::prefill::Prefill::init(strata::core::WeightTable const&, strata::core::ModelGeometry const&, strata::core::Sessi   (inside libcuda)
+     320 MiB   16x mmap           strata::prefill::Prefill::init(strata::core::WeightTable const&, strata::core::ModelGeometry const&, strata::core::Sessi   (inside libcuda)
+     310 MiB    2x mmap           strata::core::NativeEmbed::load(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char   (inside libcuda)
+     260 MiB    1x cuMemHostAlloc strata::core::NativeEmbed::load(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char   (inside libcuda)
+     216 MiB   18x mmap           strata::core::WeightTable::load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&,    (inside libcuda)
+     190 MiB    3x mmap           dlopen_doit
+     173 MiB    8x mmap           main   (inside libcuda)
+     144 MiB    9x cuMemHostAlloc strata::core::WeightTable::load(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&,    (inside libcuda)
+     100 MiB    2x mmap           strata::core::OnDevice::OnDevice(int)   (inside libcuda)
+      90 MiB    1x mmap           strata::ngram::PleReader::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, u
+      25 MiB    3x mmap           __pthread_once_slow   (inside libcuda)
+      17 MiB    2x mmap           strata::prefill::Gemm::bf16(unsigned short const*, unsigned short const*, float*, long, long, long, long, float, long, b   (inside libcuda)
+       8 MiB    1x mmap           strata::prefill::Gemm::bf16(unsigned short const*, unsigned short const*, float*, long, long, long, long, float, long, b   (inside libcublasLt)
+       8 MiB    1x mmap           strata::kernels::cpu::ExpertPool::ExpertPool(int, bool, bool, strata::kernels::cpu::PoolAffinity, int)

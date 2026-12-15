@@ -17,6 +17,31 @@ Miner Llama at `37e717ff6`, issue trackers, model cards and third-party benchmar
 | [project] | Miner Llama on Ornith 122B over nine cards: 9.7 tok/s on v2.0, 14.5 with the valid1 file on v3 kernels | Strata against llama.cpp on one file; Strata on any Pascal card |
 | [estimate] | Nothing yet: the token budget, port gains, fit sums and engineer-weeks all wait on a real run | |
 
+## The layer-split engine on nine stages, run with its Pascal code (2026-12-15)
+
+Strata v0.2.31 was built and run without a rig, on three RTX 3090s with its own test switch `STRATA_EMULATE_CC=61`,
+which makes it take every decision a Pascal card would get, on the Swift-1.5 GSQ-RCO Q2_0 file of Miner Llama's v5
+preset ([data](../../data/2026-12-15_strata_nine_stages/README.md), registry Q466, Q1982-Q1985). What that settles:
+
+- **It builds and runs.** The layer-split engine builds for sm_61 with the SSE4.2 CPU floor (0 errors), packs the file
+  with Strata's own tool unchanged, and runs nine stages after one change (`SplitDrive::kMax` 8 → 16), with the same
+  greedy tokens as three stages at 16,384 and 131,072 tokens of context. Its MTP drafter runs with the Swift MTP head
+  converted to its format, and its two windows in flight run on nine stages, both with exact tokens.
+- **The all-cards engine is not an option.** It does not build for Pascal (tensor-core prompt kernels only) and allows
+  2, 3, 4, 6 or 8 cards; and splitting every layer across the rig's nine cards loses over x1 links (Q996, Q1950).
+- **Cards: tight. Host: too much.** A six-layer stage needs ~5.3-5.4 GiB of card at 131,072 tokens before its CUDA
+  context (a P106-090 has 6,068 MiB). On the host the engine keeps est. ~5.6 GiB it cannot give back with nine cards
+  (2,271 MiB private and 440 MiB pinned with one card, ~285 MiB more private a CUDA context, ~82 MiB more pinned a
+  stage), on a 4 GB rig.
+- **What it would bring and cost on the rig (est.).** It launches 1,576 kernels a decode window (Miner Llama ~2,900-3,200
+  a token in the November census), never copies the recurrent state for a draft, and can read the hyper-connections in
+  8 bits: est. 11-15 % of a 98 ms step together. Its hand-off between stages is 51,216 B a token in FP32 against Miner
+  Llama's 10,880 B in Q8_0, est. +13 ms a step on x1 links (Q1942), and its Pascal kernels are tuned for a 30-SM P40.
+  As it stands it would be est. 107-118 ms a step against Miner Llama's 98.
+
+The conclusion of this note stands: port the three designs into Miner Llama (Q686 with Q1159, Q439, Q868, Q683,
+Q218) rather than fork. A rig run of Strata's engine (Q1983) waits on cutting its host memory (Q1982).
+
 ## Strata wins where VRAM runs short and host RAM runs deep
 
 The label comes from users. No source found uses the phrase "go-to", and Strata reached 38,311 stars 39 days after its repository was created ([GitHub](https://github.com/Niko1221/Strata)). Qwen's card leaves it out ([Qwen card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)), ukisai's Swift 1.5 card recommends only llama.cpp ([Swift card](https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF)), and ISTA-DASLab lists llama.cpp first and Strata as a third-party option ([ISTA card](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF)). It was not first either: llama.cpp merged `qwen4exp` on 2026-08-27 ([PR #27742](https://github.com/ggml-org/llama.cpp/pull/27742)), a month before Strata existed.

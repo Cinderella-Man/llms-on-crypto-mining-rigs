@@ -1,0 +1,45 @@
+kernel launches: gen 1 60621, gen 129 246560, difference 185939
+gen 129: 129 tokens, drafts accepted 10, extra windows 118
+kernels per window: 1575.8
+
+top kernels per window:
+  146.17  strata::kernels::<unnamed>::native_quantize_q8_1_kernel(const float *, strata::kernels::<unnamed>::Q81Block *, int)
+  115.07  void strata::kernels::<unnamed>::bf16_f32_mmvf_kernel<(int)256>(const float *, const unsigned short *, float *, int, int)
+   97.00  strata::kernels::<unnamed>::gr_norm_split_kernel(strata::kernels::<unnamed>::GrMulti)
+   92.89  void strata::kernels::<unnamed>::gr_down_staged_kernel<(int)1, (bool)1>(strata::kernels::<unnamed>::GrMulti)
+   92.07  void strata::kernels::<unnamed>::gr_up_multi_kernel<(int)1, (bool)1, (bool)0>(strata::kernels::<unnamed>::GrMulti)
+   55.27  void strata::kernels::<unnamed>::native_q2_0_mmvq_kernel<(bool)1>(const strata::kernels::<unnamed>::Q20Block *, const strata::kernels::<unnamed>::Q81B
+   49.36  void strata::kernels::<unnamed>::native_mmvq_il_kernel<strata::kernels::<unnamed>::IlQ3K, (int)1, (int)1, (int)1>(const T1::F::Block *, const int *, c
+   48.00  strata::kernels::<unnamed>::sigmoid_scale_rows_vec4_kernel(float4 *, const float *, int)
+   48.00  void strata::kernels::<unnamed>::native_down_multi_kernel<(int)42, (bool)1, (bool)0>(const unsigned long long *, const int *, const int *, const int *
+   48.00  strata::kernels::<unnamed>::native_swiglu_quantize_q8_1_kernel(const float *, const float *, strata::kernels::<unnamed>::Q81Block *, int)
+   48.00  strata::kernels::<unnamed>::quantize_q8_1_kernel(const float *, block_q8_1 *, long long)
+   48.00  void strata::kernels::<unnamed>::combine_k_vec4<(bool)0, (bool)0>(const float4 *, const float *, const float4 *, float4 *, long, const float *)
+   48.00  void strata::kernels::<unnamed>::resident_plan_kernel<(int)128, (bool)0>(const int *, int, int, const int *, int, const unsigned char *, const unsigne
+   48.00  void strata::kernels::<unnamed>::native_gu_multi_kernel<(int)42, (bool)0, (bool)1>(const unsigned long long *, const int *, const int *, const int *, 
+   48.00  strata::kernels::<unnamed>::swiglu_q8_1_entries_kernel(const float *, const float *, const int *, const int *, int, block_q8_1 *)
+   45.56  strata::kernels::<unnamed>::route(const float *, int *, float *)
+   37.02  void strata::kernels::<unnamed>::native_iq4_xs_mmvq_kernel<(bool)1>(const strata::kernels::<unnamed>::IQ4XSBlock *, const strata::kernels::<unnamed>::
+   36.07  void strata::kernels::<unnamed>::native_q3_k_mmvq_kernel<(bool)0>(const strata::kernels::<unnamed>::Q3KBlock *, const strata::kernels::<unnamed>::Q81B
+   36.07  void strata::kernels::<unnamed>::native_q4_k_mmvq_kernel<(bool)0>(const strata::kernels::<unnamed>::Q4KBlock *, const strata::kernels::<unnamed>::Q81B
+   36.00  void strata::kernels::<unnamed>::norm_rope_kernel<(bool)0>(const float *, int, const float *, float *, int, int, float, float, float, float, float, fl
+   36.00  strata::kernels::<unnamed>::gdn_conv_l2_multi_kernel(float *, const float *, const float *, float *, int, int, float, int, bool)
+   34.17  void strata::kernels::<unnamed>::gdn_ab_multi_kernel<(int)1, (bool)1>(const float *, const unsigned short *, const unsigned short *, const float *, co
+   34.17  void strata::kernels::<unnamed>::gdn_step_norm_multi_kernel<(bool)0, (bool)0>(float *, const float *, int, const float *, const float *, const float *
+   26.17  strata::kernels::copy_from_mapped_kernel(float4 *, const volatile float4 *, long)
+   16.14  void strata::kernels::<unnamed>::native_iq4_xs_mmvq_kernel<(bool)0>(const strata::kernels::<unnamed>::IQ4XSBlock *, const strata::kernels::<unnamed>::
+   15.19  void strata::kernels::<unnamed>::native_small_mmvq_kernel<strata::kernels::<unnamed>::Q40Block, (int)4, (bool)1>(const T1 *, const strata::kernels::<u
+   15.19  void strata::kernels::<unnamed>::native_q5_k_mmvq_kernel<(bool)0>(const strata::kernels::<unnamed>::Q5KBlock *, const strata::kernels::<unnamed>::Q81B
+   12.00  strata::kernels::<unnamed>::block_scores_multi_kernel(const float *, const float *, const float *, const int *, int, long, float *, bool, strata::kern
+   12.00  strata::kernels::<unnamed>::gate(const float *, const float *, float *, int, int)
+   12.00  void strata::kernels::<unnamed>::block_topk_reg_kernel<(int)33>(const float *, const int *, long, long, int *)
+   12.00  void strata::kernels::<unnamed>::append<(bool)0>(const float *, const int *, int, int, int, const float *, float, float *, float *, float *, int *, in
+   12.00  strata::kernels::<unnamed>::attn_merge_kernel(const float *, const float *, const float *, int, float *, long long)
+   12.00  void strata::kernels::<unnamed>::attn_chunk_kernel<(int)0, (bool)0, (bool)0, (bool)0>(const float *, strata::kernels::QsaAttnPools, const int *, const
+   11.39  void strata::kernels::<unnamed>::native_q6_k_mmvq_kernel<(bool)0>(const strata::kernels::<unnamed>::Q6KBlock *, const strata::kernels::<unnamed>::Q81B
+   11.39  strata::kernels::<unnamed>::kv_append_kernel(unsigned short *, unsigned short *, const int *, const int *, const float *, const float *, int, int, int
+    9.15  strata::kernels::copy_i32_from_mapped_kernel(int *, const volatile int *, long)
+    6.64  void strata::kernels::<unnamed>::native_small_mmvq_kernel<strata::kernels::<unnamed>::Q50Block, (int)4, (bool)1>(const T1 *, const strata::kernels::<u
+    6.64  void strata::kernels::<unnamed>::native_small_mmvq_kernel<strata::kernels::<unnamed>::IQ4NLBlock, (int)4, (bool)1>(const T1 *, const strata::kernels::
+    3.51  void strata::kernels::<unnamed>::weighted_rms_norm<(int)1024>(const float *, const float *, float *, int, float)
+    3.29  void strata::kernels::<unnamed>::gr_down_staged_kernel<(int)4, (bool)1>(strata::kernels::<unnamed>::GrMulti)
