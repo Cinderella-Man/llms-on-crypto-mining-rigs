@@ -1,0 +1,19 @@
+prompt	arm_a	arm_b	result
+code	unset-rs0	floor-rs0	tokens 256 and 256; the same token ids; text the same; drafted, accepted (236, 176) and (236, 176)
+prose	unset-rs0	floor-rs0	tokens 256 and 256; the same token ids; text the same; drafted, accepted (270, 164) and (270, 164)
+code	unset-rs0	ab-rs0	tokens 256 and 256; the same token ids; text the same; drafted, accepted (236, 176) and (236, 176)
+prose	unset-rs0	ab-rs0	tokens 256 and 256; the same token ids; text the same; drafted, accepted (270, 164) and (270, 164)
+code	unset-rs0	both-rs0	tokens 256 and 256; the same token ids; text the same; drafted, accepted (236, 176) and (236, 176)
+prose	unset-rs0	both-rs0	tokens 256 and 256; the same token ids; text the same; drafted, accepted (270, 164) and (270, 164)
+code	unset-rs1	floor-rs1	tokens 256 and 256; the same token ids; text the same; drafted, accepted (236, 176) and (236, 176)
+prose	unset-rs1	floor-rs1	tokens 256 and 256; the same token ids; text the same; drafted, accepted (270, 164) and (270, 164)
+code	unset-rs1	ab-rs1	tokens 256 and 256; the same token ids; text the same; drafted, accepted (236, 176) and (236, 176)
+prose	unset-rs1	ab-rs1	tokens 256 and 256; the same token ids; text the same; drafted, accepted (270, 164) and (270, 164)
+code	unset-rs1	both-rs1	tokens 256 and 256; the same token ids; text the same; drafted, accepted (236, 176) and (236, 176)
+prose	unset-rs1	both-rs1	tokens 256 and 256; the same token ids; text the same; drafted, accepted (270, 164) and (270, 164)
+code	unset-rs0	unset-rs1	tokens 256 and 256; the same token ids; text the same; drafted, accepted (236, 176) and (236, 176)
+prose	unset-rs0	unset-rs1	tokens 256 and 256; the same token ids; text the same; drafted, accepted (270, 164) and (270, 164)
+code	base-rs0	unset-rs0	tokens 256 and 256; the same token ids; text the same; drafted, accepted (236, 176) and (236, 176)
+prose	base-rs0	unset-rs0	tokens 256 and 256; the same token ids; text the same; drafted, accepted (270, 164) and (270, 164)
+code	unset-rs0 (top-5 probabilities)	both-rs0 (top-5 probabilities)	256 and 256 positions, 256 the same in every value (1280 candidates with their probabilities); first difference: None
+prose	unset-rs0 (top-5 probabilities)	both-rs0 (top-5 probabilities)	256 and 256 positions, 256 the same in every value (1280 candidates with their probabilities); first difference: None

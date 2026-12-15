@@ -1,0 +1,16 @@
+per	kernel	unset	both	change
+4-token pass	void <unnamed>::mul_mat_vec_bf16_pascal_ab<(int)128, (int)2, (int)4>	0.00	36.00	+36.00
+4-token pass	void gated_delta_net_cuda<(int)128, (bool)0, (bool)0, (bool)0, (int)4>	36.00	0.00	-36.00
+4-token pass	void gated_delta_net_floor_cuda<(bool)0, (bool)0, (int)2>	0.00	36.00	+36.00
+4-token pass	void k_bin_bcast<&op_add, float, float, float, const float *>	128.00	92.00	-36.00
+4-token pass	void k_bin_bcast<&op_mul, float, float, float, const float *>	91.00	55.00	-36.00
+4-token pass	void mul_mat_vec_bf16_pascal<(int)128, (int)2, (int)4, (bool)0>	72.00	0.00	-72.00
+4-token pass	void unary_op_kernel<&op_sigmoid, float>	86.00	50.00	-36.00
+4-token pass	void unary_op_kernel<&op_softplus, float>	36.00	0.00	-36.00
+token	void <unnamed>::mul_mat_vec_bf16_pascal_ab<(int)128, (int)1, (int)1>	0.00	36.00	+36.00
+token	void gated_delta_net_cuda<(int)128, (bool)0, (bool)0, (bool)0, (int)4>	36.00	0.00	-36.00
+token	void gated_delta_net_floor_cuda<(bool)0, (bool)0, (int)2>	0.00	36.00	+36.00
+token	void k_bin_bcast<&op_add, float, float, float, const float *>	128.00	92.00	-36.00
+token	void mul_mat_vec_bf16_pascal<(int)128, (int)1, (int)1, (bool)0>	168.00	96.00	-72.00
+token	void unary_gated_op_kernel<&op_softplus, float>	36.00	0.00	-36.00
+token	void unary_op_kernel<&op_sigmoid, float>	86.00	50.00	-36.00

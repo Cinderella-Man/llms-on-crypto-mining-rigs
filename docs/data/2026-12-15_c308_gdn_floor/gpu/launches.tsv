@@ -1,0 +1,3 @@
+arm	llama-bench tg 8	tg 16	kernels per decoded token	pp 4, twice	pp 4, four times	kernels per 4-token pass
+unset	20994	41906	2614.0	5266	10526	2630.0
+both	19842	39602	2470.0	4906	9806	2450.0

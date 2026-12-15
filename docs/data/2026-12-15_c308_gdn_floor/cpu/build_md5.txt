@@ -1,0 +1,8 @@
+d171f802350db665356ab42ea1960c4a  llama.cpp-20261215-c29b65366-pascal-p106-v5-gdn-floor.tar.gz
+1664217388 bytes
+636c9c1dc567382efe5d9432abab6fb3  llama-server
+6173f7d2d4a58fd10ec11a17e9c0cf4c  test-backend-ops
+5d0b2066318cede3020e63a96c01f0d8  test-llama-archs
+c88ef4bed17bb920095458056abaee6b  llama-cli
+93ecdc1acac57b310d338d94c751a28e  llama-perplexity
+51a8d0183781944be18c7623e7727793  llama-bench

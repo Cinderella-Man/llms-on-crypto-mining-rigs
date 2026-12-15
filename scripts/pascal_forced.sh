@@ -45,7 +45,7 @@ PASCAL_FORCED_PATHS="GGML_CUDA_ATTN_BLOCK=2 GGML_CUDA_PERSISTENT_MOE=2 GGML_CUDA
 PASCAL_FORCED_GRAPH="LLAMA_NO_MOE_DOWN_RESCALE=tg"
 # PASCAL_FORCED: all three (PASCAL_CUBLAS with the first), what a driver passes for "as a P106 with no preset switch"
 PASCAL_FORCED="$PASCAL_FORCED_MMV $PASCAL_FORCED_PATHS $PASCAL_FORCED_GRAPH"
-# PASCAL_GATES: every switch with such a 1/2 gate. The last four are off by default on a P106 too; a preset that sets
+# PASCAL_GATES: every switch with such a 1/2 gate. The last six are off by default on a P106 too; a preset that sets
 # one to 1 turns it on for the P106 only, so on a newer card it needs its own 2 (pascal_raise_gates):
 #   GGML_CUDA_MMVF_F32_MT          F32 products of 4 to 8 tokens on mul_mat_vec_f (the Flash-Next preset sets 1)
 #   GGML_CUDA_MMQ_KQ_FP32SCALE     the K-quant prompt products' scales in FP32
@@ -53,9 +53,11 @@ PASCAL_FORCED="$PASCAL_FORCED_MMV $PASCAL_FORCED_PATHS $PASCAL_FORCED_GRAPH"
 #   GGML_CUDA_FATTN_SPARSE_PASCAL  sparse decode attention over a QSA layer's kept cells (the Flash-Next preset sets 1);
 #                                  its 1 means "a build without tensor-core code", which the rig build is on any card,
 #                                  and 2 keeps it on in a build that has such code
+#   GGML_CUDA_GDN_FLOOR            the Gated DeltaNet update at head size 128 toward its state floor (C308)
+#   GGML_CUDA_GDN_AB               a delta-net layer's beta and alpha products with their gates in one launch (C308)
 PASCAL_GATES="GGML_CUDA_MMVQ_PASCAL GGML_CUDA_MMVF_PASCAL GGML_CUDA_ATTN_BLOCK GGML_CUDA_PERSISTENT_MOE \
 GGML_CUDA_FATTN_TILE_PASCAL GGML_CUDA_MMVF_F32_MT GGML_CUDA_MMQ_KQ_FP32SCALE GGML_CUDA_FATTN_PASCAL \
-GGML_CUDA_FATTN_SPARSE_PASCAL"
+GGML_CUDA_FATTN_SPARSE_PASCAL GGML_CUDA_GDN_FLOOR GGML_CUDA_GDN_AB"
 
 # pascal_raise_gates "<NAME=value ...>": each gate the list sets to 1, at 2 ("GGML_CUDA_MMVF_F32_MT=2" for the
 # Flash-Next preset's list); nothing for a list that sets none.

@@ -1,0 +1,494 @@
+build	case	unset	floor	floor-cg1	floor-cg4	ab	both	floor-fault	ab-fault
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=17,n_seqs=1,v_repeat=3,K=2)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=17,n_seqs=1,v_repeat=3,K=4)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=2,n_seqs=1,v_repeat=3,K=2)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=3,n_seqs=1,v_repeat=3,K=2)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=4,n_seqs=1,v_repeat=3,K=2)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=4,n_seqs=1,v_repeat=3,K=4)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=4,n_seqs=2,v_repeat=3,K=2)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=4,n_seqs=2,v_repeat=3,K=4)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=5,n_seqs=1,v_repeat=3,K=2)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=5,n_seqs=1,v_repeat=3,K=4)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=8,n_seqs=1,v_repeat=3,K=2)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=8,n_seqs=1,v_repeat=3,K=4)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=9,n_seqs=1,v_repeat=3,K=2)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=16,head_size=128,n_seq_tokens=9,n_seqs=1,v_repeat=3,K=4)	OK	OK	OK	OK			FAIL	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=4,head_size=32,n_seq_tokens=5,n_seqs=2,v_repeat=1,K=2)	OK	OK	OK	OK			OK	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=4,head_size=32,n_seq_tokens=5,n_seqs=2,v_repeat=1,K=4)	OK	OK	OK	OK			OK	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=4,head_size=64,n_seq_tokens=4,n_seqs=1,v_repeat=2,K=2)	OK	OK	OK	OK			OK	
+ba3aada60	GATED_DELTA_NET_SNAP(head_count=4,head_size=64,n_seq_tokens=4,n_seqs=1,v_repeat=2,K=4)	OK	OK	OK	OK			OK	
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=1,n_seqs=2,v_repeat=3,kda=0,n_pend=12,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=1,n_seqs=2,v_repeat=3,kda=0,n_pend=12,keep=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=2048,n_seqs=1,v_repeat=3,kda=0,n_pend=4,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=257,n_seqs=1,v_repeat=3,kda=0,n_pend=4,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=4,n_seqs=1,v_repeat=3,kda=0,n_pend=4,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=4,n_seqs=1,v_repeat=3,kda=0,n_pend=4,keep=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=4,n_seqs=2,v_repeat=3,kda=0,n_pend=12,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=4,n_seqs=2,v_repeat=3,kda=0,n_pend=12,keep=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=513,n_seqs=2,v_repeat=2,kda=0,n_pend=8,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=65,n_seqs=1,v_repeat=1,kda=0,n_pend=4,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=8,n_seqs=2,v_repeat=3,kda=0,n_pend=8,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=8,n_seqs=2,v_repeat=3,kda=0,n_pend=8,keep=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=9,n_seqs=2,v_repeat=3,kda=0,n_pend=12,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=16,head_size=128,n_seq_tokens=9,n_seqs=2,v_repeat=3,kda=0,n_pend=12,keep=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=128,n_seq_tokens=4097,n_seqs=2,v_repeat=1,kda=0,n_pend=4,keep=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=32,n_seq_tokens=1,n_seqs=2,v_repeat=2,kda=0,n_pend=3,keep=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=32,n_seq_tokens=1,n_seqs=2,v_repeat=2,kda=0,n_pend=3,keep=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=32,n_seq_tokens=4,n_seqs=1,v_repeat=1,kda=0,n_pend=4,keep=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=32,n_seq_tokens=4,n_seqs=1,v_repeat=1,kda=0,n_pend=4,keep=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=64,n_seq_tokens=2,n_seqs=3,v_repeat=3,kda=0,n_pend=4,keep=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=64,n_seq_tokens=2,n_seqs=3,v_repeat=3,kda=0,n_pend=4,keep=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=64,n_seq_tokens=3,n_seqs=2,v_repeat=1,kda=1,n_pend=4,keep=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(head_count=4,head_size=64,n_seq_tokens=3,n_seqs=2,v_repeat=1,kda=1,n_pend=4,keep=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=128,head_size=64,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=128,head_size=64,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=1,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=1,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=127,n_seqs=2,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=17,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=17,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=2,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=2,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=2047,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=2048,n_seqs=1,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=2048,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=256,n_seqs=1,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=256,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=257,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=3,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=3,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=300,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=4,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=4,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=5,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=5,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=5,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=512,n_seqs=1,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=512,n_seqs=2,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=513,n_seqs=1,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=513,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=513,n_seqs=2,v_repeat=2,permuted=1,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=64,n_seqs=1,v_repeat=4,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=65,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=65,n_seqs=3,v_repeat=4,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=8,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=8,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=9,n_seqs=1,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=128,n_seq_tokens=9,n_seqs=2,v_repeat=3,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=32,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=32,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=16,head_size=64,n_seq_tokens=1,n_seqs=2,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=2,head_size=128,n_seq_tokens=4,n_seqs=2,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET(type=f32,head_count=2,head_size=128,n_seq_tokens=4,n_seqs=2,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=1,permuted_k=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET(type=f32,head_count=2,head_size=128,n_seq_tokens=65,n_seqs=2,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET(type=f32,head_count=2,head_size=128,n_seq_tokens=65,n_seqs=2,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=1,permuted_k=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET(type=f32,head_count=256,head_size=32,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=256,head_size=32,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=3,head_size=128,n_seq_tokens=129,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=1,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=3,head_size=128,n_seq_tokens=65,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=1,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=32,head_size=128,n_seq_tokens=1,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=32,head_size=128,n_seq_tokens=1,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=32,head_size=16,n_seq_tokens=1,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=32,head_size=16,n_seq_tokens=1,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=32,head_size=16,n_seq_tokens=1,n_seqs=1,v_repeat=1,permuted=1,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=32,head_size=16,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=32,head_size=16,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=257,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=1,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=257,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=257,n_seqs=1,v_repeat=1,permuted=1,kda=1,correlated=1,padded_v=1,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=257,n_seqs=2,v_repeat=2,permuted=1,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=300,n_seqs=2,v_repeat=2,permuted=1,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=4095,n_seqs=1,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=4097,n_seqs=1,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=64,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=1,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=64,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=65,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=1,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=65,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=1,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=128,n_seq_tokens=65,n_seqs=2,v_repeat=2,permuted=1,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=16,n_seq_tokens=1,n_seqs=2,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=16,n_seq_tokens=4,n_seqs=2,v_repeat=1,permuted=1,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=32,n_seq_tokens=4,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=1,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=1,n_seqs=2,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=100,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=100,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=127,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=127,n_seqs=2,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=200,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=200,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=256,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=33,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=4,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=4,n_seqs=1,v_repeat=1,permuted=1,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=4,n_seqs=2,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=4,n_seqs=2,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=4,n_seqs=2,v_repeat=1,permuted=1,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=4,n_seqs=2,v_repeat=1,permuted=1,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=64,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=64,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=4,head_size=64,n_seq_tokens=65,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=512,head_size=16,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=512,head_size=16,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=64,head_size=128,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=64,head_size=128,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=8,head_size=32,n_seq_tokens=4,n_seqs=2,v_repeat=2,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=8,head_size=32,n_seq_tokens=4,n_seqs=2,v_repeat=2,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=8,head_size=64,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=0,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET(type=f32,head_count=8,head_size=64,n_seq_tokens=37,n_seqs=1,v_repeat=1,permuted=0,kda=1,correlated=0,padded_v=0,padded_q=0,permuted_k=0,g_min=-0.050000)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_CACHE_FUSION(type=f32,head_count=128,head_size=64,n_seq_tokens=4,n_seqs=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_CACHE_FUSION(type=f32,head_count=4,head_size=32,n_seq_tokens=2,n_seqs=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_CACHE_FUSION(type=f32,head_count=4,head_size=32,n_seq_tokens=4,n_seqs=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_CACHE_FUSION(type=f32,head_count=4,head_size=32,n_seq_tokens=8,n_seqs=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_CACHE_FUSION(type=f32,head_count=4,head_size=64,n_seq_tokens=4,n_seqs=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_CACHE_FUSION(type=f32,head_count=8,head_size=32,n_seq_tokens=4,n_seqs=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=16,head_size=128,n_seq_tokens=1,n_pend=4,n_rep=2,src_row=0,v_repeat=3)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=16,head_size=128,n_seq_tokens=4,n_pend=4,n_rep=2,src_row=0,v_repeat=3)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=16,head_size=128,n_seq_tokens=5,n_pend=4,n_rep=2,src_row=0,v_repeat=3)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=2,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=2,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=2,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=4,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=4,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,K=4,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=1,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=2,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=3,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=33,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=33,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=33,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=33,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=33,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=33,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=4,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=5,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=6,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=7,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=32,n_seq_tokens=8,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=2,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=2,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=2,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=4,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=4,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,K=4,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=1,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=2,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=3,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=33,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=33,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=33,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=33,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=33,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=33,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=4,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=5,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=6,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=7,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=4,head_size=64,n_seq_tokens=8,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=1,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=1,K=4,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=2,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=2,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=3,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=3,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=4,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=4,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=5,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=6,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=7,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=8,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=48,head_size=128,n_seq_tokens=9,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=2,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=2,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=2,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=4,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=4,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,K=4,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=1,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=130,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=2,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=2,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=2,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=2,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=3,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=33,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=33,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=33,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=33,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=33,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=33,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=33,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,K=4,src_row=0)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,K=4,src_row=1)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,K=4,src_row=2)	not supported	not supported	not supported	not supported	not supported	not supported	not supported	not supported
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=4,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=5,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=512,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=6,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=6,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=6,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=7,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=7,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=7,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,K=1,src_row=0)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,K=1,src_row=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,K=1,src_row=2)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,n_pend=4,n_rep=0,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,n_pend=4,n_rep=0,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,n_pend=4,n_rep=2,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,n_pend=4,n_rep=2,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,n_pend=4,n_rep=4,src_row=0,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GATED_DELTA_NET_STATE_ROWS(head_count=8,head_size=128,n_seq_tokens=8,n_pend=4,n_rep=4,src_row=1,v_repeat=1)	OK	OK	OK	OK	OK	OK	FAIL	OK
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=1)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=2)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=3)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=4)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=5)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=6)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=7)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=8)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=1024,n_heads=16,n_tokens=9)	OK	OK	OK	OK	OK	OK	OK	OK
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=1)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=2)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=3)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=4)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=5)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=6)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=7)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=8)	OK	OK	OK	OK	OK	OK	OK	FAIL
+c29b65366	GDN_AB(type=bf16,n_embd=2560,n_heads=48,n_tokens=9)	OK	OK	OK	OK	OK	OK	OK	OK

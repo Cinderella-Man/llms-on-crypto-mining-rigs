@@ -1,0 +1,3 @@
+ubatch	logits_files	Mean KLD	Maximum KLD	99.9% KLD	Median KLD	RMS Δp	Same top p	Mean PPL(Q)/PPL(base)
+1	the logits files are the same byte for byte (506589172 bytes)	-0.000000 ±   0.000000	0.000036	0.000034	-0.000000	0.000 ± 0.000 %	100.000 ± 0.000 %	1.000000 ±       -nan
+4	the logits files are the same byte for byte (506589172 bytes)	0.000000 ±   0.000000	0.000051	0.000050	0.000000	0.000 ± 0.000 %	100.000 ± 0.000 %	1.000000 ±   0.000005
