@@ -1,0 +1,4 @@
+arm	against	update_us_step_base	update_us_step_arm	update_less_us_step	update_us_launch_base	update_us_launch_arm	other_replaced_groups_step	other_replaced_us_step	other_new_groups_step	other_new_us_step	other_net_us_step	all_groups_less	all_us_less	event_us	other_net_us_step_est	all_us_less_est
+grp2	grp	4662.95	4675.17	-12.22	129.53	129.87	0.00	0.00	0.00	0.00	+0.00	0.00	-108.20	7.60	+0.00	-108.20
+grpro0	grp	4662.95	7003.49	-2340.54	129.53	194.54	108.00	1727.33	72.00	1009.60	-717.73	36.00	-1823.33	7.60	-444.13	-2096.93
+grpro02	grp	4662.95	7003.65	-2340.69	129.53	194.55	108.00	1727.33	72.00	1016.60	-710.74	36.00	-1832.27	7.60	-437.14	-2105.87

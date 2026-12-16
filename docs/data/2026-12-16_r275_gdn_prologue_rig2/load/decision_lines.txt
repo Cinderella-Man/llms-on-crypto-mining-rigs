@@ -1,0 +1,57 @@
+== pro01: GGML_CUDA_GDN_AB=0 GGML_CUDA_GDN_FLOOR=1 GGML_CUDA_GDN_FLOOR_CG=1 GGML_CUDA_GDN_PROLOGUE=1 
+      1 llama_context: n_rs_seq              = 0
+      1 llama_context: n_rs_seq              = 3
+      2 llama_context: rs_replay             = false
+      1 resolve_fused_ops: direct depthwise conv enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC post enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+      2 resolve_fused_ops: fused top-k mask enabled
+      2 resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+      2 resolve_fused_ops: resolving fused top-k mask support:
+== pro1: GGML_CUDA_GDN_AB=1 GGML_CUDA_GDN_FLOOR=1 GGML_CUDA_GDN_FLOOR_CG=1 GGML_CUDA_GDN_PROLOGUE=1 
+      1 llama_context: n_rs_seq              = 0
+      1 llama_context: n_rs_seq              = 3
+      2 llama_context: rs_replay             = false
+      1 resolve_fused_ops: direct depthwise conv enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC post enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+      2 resolve_fused_ops: fused top-k mask enabled
+      2 resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+      2 resolve_fused_ops: resolving fused top-k mask support:
+== ref1: GGML_CUDA_GDN_AB=1 GGML_CUDA_GDN_FLOOR=1 GGML_CUDA_GDN_FLOOR_CG=1 
+      1 llama_context: n_rs_seq              = 0
+      1 llama_context: n_rs_seq              = 3
+      2 llama_context: rs_replay             = false
+      1 resolve_fused_ops: direct depthwise conv enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC post enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+      2 resolve_fused_ops: fused top-k mask enabled
+      2 resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+      2 resolve_fused_ops: resolving fused top-k mask support:
+== rp1: GGML_CUDA_GDN_AB=1 GGML_CUDA_GDN_FLOOR=1 GGML_CUDA_GDN_FLOOR_CG=1 LLAMA_RS_REPLAY=1 
+      1 llama_context: n_rs_seq              = 0
+      1 llama_context: n_rs_seq              = 3
+      1 llama_context: rs_replay             = false
+      1 llama_context: rs_replay             = true
+      1 resolve_fused_ops: direct depthwise conv enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC post enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+      2 resolve_fused_ops: fused top-k mask enabled
+      2 resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+      2 resolve_fused_ops: resolving fused top-k mask support:
+== rpro1: GGML_CUDA_GDN_AB=1 GGML_CUDA_GDN_FLOOR=1 GGML_CUDA_GDN_FLOOR_CG=1 GGML_CUDA_GDN_PROLOGUE=1 LLAMA_RS_REPLAY=1 
+      1 llama_context: n_rs_seq              = 0
+      1 llama_context: n_rs_seq              = 3
+      1 llama_context: rs_replay             = false
+      1 llama_context: rs_replay             = true
+      1 resolve_fused_ops: direct depthwise conv enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC post enabled
+      2 resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+      2 resolve_fused_ops: fused top-k mask enabled
+      2 resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+      2 resolve_fused_ops: resolving fused top-k mask support:

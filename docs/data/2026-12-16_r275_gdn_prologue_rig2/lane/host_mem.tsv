@@ -1,0 +1,11 @@
+load	samples	min_mem_available_mib	max_swap_used_mib	kill
+dpro	269	665	38	
+gref2	269	286	39	
+dnfpro	268	661	38	
+gpro0	270	286	37	
+dref1	268	668	38	
+grp	269	273	36	
+gpro	270	285	37	
+gref1	269	254	1	
+dnf	268	655	38	
+grpro	270	264	38	

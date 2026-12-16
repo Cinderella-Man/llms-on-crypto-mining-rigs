@@ -1,0 +1,7 @@
+trace	devices	passes_min	groups_step	us_step	update_groups_step	update_us_step	update_us_a_launch
+grp	9	191	2365.00	96159.79	36.00	4662.95	129.53
+grpro	9	191	2365.00	96162.39	36.00	4673.86	129.83
+
+arm	against	update_us_step_base	update_us_step_arm	update_less_us_step	update_us_launch_base	update_us_launch_arm	other_replaced_groups_step	other_replaced_us_step	other_new_groups_step	other_new_us_step	other_net_us_step	all_groups_less	all_us_less	event_us	other_net_us_step_est	all_us_less_est
+grpro	grp	4662.95	4673.86	-10.91	129.53	129.83	0.00	0.00	0.00	0.00	+0.00	0.00	-2.60	7.60	+0.00	-2.60
+

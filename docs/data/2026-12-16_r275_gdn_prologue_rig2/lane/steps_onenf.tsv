@@ -1,0 +1,3 @@
+trace	devices	passes_min	groups_step	us_step	update_groups_step	update_us_step	update_us_a_launch
+dnf	9	540	2285.00	67001.79	36.00	3253.66	90.38
+dnfpro	9	540	2285.00	66958.30	36.00	3244.88	90.14

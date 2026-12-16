@@ -1,0 +1,15 @@
+trace	devices	passes_min	groups_step	us_step	update_groups_step	update_us_step	update_us_a_launch
+gref1	9	191	2187.00	98151.86	36.00	8697.82	241.61
+gpro	9	191	2187.00	98274.25	36.00	8709.78	241.94
+gpro0	9	191	2367.00	99926.46	36.00	8704.73	241.80
+grp	9	191	2365.00	96159.79	36.00	4662.95	129.53
+grpro	9	191	2365.00	96162.39	36.00	4673.86	129.83
+gref2	9	191	2187.00	98225.30	36.00	8718.47	242.18
+
+arm	against	update_us_step_base	update_us_step_arm	update_less_us_step	update_us_launch_base	update_us_launch_arm	other_replaced_groups_step	other_replaced_us_step	other_new_groups_step	other_new_us_step	other_net_us_step	all_groups_less	all_us_less	event_us	other_net_us_step_est	all_us_less_est
+gpro	gref1	8697.82	8709.78	-11.96	241.61	241.94	0.00	0.00	0.00	0.00	+0.00	0.00	-122.40	7.60	+0.00	-122.40
+gpro0	gref1	8697.82	8704.73	-6.91	241.61	241.80	36.00	801.21	180.00	2126.19	+1324.97	-180.00	-1774.61	7.60	+230.57	-406.61
+grp	gref1	8697.82	4662.95	+4034.87	241.61	129.53	40.00	1152.90	110.00	1702.64	+549.74	-178.00	1992.07	7.60	+17.74	+3344.87
+grpro	gref1	8697.82	4673.86	+4023.96	241.61	129.83	40.00	1159.24	110.00	1709.52	+550.29	-178.00	1989.47	7.60	+18.29	+3342.27
+gref2	gref1	8697.82	8718.47	-20.65	241.61	242.18	0.00	0.00	0.00	0.00	+0.00	0.00	-73.44	7.60	+0.00	-73.44
+

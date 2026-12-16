@@ -1,0 +1,6 @@
+load	samples	min_mem_available_mib	max_swap_used_mib	kill
+pro01	251	293	1	
+rp1	250	293	21	
+ref1	251	299	0	
+rpro1	249	284	21	
+pro1	250	288	0	

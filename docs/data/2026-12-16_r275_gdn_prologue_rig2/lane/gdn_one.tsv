@@ -1,0 +1,4 @@
+arm	against	update_us_step_base	update_us_step_arm	update_less_us_step	update_us_launch_base	update_us_launch_arm	other_replaced_groups_step	other_replaced_us_step	other_new_groups_step	other_new_us_step	other_net_us_step	all_groups_less	all_us_less	event_us	other_net_us_step_est	all_us_less_est
+dpro	dref1	3225.22	3224.34	+0.88	89.59	89.57	0.00	0.00	0.00	0.00	+0.00	0.00	80.21	7.60	+0.00	+80.21
+dnf	dref1	3225.22	3253.66	-28.44	89.59	90.38	72.00	1154.55	108.00	1460.10	+305.55	-108.00	-1249.40	7.60	+31.95	-428.60
+dnfpro	dref1	3225.22	3244.88	-19.67	89.59	90.14	72.00	1154.55	108.00	1518.22	+363.66	-108.00	-1205.91	7.60	+90.06	-385.11

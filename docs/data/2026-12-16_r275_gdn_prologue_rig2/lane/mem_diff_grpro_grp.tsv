@@ -1,0 +1,21 @@
+card	measure	grpro_loads	grp_loads	diff_mib	spread_mib	class
+0	after_load_mib	5037	5037	+0.0	0	negligible
+0	peak_mib	5152	5152	+0.0	0	negligible
+1	after_load_mib	5275	5275	+0.0	0	negligible
+1	peak_mib	5386	5386	+0.0	0	negligible
+2	after_load_mib	4973	4973	+0.0	0	negligible
+2	peak_mib	5088	5088	+0.0	0	negligible
+3	after_load_mib	5291	5291	+0.0	0	negligible
+3	peak_mib	5402	5402	+0.0	0	negligible
+4	after_load_mib	4247	4247	+0.0	0	negligible
+4	peak_mib	4356	4356	+0.0	0	negligible
+5	after_load_mib	4989	4989	+0.0	0	negligible
+5	peak_mib	5104	5104	+0.0	0	negligible
+6	after_load_mib	4571	4571	+0.0	0	negligible
+6	peak_mib	4678	4678	+0.0	0	negligible
+7	after_load_mib	5001	5001	+0.0	0	negligible
+7	peak_mib	5116	5116	+0.0	0	negligible
+8	after_load_mib	5923	5923	+0.0	0	negligible
+8	peak_mib	6032	6032	+0.0	0	negligible
+# grp: least free at a peak 112 MiB (card 8, load grp)
+# grpro: least free at a peak 112 MiB (card 8, load grpro)
