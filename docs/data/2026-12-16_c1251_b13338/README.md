@@ -138,3 +138,33 @@ run unfused and round differently, so the looped model's logits depend on the sp
 
 The fusions stay on (Inkling 2 has no release file yet); [Q2021](../../../quants/experiments.md) measures them on a rig.
 `run/run.sh` now checks the loop slots' placement with the fusions off and records the fused distance beside it.
+
+## The final run, on `9db04e32e`
+
+The same check set on the candidate's tip (rig tarball `llama.cpp-20261216-9db04e32e-pascal-p106-v5-b13338.tar.gz`,
+md5 `df24864cde66c3ef53f3b154680533fd`), against the same base:
+
+| Check | Result |
+|---|---|
+| build | every target, no new warning on the rig build; on the CPU build the one CMake note from upstream's web UI assets |
+| ctest | 87 tests, 85 pass: `test-jinja-py` (the image's Jinja2 3.1.2) and `test-kv-cache-scales` (no PyTorch, on the base too) |
+| pipelined decoding on the CPU and on the cards | all pass |
+| release files' greedy replies | Flint Pascal Q8 GGUF and Ornith-1.5-122B Pascal N2P GGUF: the same token ids as the base; Swift Qwen3.8-Flash-Next Pascal Q2 GGUF: parts at token 124 (code) and 56 (prose), as on `170f47875` |
+| MUL_MAT, FLASH_ATTN_EXT | 5857 of 5857 and 4853 of 4853 on every arm |
+| MUL_MAT_ID | the 2677 cases new since the kept record recorded on the card against the CPU, all pass; then all 2858 replayed, all pass |
+| the other operators | merge 3419 of 3421, base 3070 of 3071: the large CPY F32 to Q4_1/Q5_1 cases again, other cases than in the first run |
+| the fork's own switches | all pass; each deliberate fault is caught |
+| test-llama-context on the cards | all pass, with and without `LLAMA_RS_REPLAY=1` |
+| looped Inkling model on a 3-card split | the fusions' distance above (this run's `run.sh` was the copy from before the change), the same values |
+
+Memory per card after the load and after the two requests (MiB, three RTX 3090s, `-ts 1,1,1`; the first run's are
+the same to the MiB):
+
+| File | Base after load | Merge after load | Base after requests | Merge after requests |
+|---|---|---|---|---|
+| Swift Qwen3.8-Flash-Next Pascal Q2 GGUF | 14465, 13767, 16867 | 14465, 13767, 16869 | 14567, 13853, 16961 | 14567, 13853, 17023 |
+| Flint Pascal Q8 GGUF | 15949, 17577, 13847 | 15949, 17579, 13849 | 15999, 17627, 13901 | 15999, 17631, 13901 |
+| Ornith-1.5-122B Pascal N2P GGUF | 15243, 16455, 15421 | 15285, 16497, 15463 | 15329, 16541, 15495 | 15371, 16583, 15535 |
+
+Ornith takes 42 MiB more on every card from the load on, and Flash-Next 62 MiB more on its last card after the
+requests.
