@@ -52,7 +52,8 @@ equal work took 1.33 and 1.29 minutes with the switch against 1.33 and 1.32 with
   gain).
 - **Generation:** 28.77 and 28.98 tok/s against 28.10 and 28.21 (+2.6 %, a gain). About a third of it is the step; the
   rest is the runs' different text, of which the switch's runs accepted more drafted tokens.
-- **Replies:** the same greedy token ids and draft counts at depths 0 and 16,384 in all six timed loads.
+- **Replies:** the same greedy token ids and draft counts at depth 0 in all six timed loads and at depth 16,384 in
+  the lane's four.
 - **Memory:** the same MiB on every card after the load, and at the peak at the same depth; the same lowest
   MemAvailable on the host, within each arm's own variation.
 
