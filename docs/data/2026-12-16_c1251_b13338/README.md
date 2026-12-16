@@ -34,6 +34,8 @@ upstream's behaviour on; a rig row measures it before any preset takes it.
 | `GGML_SCHED_FAST_HOST_INPUT=1` | #30685 | host inputs copied asynchronously, then a wait on the split backend's whole stream, behind the fork's evaluations in flight |
 | `GGML_CUDA_FA_TILE_QUANT=1` | #31234 | the tile attention kernel reading Q4_0/Q8_0 K/V blocks itself instead of an F16 copy: other attention values for a quantized cache |
 | `GGML_CUDA_GDN_PROLOGUE=1` | #33868, #34076 | the delta-net layer's q/k norms and gates fused into its kernel, and the node gathering in front of it; Flash-Next's gates run in the fork's `GGML_CUDA_GDN_AB` block in the v5 preset |
+| `GGML_CUDA_SHORT_ROWS=1` | #33187 | soft_max and sum_rows of rows up to 8 values one thread a row, summed in another order (Flash-Next's hyper-connection weights are rows of 4) |
+| `GGML_CUDA_HC_UP_FUSE=1` | #34052, #34207 | the hyper-connection pre/post weights' MUL, ADD, SIGMOID and SCALE in one kernel, and an HC_PRE that computes them itself |
 
 Upstream's recurrent states read in place from the cache (#30139) stay on, but only with one state group: the move
 writes group 0's cells, which the fork's pipelined decoding (several groups) may still need.
@@ -86,3 +88,50 @@ matches upstream b13338 on every architecture except Flash-Next's, where the for
 upstream's row lists. Nine model files have no base result: five architectures are new since b12723 (bienenelfe1,
 ergo, hy_v4_flash, minicpm5_moe, raon1), the base has no MoE gemma4, and the base build stops on the merge's files for
 cohere2, command-r and qwen4exp.
+
+## Card checks
+
+On three RTX 3090s (no speed measurements), the merge's rig tarball (`170f47875`) against the base's, each with the
+fork's compute-6.1 paths forced where the check says so:
+
+| Check | Result |
+|---|---|
+| pipelined decoding on the cards (`bench/pipespec/gpu_pipe_check.sh`: F32, Q8 and the Flash-Next mix, one card and a split; five checks each on five generated models) | all pass on both |
+| release files' greedy replies (256 tokens, a coding and a prose request) | Flint Pascal Q8 GGUF and Ornith-1.5-122B Pascal N2P GGUF: the same token ids as the base; Swift Qwen3.8-Flash-Next Pascal Q2 GGUF: parts at token 124 (code) and 56 (prose) |
+| test-backend-ops MUL_MAT (P106 kernels forced, also with 2 rows a thread and J=64) | 5857 of 5857 on each arm |
+| test-backend-ops FLASH_ATTN_EXT (unset, the Pascal tile kernel forced, every Pascal attention switch) | 4853 of 4853 on each arm |
+| test-backend-ops, the other operators | merge 3419 of 3421, base 3068 of 3071: the large CPY F32 to Q4_1/Q5_0/Q5_1/Q8_0 cases fail by errors of 4e-9 to 1.8e-8 against limits of 3e-9 to 1.2e-8, on both builds and other cases each run |
+| MUL_MAT_ID and MUL_MAT replayed from the kept CPU record | every recorded case passes on both; recording the merge's new MUL_MAT_ID cases stopped at the first BF16 result with a skipped slot (fixed below) |
+| the fork's own switches: delta-net floor and gates block, hyper-connection read, ninth cases, IQ2/IQ1_M products, graph source types, mailbox hops, tensor-split chunks | all pass; each deliberate fault is caught |
+| Flash-Next with the fork's own switches (replay, lookahead, delta-net, hyper-connection read) | the same replies as the merge without them, except the fused hyper-connection read (as on the base) |
+| test-llama-context on the cards | the DeepSeek-V4.1 store cases (fixed above) |
+| looped Inkling model on a 3-card layer split against one card | parts at nmse 2.229e-08 (Inkling 2 Mini's shape) and 1.950e-14 (the fixture); bit for bit with `GGML_CUDA_DISABLE_FUSION=1` |
+
+### Fixed after the card checks
+
+- `ggml/src/ggml-cuda/moe-tail.cu`: upstream's MUL_MAT_ID may write BF16. The fork's zeroing of skipped MoE slots
+  wrote F32 only and stopped the test at its first BF16 case with a skipped slot; it now writes zeros of the
+  result's element size (`9db04e32e`).
+
+### Flash-Next's replies
+
+On the base, the fork's own fused hyper-connection read (`GGML_CUDA_HC_FUSED`) moved Flash-Next's greedy replies at
+tokens 124 (code) and 56 (prose), the very tokens where the merge's default replies part from the base's: the merge
+computes the hyper-connection weights another way by default. Upstream's fused hyper-connection weights (#34052,
+#34207) and short-row kernels (#33187) are off behind `GGML_CUDA_HC_UP_FUSE` and `GGML_CUDA_SHORT_ROWS` since
+`2bb4cc527`.
+
+### Inkling 2 on a layer split
+
+Upstream fused Inkling 2's short conv, depth mix, loop controller, L2 clip and situ chains (#33060) and its
+relative-position bias (#33726) on CUDA. On one card every chain is fused; a layer split cuts some of them, which then
+run unfused and round differently, so the looped model's logits depend on the split:
+
+| Model | `LLAMA_LOOP_SLOTS` | Fusions on | `GGML_CUDA_DISABLE_FUSION=1` |
+|---|---|---|---|
+| looped fixture | 0, 1, 2 | nmse 1.950e-14, 1.714e-14, 1.714e-14 | bit for bit |
+| Inkling 2 Mini's shape, looped | 0, 1, 2 | nmse 2.229e-08, 2.132e-08, 2.206e-08 | bit for bit |
+| Inkling 2 Mini's shape, plain | 0, 1, 2 | nmse 2.396e-15 each | bit for bit |
+
+The fusions stay on (Inkling 2 has no release file yet); [Q2021](../../../quants/experiments.md) measures them on a rig.
+`run/run.sh` now checks the loop slots' placement with the fusions off and records the fused distance beside it.

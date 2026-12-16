@@ -52,7 +52,8 @@
 #                      LLAMA_RS_REPLAY unset and at 1 (C1119, C624)
 #            multi   every card: test-hop-mailbox plain, with GGML_CUDA_HOP_WC=3 and with GGML_CUDA_HOP_TIMING=1
 #                    (C1203/C1206); test-llama-archs --loop-slots with Inkling 2 Mini's shape and with the fixtures,
-#                    LLAMA_LOOP_SLOTS unset (1), 2 and 0 (C1211); qwen35 with the tensor-split token chunks
+#                    LLAMA_LOOP_SLOTS unset (1), 2 and 0 (C1211), with GGML_CUDA_DISABLE_FUSION=1, then once each with the
+#                    fusions on (their distance from one card, for the record); qwen35 with the tensor-split token chunks
 #                    (LLAMA_TP_CHUNKS=2 LLAMA_TP_CHUNK_MIN=1), without and with GGML_META_ASYNC_AR=1 (C1207)
 #            fn      Flash-Next as in the load step, on the head with each switch that reaches it: LLAMA_RS_REPLAY=1,
 #                    LLAMA_SPEC_LOOKAHEAD=1 (without and with the replay), GGML_CUDA_GDN_FLOOR=2 with GGML_CUDA_GDN_AB=2,
@@ -531,11 +532,16 @@ EOF
             prog "$GPUS" hop-plain "$PASCAL_CUBLAS" -- "$T/bin/test-hop-mailbox"
             prog "$GPUS" hop-wc3 "$PASCAL_CUBLAS GGML_CUDA_HOP_WC=3" -- "$T/bin/test-hop-mailbox"
             prog "$GPUS" hop-timing "$PASCAL_CUBLAS GGML_CUDA_HOP_TIMING=1" -- "$T/bin/test-hop-mailbox"
+            # the placement itself, bit for bit, with the CUDA fusions off: b13338's Inkling 2 fusions (#33060, #33726)
+            # fuse chains that a layer split cuts, so with them on the looped model's logits depend on the split (C1251)
             for a in unset 2 0; do
-                e=""; [ "$a" != unset ] && e="LLAMA_LOOP_SLOTS=$a"
+                e="GGML_CUDA_DISABLE_FUSION=1"; [ "$a" != unset ] && e="$e LLAMA_LOOP_SLOTS=$a"
                 prog "$GPUS" "loop-inkling-$a" "$PASCAL_CUBLAS LLAMA_TEST_ARCHS_LOOP=$LOOP_SHAPE $e" -- "$T/bin/test-llama-archs" --loop-slots -s "$SEED_ARCHS"
                 prog "$GPUS" "loop-fixture-$a" "$PASCAL_CUBLAS $e" -- "$T/bin/test-llama-archs" --loop-slots -s "$SEED_ARCHS"
             done
+            # with the fusions on, for the record (a split's distance from one card)
+            prog "$GPUS" loop-inkling-fused "$PASCAL_CUBLAS LLAMA_TEST_ARCHS_LOOP=$LOOP_SHAPE" -- "$T/bin/test-llama-archs" --loop-slots -s "$SEED_ARCHS"
+            prog "$GPUS" loop-fixture-fused "$PASCAL_CUBLAS" -- "$T/bin/test-llama-archs" --loop-slots -s "$SEED_ARCHS"
             prog "$GPUS" tp-plain "$PASCAL_CUBLAS" -- "$T/bin/test-llama-archs" -a "'^qwen35\$'" -s "$SEED_ARCHS"
             prog "$GPUS" tp-chunks "$PASCAL_CUBLAS LLAMA_TP_CHUNKS=2 LLAMA_TP_CHUNK_MIN=1" -- "$T/bin/test-llama-archs" -a "'^qwen35\$'" -s "$SEED_ARCHS"
             prog "$GPUS" tp-chunks-async "$PASCAL_CUBLAS LLAMA_TP_CHUNKS=2 LLAMA_TP_CHUNK_MIN=1 GGML_META_ASYNC_AR=1" -- "$T/bin/test-llama-archs" -a "'^qwen35\$'" -s "$SEED_ARCHS"
