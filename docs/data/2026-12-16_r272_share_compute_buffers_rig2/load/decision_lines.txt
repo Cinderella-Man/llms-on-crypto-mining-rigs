@@ -1,0 +1,55 @@
+== pre1: LLAMA_SHARE_COMPUTE_BUFFERS unset
+target                   llama_context: pipeline parallelism enabled
+target                   sched_reserve:      CUDA0 compute buffer size =   207.35 MiB
+target                   sched_reserve:      CUDA1 compute buffer size =   175.85 MiB
+target                   sched_reserve:      CUDA2 compute buffer size =   175.47 MiB
+target                   sched_reserve:      CUDA3 compute buffer size =   175.85 MiB
+target                   sched_reserve:      CUDA4 compute buffer size =   175.47 MiB
+target                   sched_reserve:      CUDA5 compute buffer size =   175.47 MiB
+target                   sched_reserve:      CUDA6 compute buffer size =   175.85 MiB
+target                   sched_reserve:      CUDA7 compute buffer size =   175.47 MiB
+target                   sched_reserve:      CUDA8 compute buffer size =   175.47 MiB
+target                   sched_reserve:  CUDA_Host compute buffer size =    40.16 MiB
+draft                    llama_context: pipeline parallelism enabled
+draft                    sched_reserve:      CUDA8 compute buffer size =   396.20 MiB
+draft                    sched_reserve:  CUDA_Host compute buffer size =    92.66 MiB
+draft                    sched_reserve:      CUDA8 compute buffer size =   396.20 MiB
+draft                    sched_reserve:  CUDA_Host compute buffer size =    92.66 MiB
+target, after the slot   sched_reserve:      CUDA0 compute buffer size =   207.35 MiB
+target, after the slot   sched_reserve:      CUDA1 compute buffer size =   175.85 MiB
+target, after the slot   sched_reserve:      CUDA2 compute buffer size =   175.47 MiB
+target, after the slot   sched_reserve:      CUDA3 compute buffer size =   175.85 MiB
+target, after the slot   sched_reserve:      CUDA4 compute buffer size =   175.47 MiB
+target, after the slot   sched_reserve:      CUDA5 compute buffer size =   175.47 MiB
+target, after the slot   sched_reserve:      CUDA6 compute buffer size =   175.85 MiB
+target, after the slot   sched_reserve:      CUDA7 compute buffer size =   175.47 MiB
+target, after the slot   sched_reserve:      CUDA8 compute buffer size =   175.48 MiB
+target, after the slot   sched_reserve:  CUDA_Host compute buffer size =    40.17 MiB
+== sh1: LLAMA_SHARE_COMPUTE_BUFFERS=1
+target                   llama_context: pipeline parallelism enabled
+target                   sched_reserve:      CUDA0 compute buffer size =   207.35 MiB
+target                   sched_reserve:      CUDA1 compute buffer size =   175.85 MiB
+target                   sched_reserve:      CUDA2 compute buffer size =   175.47 MiB
+target                   sched_reserve:      CUDA3 compute buffer size =   175.85 MiB
+target                   sched_reserve:      CUDA4 compute buffer size =   175.47 MiB
+target                   sched_reserve:      CUDA5 compute buffer size =   175.47 MiB
+target                   sched_reserve:      CUDA6 compute buffer size =   175.85 MiB
+target                   sched_reserve:      CUDA7 compute buffer size =   175.47 MiB
+target                   sched_reserve:      CUDA8 compute buffer size =   175.47 MiB
+target                   sched_reserve:  CUDA_Host compute buffer size =    40.16 MiB
+draft                    llama_context: pipeline parallelism enabled
+draft                    sched_shared_parent: the parent context uses other backends, not sharing its compute buffers
+draft                    sched_reserve:      CUDA8 compute buffer size =   396.20 MiB
+draft                    sched_reserve:  CUDA_Host compute buffer size =    92.66 MiB
+draft                    sched_reserve:      CUDA8 compute buffer size =   396.20 MiB
+draft                    sched_reserve:  CUDA_Host compute buffer size =    92.66 MiB
+target, after the slot   sched_reserve:      CUDA0 compute buffer size =   207.35 MiB
+target, after the slot   sched_reserve:      CUDA1 compute buffer size =   175.85 MiB
+target, after the slot   sched_reserve:      CUDA2 compute buffer size =   175.47 MiB
+target, after the slot   sched_reserve:      CUDA3 compute buffer size =   175.85 MiB
+target, after the slot   sched_reserve:      CUDA4 compute buffer size =   175.47 MiB
+target, after the slot   sched_reserve:      CUDA5 compute buffer size =   175.47 MiB
+target, after the slot   sched_reserve:      CUDA6 compute buffer size =   175.85 MiB
+target, after the slot   sched_reserve:      CUDA7 compute buffer size =   175.47 MiB
+target, after the slot   sched_reserve:      CUDA8 compute buffer size =   175.48 MiB
+target, after the slot   sched_reserve:  CUDA_Host compute buffer size =    40.17 MiB

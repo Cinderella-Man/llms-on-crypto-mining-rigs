@@ -1,0 +1,21 @@
+card	measure	sh_loads	pre_loads	diff_mib	spread_mib	class
+0	after_load_mib	5083	5083	+0.0	0	negligible
+0	peak_mib	5194	5194	+0.0	0	negligible
+1	after_load_mib	5311	5311	+0.0	0	negligible
+1	peak_mib	5420	5420	+0.0	0	negligible
+2	after_load_mib	5019	5019	+0.0	0	negligible
+2	peak_mib	5130	5130	+0.0	0	negligible
+3	after_load_mib	5327	5327	+0.0	0	negligible
+3	peak_mib	5436	5436	+0.0	0	negligible
+4	after_load_mib	4283	4283	+0.0	0	negligible
+4	peak_mib	4392	4392	+0.0	0	negligible
+5	after_load_mib	5035	5035	+0.0	0	negligible
+5	peak_mib	5146	5146	+0.0	0	negligible
+6	after_load_mib	4597	4597	+0.0	0	negligible
+6	peak_mib	4702	4702	+0.0	0	negligible
+7	after_load_mib	5047	5047	+0.0	0	negligible
+7	peak_mib	5158	5158	+0.0	0	negligible
+8	after_load_mib	5933	5933	+0.0	0	negligible
+8	peak_mib	6040	6042	-2.0	0	gain
+# pre: least free at a peak 102 MiB (card 8, load pre1)
+# sh: least free at a peak 104 MiB (card 8, load sh1)

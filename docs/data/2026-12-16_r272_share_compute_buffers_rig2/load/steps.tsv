@@ -1,0 +1,5 @@
+depth	pass	load	arm	step_ms	tokens_per_step	draft_n	draft_accepted	ids_md5
+0	1	pre1	pre	103.49	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
+0	1	sh1	sh	102.06	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
+0	2	pre1	pre	96.84	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
+0	2	sh1	sh	96.84	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
