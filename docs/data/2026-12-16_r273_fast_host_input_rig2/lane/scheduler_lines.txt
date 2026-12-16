@@ -1,0 +1,19 @@
+== fast1: GGML_SCHED_FAST_HOST_INPUT=1
+target                   llama_context: LLAMA_SCHED_PER_SIZE_RESERVE=2 needs per-size schedulers (LLAMA_MTP_GRAPH_KEEP=1 or LLAMA_SCHED_PER_SIZE=1), ignored
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 60-token graph needed a new plan after the plan over the whole memory
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 512-token graph needed a new plan after the plan over the whole memory
+== fast2: GGML_SCHED_FAST_HOST_INPUT=1
+target                   llama_context: LLAMA_SCHED_PER_SIZE_RESERVE=2 needs per-size schedulers (LLAMA_MTP_GRAPH_KEEP=1 or LLAMA_SCHED_PER_SIZE=1), ignored
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 60-token graph needed a new plan after the plan over the whole memory
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 512-token graph needed a new plan after the plan over the whole memory
+== ref1: GGML_SCHED_FAST_HOST_INPUT not in the switches line
+target                   llama_context: LLAMA_SCHED_PER_SIZE_RESERVE=2 needs per-size schedulers (LLAMA_MTP_GRAPH_KEEP=1 or LLAMA_SCHED_PER_SIZE=1), ignored
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 60-token graph needed a new plan after the plan over the whole memory
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 512-token graph needed a new plan after the plan over the whole memory
+== ref2: GGML_SCHED_FAST_HOST_INPUT not in the switches line
+target                   llama_context: LLAMA_SCHED_PER_SIZE_RESERVE=2 needs per-size schedulers (LLAMA_MTP_GRAPH_KEEP=1 or LLAMA_SCHED_PER_SIZE=1), ignored
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 60-token graph needed a new plan after the plan over the whole memory
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 512-token graph needed a new plan after the plan over the whole memory
+== warm: GGML_SCHED_FAST_HOST_INPUT not in the switches line
+target                   llama_context: LLAMA_SCHED_PER_SIZE_RESERVE=2 needs per-size schedulers (LLAMA_MTP_GRAPH_KEEP=1 or LLAMA_SCHED_PER_SIZE=1), ignored
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 60-token graph needed a new plan after the plan over the whole memory

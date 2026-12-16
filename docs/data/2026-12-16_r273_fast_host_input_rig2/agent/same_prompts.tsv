@@ -1,0 +1,6 @@
+run	turns	first_turns	new_tokens	prompt_s	ms_a_token
+fast	13	12	12451	76.74	6.163
+fast2	13	12	12451	77.08	6.190
+pre	13	12	12451	77.45	6.220
+pre2	13	12	12451	77.44	6.220
+class fast against pre: 76.91 s against 77.44 (spreads 0.33, 0.01), diff -0.54 s (-0.7 %), gain

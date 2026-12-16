@@ -1,0 +1,6 @@
+metric	depth	arm	control	loads	control_loads	spread	delta	percent	class
+generation	0	fast	pre	28.06	27.74	—	0.33	1.2	no class (one load)
+generation_all	all	fast	pre	28.06	27.74	—	0.33	1.2	no class (one load)
+step_pass1	0	fast	pre	101.68	103.70	—	-2.02	-1.9	no class (one load)
+step_pass2	0	fast	pre	96.63	96.94	—	-0.31	-0.3	no class (one load)
+prompt	0	fast	pre	54.4	49.5	—	4.9	9.9	no class (one load)

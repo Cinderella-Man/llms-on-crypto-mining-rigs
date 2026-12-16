@@ -1,0 +1,6 @@
+load	samples	min_mem_available_mib	max_swap_used_mib	kill
+warm	252	257	25	
+ref1	345	243	348	
+fast1	343	262	46	
+fast2	343	257	47	
+ref2	343	261	48	

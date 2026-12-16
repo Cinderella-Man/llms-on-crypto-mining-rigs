@@ -1,0 +1,3 @@
+load	samples	min_mem_available_mib	max_swap_used_mib	kill
+pre1	250	283	24	
+fast1	251	291	24	

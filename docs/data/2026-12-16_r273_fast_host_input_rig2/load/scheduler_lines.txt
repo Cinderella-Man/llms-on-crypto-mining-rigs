@@ -1,0 +1,34 @@
+== fast1: GGML_SCHED_FAST_HOST_INPUT=1
+target                   llama_context: LLAMA_SCHED_PER_SIZE_RESERVE=2 needs per-size schedulers (LLAMA_MTP_GRAPH_KEEP=1 or LLAMA_SCHED_PER_SIZE=1), ignored
+target                   llama_context: pipeline parallelism enabled
+target                   sched_reserve: reserve took 282.21 ms, sched copies = 4
+draft                    llama_context: LLAMA_MTP_GRAPH_KEEP: the draft keeps a graph and a scheduler per batch shape of up to 8 tokens
+draft                    llama_context: LLAMA_SCHED_PER_SIZE_RESERVE: each per-size scheduler is planned once, over the whole memory; the shared scheduler is planned over the whole memory again whenever it re-plans (=2)
+draft                    llama_context: pipeline parallelism enabled
+draft                    sched_reserve: reserve took 160.01 ms, sched copies = 4
+draft                    sched_reserve: reserve took 2.17 ms, sched copies = 4
+draft, at run time       process_ubatch_graph: scheduler for 2-token batches (with outputs), 1 per-size schedulers, 1 input copies
+target, after the slot   sched_reserve: reserve took 163.25 ms, sched copies = 4
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 60-token graph needed a new plan after the plan over the whole memory
+draft, at run time       process_ubatch_graph: scheduler for 4-token batches (without outputs), 2 per-size schedulers, 1 input copies
+draft, at run time       process_ubatch_graph: scheduler for 1-token batches (with outputs), 3 per-size schedulers, 1 input copies
+draft, at run time       process_ubatch_graph: scheduler for 1-token batches (without outputs), 4 per-size schedulers, 1 input copies
+draft, at run time       process_ubatch_graph: scheduler for 1-token batches (with outputs), 5 per-size schedulers, 1 input copies
+draft, at run time       process_ubatch_graph: scheduler for 3-token batches (without outputs), 6 per-size schedulers, 1 input copies
+== pre1: GGML_SCHED_FAST_HOST_INPUT not in the switches line
+target                   llama_context: LLAMA_SCHED_PER_SIZE_RESERVE=2 needs per-size schedulers (LLAMA_MTP_GRAPH_KEEP=1 or LLAMA_SCHED_PER_SIZE=1), ignored
+target                   llama_context: pipeline parallelism enabled
+target                   sched_reserve: reserve took 249.54 ms, sched copies = 4
+draft                    llama_context: LLAMA_MTP_GRAPH_KEEP: the draft keeps a graph and a scheduler per batch shape of up to 8 tokens
+draft                    llama_context: LLAMA_SCHED_PER_SIZE_RESERVE: each per-size scheduler is planned once, over the whole memory; the shared scheduler is planned over the whole memory again whenever it re-plans (=2)
+draft                    llama_context: pipeline parallelism enabled
+draft                    sched_reserve: reserve took 147.23 ms, sched copies = 4
+draft                    sched_reserve: reserve took 2.08 ms, sched copies = 4
+draft, at run time       process_ubatch_graph: scheduler for 2-token batches (with outputs), 1 per-size schedulers, 1 input copies
+target, after the slot   sched_reserve: reserve took 183.01 ms, sched copies = 4
+draft, at run time       process_ubatch_graph: LLAMA_SCHED_PER_SIZE_RESERVE=2: the 60-token graph needed a new plan after the plan over the whole memory
+draft, at run time       process_ubatch_graph: scheduler for 4-token batches (without outputs), 2 per-size schedulers, 1 input copies
+draft, at run time       process_ubatch_graph: scheduler for 1-token batches (with outputs), 3 per-size schedulers, 1 input copies
+draft, at run time       process_ubatch_graph: scheduler for 1-token batches (without outputs), 4 per-size schedulers, 1 input copies
+draft, at run time       process_ubatch_graph: scheduler for 1-token batches (with outputs), 5 per-size schedulers, 1 input copies
+draft, at run time       process_ubatch_graph: scheduler for 3-token batches (without outputs), 6 per-size schedulers, 1 input copies

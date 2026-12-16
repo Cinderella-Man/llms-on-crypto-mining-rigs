@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# R273 (Q2014): the tables of r273_load.sh's two loads, from the repository's root, standard library only (R272's
-# load_tables.sh with this run's arms and log lines):
+# R273 (Q2014): the tables of r273_load.sh's two loads and of r273_lane.sh's lane, from the repository's root, standard
+# library only (R272's load_tables.sh with this run's arms and log lines):
 #   bash docs/data/2026-12-16_r273_fast_host_input_rig2/run/load_tables.sh OUT TABLES
-# OUT is the collected run folder (STEP=collect), TABLES a folder for the tables (load/). WORK, when given, is written
-# as "$WORK" in the copied tables (the run folder on the rig).
+# OUT is the collected run folder (STEP=collect), TABLES a folder for the tables (load/ or lane/). WORK, when given, is
+# written as "$WORK" in the copied tables (the run folder on the rig). BASE is the arm fast is compared with: pre for
+# the two loads (the default), ref for the lane.
 set -u
 A=${1:?OUT}; T=${2:?TABLES}
+BASE=${BASE:-pre}
 STEPS=docs/data/2026-12-16_r271_kv_rows_rig2/run/lane_steps.py
 MEM=docs/data/2026-12-16_r269_b13338_rig1/run/lane_mem.py
 py() { nice -n 19 python3 -I "$@"; }
@@ -16,22 +18,25 @@ for f in table.md classes.tsv requests.csv loads.tsv; do
   sed -E "s#[^ \t]*/llama-server#<BIN>/llama-server#g${WORK:+; s#$WORK#\$WORK#g}" "$A/$f" > "$T/lane_$f"
 done
 # the step, tokens a step, drafted and accepted counts and the md5 of the greedy token ids per load
-py $STEPS "$A" --pairs fast:pre > "$T/steps.md"
+py $STEPS "$A" --pairs fast:$BASE > "$T/steps.md"
 mv "$A/steps.tsv" "$T/steps.tsv"
 # each card's MiB after the load (nvidia-smi once the server is up) and at the load's peak (the card log)
-py $MEM "$A" --out-dir "$T" --control pre --arm fast > /dev/null
-mv "$T/mem_diff.tsv" "$T/mem_diff_fast_pre.tsv"
+py $MEM "$A" --out-dir "$T" --control $BASE --arm fast > /dev/null
+mv "$T/mem_diff.tsv" "$T/mem_diff_fast_$BASE.tsv"
 # per load: the switch as the server read it ("switches: N set", if it lists it), then, in the log's order, every
 # context's pipeline parallelism and scheduler copies and the draft's per-size schedulers with their input copies (the
 # switch acts only where a scheduler has one input copy). A line belongs to the target context before the draft model
 # loads, to the draft context until the server's slot is made, and to the target again after it (its reservation for
-# the slot); the per-size schedulers are made by the MTP draft (LLAMA_MTP_GRAPH_KEEP=1)
+# the slot). process_ubatch_graph lines are the MTP draft's at run time: only the draft has per-size schedulers
+# (LLAMA_MTP_GRAPH_KEEP=1; the target logs that it has none), and only the draft reads LLAMA_SCHED_PER_SIZE_RESERVE
 for l in "$A"/server-*.log; do
   n=$(basename "$l" .log); n=${n#server-}
   echo "== $n: $(grep -m 1 'switches: [0-9]* set' "$l" | grep -oE 'GGML_SCHED_FAST_HOST_INPUT=[0-9]+' || echo 'GGML_SCHED_FAST_HOST_INPUT not in the switches line')"
   awk '/loading draft model/ { ctx = "draft"; next } /new slot, n_ctx/ { ctx = "target, after the slot"; next }
+       /^===|common_params_print_info/ { next }
        /pipeline parallelism|sched copies|input copies|per-size scheduler|LLAMA_MTP_GRAPH_KEEP|LLAMA_SCHED_PER_SIZE/ {
-         line = $0; sub(/^[0-9.]+ +[A-Z] +/, "", line); printf "%-24s %s\n", (ctx == "" ? "target" : ctx), line }' "$l"
+         c = (ctx == "" ? "target" : ctx); if ($0 ~ /process_ubatch_graph/) c = "draft, at run time"
+         line = $0; sub(/^[0-9.]+ +[A-Z] +/, "", line); printf "%-24s %s\n", c, line }' "$l"
 done > "$T/scheduler_lines.txt"
 # the host per load (the RAM watchdog's samples, every 0.5 s): the lowest MemAvailable and the most swap in use
 py - "$A" > "$T/host_mem.tsv" <<'PY'
