@@ -1,0 +1,12 @@
+measure	ref1	new1	ref2	new2	spread	diff	diff_pct	class
+depth 0, pass 1	54.694	53.424	55.416	55.461	2.037	-0.613	-1.11	negligible
+depth 0, pass 2	50.061	48.654	50.111	48.688	0.050	-1.415	-2.83	gain
+depth 0, sampler pass	56.414	55.583	54.805	53.256	2.327	-1.190	-2.14	negligible
+depth 8,192, pass 1	56.945	56.154	59.470	56.223	2.525	-2.019	-3.47	negligible
+depth 8,192, pass 2	54.876	53.512	54.899	53.536	0.024	-1.364	-2.48	gain
+depth 8,192, sampler pass	55.288	53.654	55.277	53.669	0.015	-1.621	-2.93	gain
+every greedy decode request (pooled)	54.144	52.936	54.974	53.477	0.830	-1.353	-2.48	gain
+every request with the sampler too (pooled)	54.713	53.497	54.996	53.472	0.283	-1.370	-2.50	gain
+depth 0, tail (decode pass 1), 64 tokens	24.889	25.344	24.810	25.439	0.095	0.542	2.18	loss
+depth 8,192, prime, 8128 tokens	4.359	4.419	4.398	4.448	0.039	0.055	1.26	loss
+depth 8,192, tail (decode pass 1), 64 tokens	28.183	28.396	28.050	28.458	0.133	0.310	1.10	loss

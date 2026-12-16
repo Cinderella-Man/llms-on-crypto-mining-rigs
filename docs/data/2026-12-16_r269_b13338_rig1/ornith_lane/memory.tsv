@@ -1,0 +1,6 @@
+load	arm	timed	started	load_s	quiet_avail_mib	quiet_swap_used_mib	first_swap_used_mib	up_avail_mib	up_swap_used_mib	max_swap_used_mib	min_avail_mib	min_usable_mib	max_swapout_10s_mib	samples
+warm	ref	0	2026-12-16T12:14:25+01:00	671	3108	32	32	1472	345	359	1230	1230	278	723
+ref1	ref	1	2026-12-16T12:26:36+01:00	671	3122	58	59	1486	345	353	1218	1218	255	801
+new1	new	1	2026-12-16T12:40:06+01:00	671	3163	58	59	1384	342	350	1184	1184	254	800
+ref2	ref	1	2026-12-16T12:53:35+01:00	672	3137	59	59	1473	346	354	1212	1212	261	802
+new2	new	1	2026-12-16T13:07:06+01:00	672	3128	59	59	1390	342	350	1171	1171	245	801

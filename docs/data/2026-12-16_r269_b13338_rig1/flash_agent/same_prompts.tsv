@@ -1,0 +1,6 @@
+run	turns	first_turns	new_tokens	prompt_s	ms_a_token
+new	12	12	10746	69.43	6.461
+new2	12	12	10746	69.61	6.478
+ref	12	12	10746	70.87	6.595
+ref2	12	12	10746	71.28	6.633
+class new+new2 against ref+ref2: 69.52 s against 71.08 (spreads 0.18, 0.41), diff -1.56 s (-2.2 %), gain

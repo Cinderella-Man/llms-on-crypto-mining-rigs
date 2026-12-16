@@ -1,0 +1,19 @@
+card	measure	arm_runs	base_runs	diff_mib	class
+0	after_load_mib	5158 5158	5158 5158	+0.0	negligible
+0	peak_mib	5264 5264	5250 5266	+6.0	negligible
+1	after_load_mib	5386 5386	5386 5386	+0.0	negligible
+1	peak_mib	5472 5472	5458 5472	+7.0	negligible
+2	after_load_mib	5094 5094	5094 5094	+0.0	negligible
+2	peak_mib	5188 5188	5172 5188	+8.0	negligible
+3	after_load_mib	5402 5402	5402 5402	+0.0	negligible
+3	peak_mib	5490 5490	5476 5490	+7.0	negligible
+4	after_load_mib	4358 4358	4358 4358	+0.0	negligible
+4	peak_mib	4444 4444	4430 4444	+7.0	negligible
+5	after_load_mib	5110 5110	5110 5110	+0.0	negligible
+5	peak_mib	5204 5204	5188 5204	+8.0	negligible
+6	after_load_mib	4672 4672	4672 4672	+0.0	negligible
+6	peak_mib	4742 4742	4732 4742	+5.0	negligible
+7	after_load_mib	5122 5122	5122 5122	+0.0	negligible
+7	peak_mib	5216 5216	5200 5216	+8.0	negligible
+8	after_load_mib	6008 6008	6006 5836	+87.0	negligible
+8	peak_mib	6072 6072	6068 6072	+2.0	negligible
