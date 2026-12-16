@@ -115,11 +115,14 @@ fork's compute-6.1 paths forced where the check says so:
 
 ### Flash-Next's replies
 
-On the base, the fork's own fused hyper-connection read (`GGML_CUDA_HC_FUSED`) moved Flash-Next's greedy replies at
-tokens 124 (code) and 56 (prose), the very tokens where the merge's default replies part from the base's: the merge
-computes the hyper-connection weights another way by default. Upstream's fused hyper-connection weights (#34052,
-#34207) and short-row kernels (#33187) are off behind `GGML_CUDA_HC_UP_FUSE` and `GGML_CUDA_SHORT_ROWS` since
-`2bb4cc527`.
+The merge's greedy replies part from the base's at token 124 (code) and 56 (prose), on `170f47875` and on `9db04e32e`
+alike, with the same text: upstream's short-row kernels (#33187) and fused hyper-connection weights (#34052, #34207),
+off behind `GGML_CUDA_SHORT_ROWS` and `GGML_CUDA_HC_UP_FUSE` since `2bb4cc527`, are not the cause. These two tokens
+look like near ties: on the base, the fork's own fused hyper-connection read (`GGML_CUDA_HC_FUSED`) flips the very same
+ones. Upstream's own Flash-Next changes since b12723 (fused SIGMOID, SCALE and hyper-connection post, #33707; the
+PLE convolution, #33380 and #34164; the MTP input, #33702 and #33778) are among the candidates. Whether the move
+costs quality is measured as Flash-Next's distance from its Q8_0 reference with each engine
+(`run/kld_engines.sh`).
 
 ### Inkling 2 on a layer split
 
