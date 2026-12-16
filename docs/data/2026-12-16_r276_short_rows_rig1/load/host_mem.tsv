@@ -1,0 +1,3 @@
+load	samples	min_mem_available_mib	max_swap_used_mib	kill
+short1	330	288	28	
+ref1	333	294	28	
