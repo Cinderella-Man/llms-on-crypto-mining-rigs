@@ -1,0 +1,10 @@
+metric	depth	arm	control	loads	control_loads	spread	delta	percent	class
+generation	0	rp	ref	28.78 28.77	28.10 27.86	0.23	0.79	2.8	gain
+generation	16384	rp	ref	31.21 31.80	30.89 30.92	0.59	0.60	1.9	gain
+generation_all	all	rp	ref	29.94 30.21	29.43 29.31	0.26	0.70	2.4	gain
+step_pass1	0	rp	ref	99.76 100.08	101.57 102.63	1.06	-2.18	-2.1	gain
+step_pass1	16384	rp	ref	113.26 109.38	112.39 112.30	3.88	-1.02	-0.9	negligible
+step_pass2	0	rp	ref	93.64 93.38	96.50 97.11	0.61	-3.30	-3.4	gain
+step_pass2	16384	rp	ref	105.49 105.33	108.60 108.49	0.17	-3.13	-2.9	gain
+prompt	0	rp	ref	51.5 52.1	54.5 52.3	2.2	-1.6	-3.0	negligible
+prompt	16384	rp	ref	220.0 222.9	222.5 223.9	2.8	-1.7	-0.8	negligible

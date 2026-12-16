@@ -1,0 +1,4 @@
+measure	arm	base	arm_runs	base_runs	arm_requests	base_requests	arm_mean	base_mean	arm_spread	base_spread	diff	diff_pct	class
+ms a decode step, middle context all cells	rp	ref	108.22 109.25	112.34 112.13	64 65	64 67	108.736	112.232	1.04	0.21	-3.496	-3.1 %	gain
+ms a decode step, middle context 0 to 3,999 cells	rp	ref	107.54 108.48	115.58 112.80	16 22	15 15	108.007	114.187	0.94	2.78	-6.179	-5.4 %	gain
+ms a decode step, middle context 4,000 to 7,999 cells	rp	ref	108.32 108.14	112.29 111.76	48 32	41 44	108.227	112.024	0.18	0.53	-3.796	-3.4 %	gain

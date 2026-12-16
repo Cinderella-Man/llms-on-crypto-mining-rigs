@@ -1,0 +1,6 @@
+run	turns	first_turns	new_tokens	prompt_s	ms_a_token
+rp	12	12	10746	69.77	6.493
+rp2	12	12	10746	70.78	6.586
+ref	12	12	10746	71.08	6.614
+ref2	12	12	10746	69.42	6.460
+class rp against ref: 70.28 s against 70.25 (spreads 1.00, 1.66), diff +0.03 s (+0.0 %), negligible

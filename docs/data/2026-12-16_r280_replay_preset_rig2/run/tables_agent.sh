@@ -16,7 +16,7 @@ runs_of() { local r out=; for r in $RUNS; do [[ $r == "$1"* ]] && out="${out:+$o
 REF=$(runs_of ref); RP=$(runs_of rp)
 py bench/agent_check/agent_tables.py "$OUT" ref $RUNS > "$T/agent_tables.console" 2>&1
 cp "$OUT/agent.tsv" "$T/agent.tsv"
-py bench/agent_check/class_arms.py "$OUT/agent.tsv" rp=$RP ref=$REF > "$T/classes_fast.tsv"
+py bench/agent_check/class_arms.py "$OUT/agent.tsv" rp=$RP ref=$REF > "$T/classes_rp.tsv"
 # prompt tokens each run read per task (first attempts), to show where the runs' work differs
 py - "$OUT/res/turns.csv" $RUNS > "$T/prompt_by_task.tsv" <<'PY'
 import collections, csv, sys
