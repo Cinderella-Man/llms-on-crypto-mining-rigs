@@ -1,0 +1,5 @@
+run	avail_at_start_mib	swap_at_start_mib	avail_after_load_mib	swap_after_load_mib	lowest_avail_load_mib	highest_swap_load_mib	lowest_avail_tasks_mib	highest_swap_tasks_mib
+ref	3202	29	1485	339	1490	352	1182	339
+new	3186	33	1401	337	1407	353	1112	337
+ref2	3184	34	1490	343	1490	357	1172	343
+new2	3162	35	1401	343	1401	355	1110	343

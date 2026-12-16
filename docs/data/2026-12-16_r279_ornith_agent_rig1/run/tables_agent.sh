@@ -63,6 +63,15 @@ for r in ref ${X} ref2 ${X}2; do cargs+=("$r=$CONSOLES/agent-$r.console"); done
 CARDS=$OUT/rig/cards.csv
 [ -f "$CARDS" ] || { [ -f "$CARDS.gz" ] && zcat "$CARDS.gz" > "$T/.cards.csv" && CARDS=$T/.cards.csv; }
 py $R267/run/mem_cards.py "$CARDS" "${cargs[@]}" > "$T/mem_cards.tsv"
+# each card's busy SM clock per run, over the run's tasks (C854's busy_clocks.py; DAY the runs' date on the rig)
+DAY=${DAY:-2026-12-16}
+bargs=()
+for r in ref ${X} ref2 ${X}2; do
+  from=$(sed -nE "s/^([0-9:]{8}) client reaches $r through the relay.*/\1/p" "$CONSOLES/agent-$r.console" | tail -n 1)
+  to=$(sed -nE "s/^([0-9:]{8}) client arm $r done.*/\1/p" "$CONSOLES/agent-$r.console" | tail -n 1)
+  bargs+=("$r=$CARDS" "$DAY $from" "$DAY $to")
+done
+py docs/data/2026-11-18_c854b_p106_check/run/busy_clocks.py "${bargs[@]}" > "$T/clocks.tsv"
 rm -f "$T/.cards.csv"
 # the rig host's memory per run: at the start, after the load, the lowest MemAvailable and the highest swap
 py $D/run/host_mem.py "$OUT/rig/meminfo.log" "${cargs[@]}" > "$T/host_mem.tsv"
