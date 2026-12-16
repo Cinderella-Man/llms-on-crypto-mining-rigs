@@ -19,12 +19,12 @@ set -uo pipefail
 MODELS=${MODELS:-/mnt/models/flash_next}
 BUILDS=${BUILDS:-/opt/llama-builds}
 W=$WORK/agent-b13338
-REF=$BUILDS/llama.cpp-20261215-357ead6d8-pascal-p106-v5-land-batch4/bin/llama-server
-NEW=$BUILDS/llama.cpp-20261216-9db04e32e-pascal-p106-v5-b13338/bin/llama-server
+REF_BIN=$BUILDS/llama.cpp-20261215-357ead6d8-pascal-p106-v5-land-batch4/bin/llama-server
+NEW_BIN=$BUILDS/llama.cpp-20261216-9db04e32e-pascal-p106-v5-b13338/bin/llama-server
 RIGSUB=/var/tmp/r269-agent-b13338
 RP=8282 LP=8318 PP=18818
 MODEL=$MODELS/swift_q2_0/Swift-Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00003.gguf
-RUNS="ref:$REF new:$NEW ref2:$REF new2:$NEW"
+RUNS="ref:$REF_BIN new:$NEW_BIN ref2:$REF_BIN new2:$NEW_BIN"
 mkdir -p "$W"
 cd "$WORK/repo" || exit 1
 export AGENT_BY=21:00 RIG CLIENT=local DRAFT=$MODELS/mtp-Qwen3.8-Flash-Next-draft.gguf MODEL \
@@ -50,7 +50,7 @@ rig_state() {
     grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo; printf 'Xid lines: '; dmesg | grep -c 'NVRM: Xid'; $1"
 }
 { date -Is
-  rig_state "md5sum $REF $NEW; df -h / | tail -n 1
+  rig_state "md5sum $REF_BIN $NEW_BIN; df -h / | tail -n 1
     ls -lL $MODEL ${MODEL%-00001-of-00003.gguf}-0000[23]-of-00003.gguf $DRAFT"
 } > "$W/start_state.txt" 2>&1
 steps="files agent"
@@ -68,7 +68,7 @@ for r in $RUNS; do
   steps=agent
 done
 say "report: ref new ref2 new2"
-ARMS=ref BIN=$REF STEPS=report REPORT_ARMS="ref new ref2 new2" timeout 1800 bash bench/agent_check/preset_agent.sh
+ARMS=ref BIN=$REF_BIN STEPS=report REPORT_ARMS="ref new ref2 new2" timeout 1800 bash bench/agent_check/preset_agent.sh
 echo "exit $?" > "$W/done"
 { date -Is
   rig_state "ls -d $RIGSUB 2> /dev/null || echo 'rig folder removed'"
