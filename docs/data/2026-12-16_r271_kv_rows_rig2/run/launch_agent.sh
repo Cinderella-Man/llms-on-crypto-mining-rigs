@@ -17,6 +17,9 @@
 # preset_agent.sh replaces each named variable of the preset's PRESET_ENV with the arm's value, or appends it.
 # Ports 8285 (rig loopback), 8348 and 18848 (operator loopback): not R269's set (8282, 8318, 18818) nor R267's (8284,
 # 8338, 18838), so a check on the other rig through the same client never shares them.
+# Not run on 2026-12-16: the row lists turned themselves off on the P106 (no CUDA kernel for them on compute 6.1), so
+# rows and kp0 run the same graph, and the deep lane already classed both a loss (README.md). Ready for a check of the
+# k-pool tables off, if one is wanted.
 set -uo pipefail
 : "${WORK:?WORK=<a local folder with repo/>}" "${RIG:?RIG=rig|rig2}"
 H=$WORK

@@ -1,0 +1,9 @@
+load	stopped	samples	min_mem_available_mib	max_swap_used_mib	max_swapout_10s_mib	kill
+warm		251	297	0	0	
+ref1		365	274	542	171	
+rows1	rows1-1	271	53	112	58	llama-server 3486: MemAvailable 53 MiB, below 60
+kp01		395	87	1246	559	
+kp02	kp02-1	271	17	283	178	llama-server 4626: MemAvailable 17 MiB, below 60
+rows2		396	173	1081	564	
+ref2		363	265	56	0	
+rows1	rows1-2	271	54	279	156	llama-server 6323: MemAvailable 54 MiB, below 60

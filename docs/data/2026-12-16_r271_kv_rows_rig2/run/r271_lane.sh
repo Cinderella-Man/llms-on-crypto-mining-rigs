@@ -14,6 +14,8 @@
 #   DEPTHS 0 8192; g<arm> with the draft on (verify passes of 4 tokens: 3 drafted), d<arm> with the draft off
 #   (one-token passes); loads gref1 grows1 gkp01 gref2 dref1 dkp01 (gref2 the control's repeat, for a spread).
 # LOADS and DEPTHS override either lane's.
+# Run on 2026-12-16: LANE=a only. Its server logs showed the row lists turned off on the P106 (the fused-op probe found
+# no CUDA kernel for them on compute 6.1), so LANE=b had no row-list attention to profile and did not run.
 # Run from the repository's root on the operator's machine, which runs only ssh and tar; the lane runs detached on the
 # rig. Env: RIG (the rig's ssh alias), WORK (the run folder on the rig), BIN (the candidate's llama-server on the rig),
 # MODEL (Swift Q2_0's first shard on the rig), MODEL_DRAFT (the MTP draft on the rig), TEXT_LOCAL (the recorded agent

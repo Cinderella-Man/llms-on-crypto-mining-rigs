@@ -1,0 +1,100 @@
+load	arm	timed	card	after_load_mib	peak_mib	total_mib	free_at_peak_mib
+warm	ref	0	0	5083	5194	6144	950
+warm	ref	0	1	5311	5420	6144	724
+warm	ref	0	2	5019	5130	6144	1014
+warm	ref	0	3	5327	5436	6144	708
+warm	ref	0	4	4283	4392	6144	1752
+warm	ref	0	5	5035	5146	6144	998
+warm	ref	0	6	4597	4702	6144	1442
+warm	ref	0	7	5047	5158	6144	986
+warm	ref	0	8	5933	6042	6144	102
+ref1	ref	1	0	5083	5264	6144	880
+ref1	ref	1	1	5311	5472	6144	672
+ref1	ref	1	2	5019	5188	6144	956
+ref1	ref	1	3	5327	5488	6144	656
+ref1	ref	1	4	4283	4444	6144	1700
+ref1	ref	1	5	5035	5204	6144	940
+ref1	ref	1	6	4597	4742	6144	1402
+ref1	ref	1	7	5047	5216	6144	928
+ref1	ref	1	8	5933	6074	6144	70
+rows1	rows	1	0			6144	
+rows1	rows	1	1			6144	
+rows1	rows	1	2			6144	
+rows1	rows	1	3			6144	
+rows1	rows	1	4			6144	
+rows1	rows	1	5			6144	
+rows1	rows	1	6			6144	
+rows1	rows	1	7			6144	
+rows1	rows	1	8			6144	
+rows1	rows	stopped	0		5264	6144	880
+rows1	rows	stopped	1		5478	6144	666
+rows1	rows	stopped	2		5188	6144	956
+rows1	rows	stopped	3		5494	6144	650
+rows1	rows	stopped	4		4450	6144	1694
+rows1	rows	stopped	5		5204	6144	940
+rows1	rows	stopped	6		4760	6144	1384
+rows1	rows	stopped	7		5216	6144	928
+rows1	rows	stopped	8		6038	6144	106
+kp01	kp0	1	0	5131	5312	6144	832
+kp01	kp0	1	1	5359	5520	6144	624
+kp01	kp0	1	2	5067	5236	6144	908
+kp01	kp0	1	3	5375	5536	6144	608
+kp01	kp0	1	4	4331	4492	6144	1652
+kp01	kp0	1	5	5083	5252	6144	892
+kp01	kp0	1	6	4645	4790	6144	1354
+kp01	kp0	1	7	5095	5264	6144	880
+kp01	kp0	1	8	5919	6060	6144	84
+kp02	kp0	1	0			6144	
+kp02	kp0	1	1			6144	
+kp02	kp0	1	2			6144	
+kp02	kp0	1	3			6144	
+kp02	kp0	1	4			6144	
+kp02	kp0	1	5			6144	
+kp02	kp0	1	6			6144	
+kp02	kp0	1	7			6144	
+kp02	kp0	1	8			6144	
+kp02	kp0	stopped	0		5264	6144	880
+kp02	kp0	stopped	1		5478	6144	666
+kp02	kp0	stopped	2		5188	6144	956
+kp02	kp0	stopped	3		5494	6144	650
+kp02	kp0	stopped	4		4450	6144	1694
+kp02	kp0	stopped	5		5204	6144	940
+kp02	kp0	stopped	6		4760	6144	1384
+kp02	kp0	stopped	7		5216	6144	928
+kp02	kp0	stopped	8		6038	6144	106
+rows2	rows	1	0	5131	5312	6144	832
+rows2	rows	1	1	5359	5520	6144	624
+rows2	rows	1	2	5067	5236	6144	908
+rows2	rows	1	3	5375	5536	6144	608
+rows2	rows	1	4	4331	4492	6144	1652
+rows2	rows	1	5	5083	5252	6144	892
+rows2	rows	1	6	4645	4790	6144	1354
+rows2	rows	1	7	5095	5264	6144	880
+rows2	rows	1	8	5919	6060	6144	84
+ref2	ref	1	0	5083	5264	6144	880
+ref2	ref	1	1	5311	5472	6144	672
+ref2	ref	1	2	5019	5188	6144	956
+ref2	ref	1	3	5327	5488	6144	656
+ref2	ref	1	4	4283	4444	6144	1700
+ref2	ref	1	5	5035	5204	6144	940
+ref2	ref	1	6	4597	4742	6144	1402
+ref2	ref	1	7	5047	5216	6144	928
+ref2	ref	1	8	5933	6074	6144	70
+rows1	rows	1	0			6144	
+rows1	rows	1	1			6144	
+rows1	rows	1	2			6144	
+rows1	rows	1	3			6144	
+rows1	rows	1	4			6144	
+rows1	rows	1	5			6144	
+rows1	rows	1	6			6144	
+rows1	rows	1	7			6144	
+rows1	rows	1	8			6144	
+rows1	rows	stopped	0		5264	6144	880
+rows1	rows	stopped	1		5478	6144	666
+rows1	rows	stopped	2		5188	6144	956
+rows1	rows	stopped	3		5494	6144	650
+rows1	rows	stopped	4		4450	6144	1694
+rows1	rows	stopped	5		5204	6144	940
+rows1	rows	stopped	6		4760	6144	1384
+rows1	rows	stopped	7		5216	6144	928
+rows1	rows	stopped	8		6038	6144	106

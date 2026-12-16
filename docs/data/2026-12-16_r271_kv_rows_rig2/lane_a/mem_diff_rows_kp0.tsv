@@ -1,0 +1,21 @@
+card	measure	rows_loads	kp0_loads	diff_mib	spread_mib	class
+0	after_load_mib	5131	5131	+0.0	0	negligible
+0	peak_mib	5312	5312	+0.0	0	negligible
+1	after_load_mib	5359	5359	+0.0	0	negligible
+1	peak_mib	5520	5520	+0.0	0	negligible
+2	after_load_mib	5067	5067	+0.0	0	negligible
+2	peak_mib	5236	5236	+0.0	0	negligible
+3	after_load_mib	5375	5375	+0.0	0	negligible
+3	peak_mib	5536	5536	+0.0	0	negligible
+4	after_load_mib	4331	4331	+0.0	0	negligible
+4	peak_mib	4492	4492	+0.0	0	negligible
+5	after_load_mib	5083	5083	+0.0	0	negligible
+5	peak_mib	5252	5252	+0.0	0	negligible
+6	after_load_mib	4645	4645	+0.0	0	negligible
+6	peak_mib	4790	4790	+0.0	0	negligible
+7	after_load_mib	5095	5095	+0.0	0	negligible
+7	peak_mib	5264	5264	+0.0	0	negligible
+8	after_load_mib	5919	5919	+0.0	0	negligible
+8	peak_mib	6060	6060	+0.0	0	negligible
+# kp0: least free at a peak 84 MiB (card 8, load kp01)
+# rows: least free at a peak 84 MiB (card 8, load rows2)

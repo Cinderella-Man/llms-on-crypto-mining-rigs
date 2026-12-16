@@ -1,0 +1,21 @@
+card	measure	rows_loads	ref_loads	diff_mib	spread_mib	class
+0	after_load_mib	5131	5083 5083	+48.0	0	loss
+0	peak_mib	5312	5264 5264	+48.0	0	loss
+1	after_load_mib	5359	5311 5311	+48.0	0	loss
+1	peak_mib	5520	5472 5472	+48.0	0	loss
+2	after_load_mib	5067	5019 5019	+48.0	0	loss
+2	peak_mib	5236	5188 5188	+48.0	0	loss
+3	after_load_mib	5375	5327 5327	+48.0	0	loss
+3	peak_mib	5536	5488 5488	+48.0	0	loss
+4	after_load_mib	4331	4283 4283	+48.0	0	loss
+4	peak_mib	4492	4444 4444	+48.0	0	loss
+5	after_load_mib	5083	5035 5035	+48.0	0	loss
+5	peak_mib	5252	5204 5204	+48.0	0	loss
+6	after_load_mib	4645	4597 4597	+48.0	0	loss
+6	peak_mib	4790	4742 4742	+48.0	0	loss
+7	after_load_mib	5095	5047 5047	+48.0	0	loss
+7	peak_mib	5264	5216 5216	+48.0	0	loss
+8	after_load_mib	5919	5933 5933	-14.0	0	gain
+8	peak_mib	6060	6074 6074	-14.0	0	gain
+# ref: least free at a peak 70 MiB (card 8, load ref1)
+# rows: least free at a peak 84 MiB (card 8, load rows2)

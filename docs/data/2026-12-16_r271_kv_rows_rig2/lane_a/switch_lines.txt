@@ -1,0 +1,17 @@
+== server-kp01.log: LLAMA_QSA_KPOOL_DEV=0 LLAMA_QSA_KPOOL_STAGE=0 LLAMA_QSA_POOL_MASK_DEV=0 
+== server-ref1.log: LLAMA_QSA_KPOOL_DEV=1 LLAMA_QSA_KPOOL_STAGE=1 LLAMA_QSA_POOL_MASK_DEV=1 
+== server-ref2.log: LLAMA_QSA_KPOOL_DEV=1 LLAMA_QSA_KPOOL_STAGE=1 LLAMA_QSA_POOL_MASK_DEV=1 
+== server-rows2.log: LLAMA_KV_ROWS=1 LLAMA_QSA_KPOOL_DEV=0 LLAMA_QSA_KPOOL_STAGE=0 LLAMA_QSA_POOL_MASK_DEV=0 
+      2 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+      1 W resolve_fused_ops: layer 3 is assigned to device CUDA0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+      1 W resolve_fused_ops: layer 48 is assigned to device CUDA8 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+== server-warm.log: LLAMA_QSA_KPOOL_DEV=1 LLAMA_QSA_KPOOL_STAGE=1 LLAMA_QSA_POOL_MASK_DEV=1 
+== stopped/kp02-1/server-kp02.log: LLAMA_QSA_KPOOL_DEV=0 LLAMA_QSA_KPOOL_STAGE=0 LLAMA_QSA_POOL_MASK_DEV=0 
+== stopped/rows1-1/server-rows1.log: LLAMA_KV_ROWS=1 LLAMA_QSA_KPOOL_DEV=0 LLAMA_QSA_KPOOL_STAGE=0 LLAMA_QSA_POOL_MASK_DEV=0 
+      2 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+      1 W resolve_fused_ops: layer 3 is assigned to device CUDA0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+      1 W resolve_fused_ops: layer 48 is assigned to device CUDA8 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+== stopped/rows1-2/server-rows1.log: LLAMA_KV_ROWS=1 LLAMA_QSA_KPOOL_DEV=0 LLAMA_QSA_KPOOL_STAGE=0 LLAMA_QSA_POOL_MASK_DEV=0 
+      2 W resolve_fused_ops: Flash Attention over K/V rows not supported, set to disabled
+      1 W resolve_fused_ops: layer 3 is assigned to device CUDA0 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)
+      1 W resolve_fused_ops: layer 48 is assigned to device CUDA8 but Flash Attention over K/V rows is assigned to device CPU (usually due to missing support)

@@ -1,0 +1,7 @@
+stop	arm	depth	pass	step_ms	tokens_per_step	draft_n	draft_accepted	ids_md5
+rows1-1	rows	0	1	114.74	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
+rows1-1	rows	0	2	99.35	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
+kp02-1	kp0	0	1	105.20	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
+kp02-1	kp0	0	2	98.85	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
+rows1-2	rows	0	1	105.09	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
+rows1-2	rows	0	2	99.64	2.783	269	164	0d1121be16955bcc80f91de0de93cca4
