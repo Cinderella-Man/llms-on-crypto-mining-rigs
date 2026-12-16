@@ -188,4 +188,44 @@ the same to the MiB):
 | Ornith-1.5-122B Pascal N2P GGUF | 15243, 16455, 15421 | 15285, 16497, 15463 | 15329, 16541, 15495 | 15371, 16583, 15535 |
 
 Ornith takes 42 MiB more on every card from the load on, and Flash-Next 62 MiB more on its last card after the
-requests.
+requests. Verbose loads of both builds (`run/fn_diag.sh` with `-lv 4`) show where:
+
+- **Ornith:** its graph holds 218 more nodes (4980 against 4762), and the compute buffer each card reserves for it is
+  40.91 MiB larger (426.52 against 385.61 MiB on the first card, 372.51 against 331.60 on the others). The weights,
+  KV cache, recurrent states and state stores are the same size. Which of upstream's changes adds the nodes is
+  [Q2022](../../../quants/experiments.md).
+- **Swift Qwen3.8-Flash-Next:** its main graph holds 30 fewer nodes (6363 against 6393) and its MTP draft's 2 more
+  (186 against 184), upstream's own Qwen4-Exp graph changes; the last card's compute buffer is 1 MiB larger (396.20
+  against 395.20 MiB) and every other buffer the same. The 62 MiB appear only once requests run, so they are taken
+  while decoding, not reserved at the load (the CUDA memory pool's growth is not logged).
+
+How much of either a P106 sees, where the margins are 6 GB a card, is R269's to measure on a rig.
+
+## Files
+
+| File | What it holds |
+|---|---|
+| [conflicts.tsv](conflicts.tsv) | every conflicted file and every post-merge port: hunks, what was kept, why |
+| [kld/](kld/) | Flash-Next's KLD: `kld.tsv` (each arm and reading), `chunks.tsv` (each stretch), `paired.tsv`, `verdict.tsv` (the rule and validity checks), `checks.tsv`, `runs.tsv` |
+| [run/run.sh](run/run.sh) | the whole check set: the rig tarball, the base's, machine code compared, test-llama-archs, the CPU checks (`scripts/` `cpu_tests.sh`), the release files' loads, the card suite, each fork switch's own check |
+| [run/archs_files.sh](run/archs_files.sh) | every architecture's logits from three builds on the same model files |
+| [run/fn_diag.sh](run/fn_diag.sh) | a release file's greedy replies and memory per card under several builds or switches, optionally verbose |
+| [run/kld_engines.sh](run/kld_engines.sh), [run/kld_depth.sh](run/kld_depth.sh), [run/tokens_check.py](run/tokens_check.py), [run/c1251_kld_table.py](run/c1251_kld_table.py) | Flash-Next's KLD with two engines, its driver (C976's), the reference token check and the tables |
+| `run/tables.py`, `run/bin_compare.sh`, `run/sass_*`, `run/own_iq.sh` | the check set's helpers, as in [C1250](../2026-12-15_c1250_one_v5/README.md) |
+
+## Commands
+
+Every script takes its machines and folders from the environment, as its header lists. The check set, once on the
+merge (`170f47875`) and once on the tip (`9db04e32e`), against `357ead6d8`'s rig tarball:
+
+    W=<work dir> CLONE=<llama.cpp clone> REPO=<folder holding run.sh and its helpers> HEAD_SHA=<commit>       BASE_TGZ=<base rig tarball> BASE_MD5=<its md5> FLINT_Q8=<file> ORNITH=<file> FN=<Flash-Next shard 1>       DRAFT=<its MTP draft> GPUS=0,1,2 GPU_LOCK_DIR=<lock folder> bash run.sh
+
+The per-architecture logits: `W=<dir> SRC=<clone> REFS="base=<ref> up=<ref> head=<ref>" bash archs_files.sh`.
+Flash-Next's KLD: `WORK=<dir> BIN_U=<base bin> BIN_H=<merge bin> MODEL=<shard 1> TEXT=<agent text>
+Q8_BASE=<Q8_0 reference logits> PRESET_FILE=release/flash-next-v5/settings.env GPUS=0,1,2 bash kld_engines.sh`, then
+`python3 -I c1251_kld_table.py <WORK> <dest>`. The memory loads: `fn_diag.sh` with `EXTRA_ARGS="-lv 4"` and
+`VARIANTS="head=<merge bin> base=<base bin>"`.
+
+All runs on three RTX 3090s, correctness and memory only: no time is read. The text and the Q8_0 reference are
+C1180's (`docs/data/2026-12-07_c1180_flash_stack/`); the model files are the release files named above. Upstream
+llama.cpp is MIT-licensed; the tables here are this repository's.
