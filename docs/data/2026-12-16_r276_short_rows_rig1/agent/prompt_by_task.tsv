@@ -1,0 +1,14 @@
+task	ref_prompt_tokens	ref_turns	short_prompt_tokens	short_turns	ref2_prompt_tokens	ref2_turns	short2_prompt_tokens	short2_turns
+bugfix-javascript-complex-numbers	2067	5	2071	5	4683	5	2148	5
+bugfix-javascript-grade-school	2916	5	2854	5	2853	5	2855	5
+bugfix-javascript-phone-number	1953	5	2898	6	2970	5	2893	5
+bugfix-javascript-space-age	2562	7	2180	5	2184	5	2241	5
+bugfix-javascript-triangle	2693	5	2968	8	2558	5	2446	5
+bugfix-javascript-variable-length-quantity	1874	4	4536	10	2115	5	3681	5
+bugfix-python-affine-cipher	4766	5	4864	6	4952	8	4762	6
+bugfix-python-list-ops	2300	5	2624	5	2624	5	2746	6
+bugfix-python-phone-number	3887	5	3838	6	3574	6	3864	6
+bugfix-python-pig-latin	2713	9	2278	6	2193	5	3213	16
+bugfix-python-scale-generator	3061	5	4254	8	3061	5	3061	5
+bugfix-python-variable-length-quantity	3521	5	3667	6	3410	5	3367	5
+all	34313	65	39032	76	37177	64	37277	74

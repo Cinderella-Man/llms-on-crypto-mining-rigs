@@ -1,0 +1,17 @@
+control	arm	group	control_launches	arm_launches	control_ms	arm_ms	control_us_a_launch	arm_us_a_launch	diff_us_a_launch	diff_pct	control_median_us	arm_median_us	diff_median_pct
+gref	gshort	SOFT_MAX dist_probs	1	1	0.012	0.019	12.29	19.46	+7.17	+58.3	12.29	19.46	+58.3
+gref	gshort	SOFT_MAX top_p_softmax	777	777	10.614	10.277	13.66	13.23	-0.43	-3.2	10.24	10.24	+0.0
+gref	gshort	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	10274	10274	232.878	231.296	22.67	22.51	-0.15	-0.7	18.43	18.43	+0.0
+gref	gshort	SUM dist_index_f32	1	1	0.012	0.023	12.29	22.53	+10.24	+83.3	12.29	22.53	+83.3
+gref	gshort	SUM top_p_index_f32	777	777	9.147	353.699	11.77	455.21	+443.44	+3766.7	9.22	9.22	+0.0
+gref	gshort	SUM_ROWS node_N	202	202	3.131	3.356	15.50	16.61	+1.11	+7.2	10.24	10.24	+0.0
+gref	gshort	all launch groups	501394	501394	26939.515	27245.984	53.73	54.34	+0.61	+1.1	0.00	0.00	+0.0
+gref	gshort	evaluations (device, eval) 2597 | 2597	2597	2597	0.000	0.000	0.00	0.00	+0.00	+0.0	0.00	0.00	+0.0
+dref	dshort	SOFT_MAX dist_probs	2	2	0.026	0.026	12.80	12.80	+0.00	+0.0	12.80	12.80	+0.0
+dref	dshort	SOFT_MAX top_p_softmax	546	546	7.324	7.224	13.41	13.23	-0.18	-1.4	9.22	8.19	-11.2
+dref	dshort	SOFT_MAX+ARGSORT+GET_ROWS+SUM_ROWS+CLAMP+DIV ffn_moe_probs	26302	26302	529.157	532.285	20.12	20.24	+0.12	+0.6	18.43	18.43	+0.0
+dref	dshort	SUM dist_index_f32	2	2	0.019	0.018	9.73	9.21	-0.52	-5.3	9.73	9.21	-5.3
+dref	dshort	SUM top_p_index_f32	546	546	5.877	5.985	10.76	10.96	+0.20	+1.8	7.17	7.17	+0.0
+dref	dshort	SUM_ROWS node_N	548	548	6.462	6.948	11.79	12.68	+0.89	+7.5	10.24	10.24	+0.0
+dref	dshort	all launch groups	1193766	1193766	40849.176	40819.462	34.22	34.19	-0.02	-0.1	0.00	0.00	+0.0
+dref	dshort	evaluations (device, eval) 4932 | 4932	4932	4932	0.000	0.000	0.00	0.00	+0.00	+0.0	0.00	0.00	+0.0

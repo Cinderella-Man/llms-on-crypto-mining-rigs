@@ -1,0 +1,21 @@
+card	measure	short_loads	ref_loads	diff_mib	spread_mib	class
+0	after_load_mib	5083 5083	5083 5083	+0.0	0	negligible
+0	peak_mib	5248 5248	5248 5248	+0.0	0	negligible
+1	after_load_mib	5311 5311	5311 5311	+0.0	0	negligible
+1	peak_mib	5458 5458	5458 5458	+0.0	0	negligible
+2	after_load_mib	5019 5019	5019 5019	+0.0	0	negligible
+2	peak_mib	5172 5172	5172 5172	+0.0	0	negligible
+3	after_load_mib	5327 5327	5327 5327	+0.0	0	negligible
+3	peak_mib	5474 5474	5474 5474	+0.0	0	negligible
+4	after_load_mib	4283 4283	4283 4283	+0.0	0	negligible
+4	peak_mib	4430 4430	4430 4430	+0.0	0	negligible
+5	after_load_mib	5035 5035	5035 5035	+0.0	0	negligible
+5	peak_mib	5188 5188	5188 5188	+0.0	0	negligible
+6	after_load_mib	4597 4597	4597 4597	+0.0	0	negligible
+6	peak_mib	4732 4732	4732 4732	+0.0	0	negligible
+7	after_load_mib	5047 5047	5047 5047	+0.0	0	negligible
+7	peak_mib	5200 5200	5200 5200	+0.0	0	negligible
+8	after_load_mib	5933 5933	5933 5933	+0.0	0	negligible
+8	peak_mib	6070 6070	6070 6070	+0.0	0	negligible
+# ref: least free at a peak 74 MiB (card 8, load ref1)
+# short: least free at a peak 74 MiB (card 8, load short1)

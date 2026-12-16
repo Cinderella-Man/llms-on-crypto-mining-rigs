@@ -1,0 +1,6 @@
+run	turns	first_turns	new_tokens	prompt_s	ms_a_token
+short	12	12	10746	69.29	6.448
+short2	12	12	10746	68.79	6.401
+ref	12	12	10746	69.14	6.434
+ref2	12	12	10746	68.66	6.389
+class short against ref: 69.04 s against 68.90 (spreads 0.50, 0.48), diff +0.14 s (+0.2 %), negligible

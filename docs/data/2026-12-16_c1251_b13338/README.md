@@ -34,7 +34,7 @@ upstream's behaviour on; a rig row measures it before any preset takes it.
 | `GGML_SCHED_FAST_HOST_INPUT=1` | #30685 | host inputs copied asynchronously, then a wait on the split backend's whole stream, behind the fork's evaluations in flight |
 | `GGML_CUDA_FA_TILE_QUANT=1` | #31234 | the tile attention kernel reading Q4_0/Q8_0 K/V blocks itself instead of an F16 copy: other attention values for a quantized cache |
 | `GGML_CUDA_GDN_PROLOGUE=1` | #33868, #34076 | the delta-net layer's q/k norms and gates fused into its kernel, and the node gathering in front of it; Flash-Next's gates run in the fork's `GGML_CUDA_GDN_AB` block in the v5 preset |
-| `GGML_CUDA_SHORT_ROWS=1` | #33187 | soft_max and sum_rows of rows up to 8 values one thread a row, summed in another order (Flash-Next's hyper-connection weights are rows of 4) |
+| `GGML_CUDA_SHORT_ROWS=1` | #33187 | soft_max and sum_rows of rows up to 8 values one thread a row, summed in another order (Flash-Next's v5 preset has no rows that short: [R276](../2026-12-16_r276_short_rows_rig1/README.md)) |
 | `GGML_CUDA_HC_UP_FUSE=1` | #34052, #34207 | the hyper-connection pre/post weights' MUL, ADD, SIGMOID and SCALE in one kernel, and an HC_PRE that computes them itself |
 
 Upstream's recurrent states read in place from the cache (#30139) stay on, but only with one state group: the move

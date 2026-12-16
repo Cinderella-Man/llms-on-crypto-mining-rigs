@@ -1,0 +1,5 @@
+== ref1: switches: 47 set; GGML_CUDA_SHORT_ROWS not in the switches line
+== ref2: switches: 47 set; GGML_CUDA_SHORT_ROWS not in the switches line
+== short1: switches: 48 set; GGML_CUDA_SHORT_ROWS=1
+== short2: switches: 48 set; GGML_CUDA_SHORT_ROWS=1
+== warm: switches: 47 set; GGML_CUDA_SHORT_ROWS not in the switches line
