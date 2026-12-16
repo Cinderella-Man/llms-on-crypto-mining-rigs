@@ -120,9 +120,30 @@ alike, with the same text: upstream's short-row kernels (#33187) and fused hyper
 off behind `GGML_CUDA_SHORT_ROWS` and `GGML_CUDA_HC_UP_FUSE` since `2bb4cc527`, are not the cause. These two tokens
 look like near ties: on the base, the fork's own fused hyper-connection read (`GGML_CUDA_HC_FUSED`) flips the very same
 ones. Upstream's own Flash-Next changes since b12723 (fused SIGMOID, SCALE and hyper-connection post, #33707; the
-PLE convolution, #33380 and #34164; the MTP input, #33702 and #33778) are among the candidates. Whether the move
-costs quality is measured as Flash-Next's distance from its Q8_0 reference with each engine
-(`run/kld_engines.sh`).
+PLE convolution, #33380 and #34164; the MTP input, #33702 and #33778) are among the candidates.
+
+### Flash-Next's quality
+
+`run/kld_engines.sh` scores Swift Qwen3.8-Flash-Next Pascal Q2 GGUF with each engine, the base's rig build and the
+final tip's, against Swift-1.5's Q8_0 reference logits on agent text: C1237's method
+([2026-12-15_c1237_hc8_kld](../2026-12-15_c1237_hc8_kld/README.md)) with the engine as the only difference, the
+whole v5 preset as a P106 runs it, 12 stretches of 8,192 tokens each scored on its second half, every arm loaded
+twice. The rule, fixed in the script before the run: the merge changes quality in a reading when the mean per-stretch
+difference is beyond the repeats' spread and |t| >= 3.
+
+| Reading | KLD, base engine | KLD, merge | Merge minus base, per stretch | t | Verdict |
+|---|---|---|---|---|---|
+| L, long calls (`-b 4096 -ub 256`) | 0.284769 | 0.282233 | -0.002540 ± 0.002062 | -1.23 | no measurable change |
+| S, calls of 1,024 tokens (micro-batches of 64) | 0.287180 | 0.285823 | -0.001360 ± 0.001492 | -0.91 | no measurable change |
+| V, four-token calls (a verify pass) | 0.285228 | 0.287113 | +0.001880 ± 0.002613 | 0.72 | no measurable change |
+
+Each repeat read its first load's figures to the last digit (spread 0), every arm read the same reference
+perplexity, every log names the hop cast before the eight layers, the taper and the same tensor types, and the three
+references the base engine wrote for the movement below read the Q8_0 reference's tokens. The merge's own movement, scored against the base engine's logits on the same stretches: KLD 0.004670 (L), 0.004630 (S)
+and 0.006199 (V), the same top token in 98.773, 98.777 and 98.555 % of positions. That is less than the 8-bit
+hyper-connections' movement (0.006647 in L), which showed no measurable cost either. Tables in [kld/](kld/):
+`kld.tsv` (each arm), `chunks.tsv` (each stretch), `paired.tsv`, `verdict.tsv`, `checks.tsv`, `runs.tsv`
+(`run/c1251_kld_table.py`).
 
 ### Inkling 2 on a layer split
 

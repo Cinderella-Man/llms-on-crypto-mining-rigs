@@ -1,0 +1,34 @@
+pass	check	value	rule	result
+L	kld: mean of h - u per stretch	-0.002540 ± 0.002062 (t -1.23)	repeats' spread 0.000000	no measurable change (within the spread or |t| < 3)
+L	kld: as a share of u's own distance from the Q8_0 (reported)	-0.89 % of 0.284769 (whole text); per stretch -0.53 ± 0.39 %		
+L	top token differs: mean of h - u per stretch (points, reported)	-0.0240 ± 0.0460 (t -0.52)		
+L	ln PPL ratio: mean of h - u per stretch (reported)	0.000610 ± 0.001646 (t 0.37)		
+L	validity: one reference perplexity for every arm	1.679403	one	pass
+S	kld: mean of h - u per stretch	-0.001360 ± 0.001492 (t -0.91)	repeats' spread 0.000000	no measurable change (within the spread or |t| < 3)
+S	kld: as a share of u's own distance from the Q8_0 (reported)	-0.47 % of 0.287180 (whole text); per stretch -0.32 ± 0.31 %		
+S	top token differs: mean of h - u per stretch (points, reported)	0.0610 ± 0.0272 (t 2.24)		
+S	ln PPL ratio: mean of h - u per stretch (reported)	0.000830 ± 0.001355 (t 0.61)		
+S	validity: one reference perplexity for every arm	1.679403	one	pass
+V	kld: mean of h - u per stretch	0.001880 ± 0.002613 (t 0.72)	repeats' spread 0.000000	no measurable change (within the spread or |t| < 3)
+V	kld: as a share of u's own distance from the Q8_0 (reported)	+0.66 % of 0.285228 (whole text); per stretch +0.20 ± 0.57 %		
+V	top token differs: mean of h - u per stretch (points, reported)	0.0220 ± 0.0423 (t 0.52)		
+V	ln PPL ratio: mean of h - u per stretch (reported)	-0.001650 ± 0.001081 (t -1.53)		
+V	validity: one reference perplexity for every arm	1.679403	one	pass
+L	validity: u's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+L	validity: h's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+L	validity: u2's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+L	validity: h2's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+S	validity: u's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+S	validity: h's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+S	validity: u2's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+S	validity: h2's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+V	validity: u's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 4); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+V	validity: h's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 4); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+V	validity: u2's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 4); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+V	validity: h2's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 4); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+Ld	validity: u's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+Ld	validity: h's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+Sd	validity: u's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+Sd	validity: h's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 256); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+Vd	validity: u's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 4); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
+Vd	validity: h's logs (hop cast, taper, tensor types)	q8_0 before 6,12,18,24,29,35,40,46; short=1400:64,cuts=1 (n_ubatch 4); bf16:387 f16:1 f32:388 iq4_nl:8 iq4_xs:56 q2_0:202 q3_K:91 q4_0:16 q4_K:38 q5_0:7 q5_K:16 q6_K:12 q8_0:2	the cast before the eight layers, the taper; u's types	pass
